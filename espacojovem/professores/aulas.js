@@ -23,7 +23,7 @@ window.ESPACO_JOVEM_FONTES = {
 window.ESPACO_JOVEM_AULAS = {
   titulo: "Planejamento anual",
   status: "Proposta para aprovação das dirigentes",
-  nota: "Um tema por mês, trabalhado nos dois encontros quinzenais. Cada aula tem um roteiro para as crianças (3 a 8 anos) e outro para os maiores (9 a 17 anos); adapte a linguagem a cada grupo. A vivência é um convite, nunca uma cobrança.",
+  nota: "Um tema por mês, trabalhado nos dois encontros quinzenais. O grupo inicial fechou para 8 a 15 anos, numa turma única; cada aula ainda traz dois roteiros (8 a 11 e 12 a 15 anos) para adaptar a linguagem dentro da mesma turma. A vivência é um convite, nunca uma cobrança.",
   aulas: [
     {
       mes: "1º mês", titulo: "Acolhimento e amizade", atividade: "Combinados coletivos e jogo cooperativo.",

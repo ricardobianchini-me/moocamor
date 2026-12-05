@@ -133,8 +133,8 @@
           <div class="corpo">
             <p class="objetivo"><b>Objetivo:</b> ${esc(a.objetivo)}</p>
             <div class="lados">
-              <div class="lado" style="--c:var(--laranja-txt);--fundo:var(--laranja-soft)"><h4>Crianças (3 a 8 anos)</h4><p>${esc(a.criancas)}</p></div>
-              <div class="lado" style="--c:var(--petroleo);--fundo:var(--verde-soft)"><h4>Maiores (9 a 17 anos)</h4><p>${esc(a.maiores)}</p></div>
+              <div class="lado" style="--c:var(--laranja-txt);--fundo:var(--laranja-soft)"><h4>8 a 11 anos</h4><p>${esc(a.criancas)}</p></div>
+              <div class="lado" style="--c:var(--petroleo);--fundo:var(--verde-soft)"><h4>12 a 15 anos</h4><p>${esc(a.maiores)}</p></div>
             </div>
             ${a.referencias && a.referencias.length ? `<p class="meta"><b>Referências:</b> ${a.referencias.map(esc).join("; ")}</p>` : ""}
             ${links ? `<p class="meta"><b>Materiais:</b> ${links}</p>` : ""}
