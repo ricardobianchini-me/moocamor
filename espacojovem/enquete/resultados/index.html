@@ -126,6 +126,8 @@
     temas: { "deus-gratidao": "Deus, criação e gratidão", "jesus-evangelho": "Jesus e o Evangelho", sentimentos: "Sentimentos e escolhas", "amizade-familia": "Amizade, família e convivência", caridade: "Caridade e solidariedade", progresso: "Imortalidade, reencarnação e progresso", interiorizacao: "Espiritualidade e interiorização" },
     atividades: { historias: "Histórias e rodas de conversa", musica: "Música", "teatro-arte": "Teatro e arte", jogos: "Jogos e brincadeiras", "acao-social": "Ação social", encontros: "Encontros e passeios", online: "Atividades on-line", festival: "Festival de Arte, Amor e Fraternidade" },
     encontroPais: { sim: "Sim", talvez: "Talvez", nao: "Não" },
+    virtualQuinzenal: { sim: "Sim", talvez: "Talvez", nao: "Não" },
+    atividadesCasa: { sim: "Sim", talvez: "Talvez", nao: "Não" },
     voluntario: { evangelizador: "Evangelizador(a)", "acolhida-lanche": "Acolhida ou lanche", "musica-artes": "Música ou artes", comunicacao: "Comunicação", "nao-agora": "Por enquanto não" },
     conversa: { sim: "Sim, prefere conversar pessoalmente", nao: "Não" },
     idadeJovem: { "12-14": "12 a 14 anos", "15-17": "15 a 17 anos" },
@@ -229,6 +231,8 @@
         <div class="grade-graficos">
           ${barras("Dias e horários que funcionam", "horarios", c.horarios || {}, d.total, "respostas", true)}
           ${barras("Frequência preferida", "frequencia", c.frequencia || {}, d.total, "respostas", false)}
+          ${barras("Topam encontro virtual quinzenal complementar", "virtualQuinzenal", c.virtualQuinzenal || {}, d.total, "respostas", false)}
+          ${barras("Topam atividades em casa, entre encontros", "atividadesCasa", c.atividadesCasa || {}, d.total, "respostas", false)}
         </div>
       </section>
 

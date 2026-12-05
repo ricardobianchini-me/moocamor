@@ -215,6 +215,22 @@
         <label><input type="radio" name="frequencia" value="mensal"><span>Mensal</span></label>
       </div>
     </div>
+    <div class="pergunta">
+      <span class="rotulo">Participaria de um encontro virtual complementar, quinzenal, entre os encontros presenciais?</span>
+      <div class="opcoes">
+        <label><input type="radio" name="virtualQuinzenal" value="sim"><span>Sim</span></label>
+        <label><input type="radio" name="virtualQuinzenal" value="talvez"><span>Talvez</span></label>
+        <label><input type="radio" name="virtualQuinzenal" value="nao"><span>Não</span></label>
+      </div>
+    </div>
+    <div class="pergunta">
+      <span class="rotulo">Toparia pequenas atividades para fazer em casa, em família, entre um encontro e outro?</span>
+      <div class="opcoes">
+        <label><input type="radio" name="atividadesCasa" value="sim"><span>Sim</span></label>
+        <label><input type="radio" name="atividadesCasa" value="talvez"><span>Talvez</span></label>
+        <label><input type="radio" name="atividadesCasa" value="nao"><span>Não</span></label>
+      </div>
+    </div>
   </fieldset>
 
   <fieldset style="--c:var(--petroleo)">
@@ -230,6 +246,9 @@
         <label><input type="checkbox" name="temas" value="caridade"><span>Caridade e solidariedade</span></label>
         <label><input type="checkbox" name="temas" value="progresso"><span>Imortalidade, reencarnação e progresso</span></label>
         <label><input type="checkbox" name="temas" value="interiorizacao"><span>Espiritualidade e interiorização</span></label>
+        <label><input type="checkbox" name="temas" value="perdao-reparacao"><span>Perdão e reparação</span></label>
+        <label><input type="checkbox" name="temas" value="cuidado-vida"><span>Cuidado com a vida (saúde, corpo, natureza)</span></label>
+        <label><input type="checkbox" name="temas" value="neurodivergencia"><span>Neurodivergência e inclusão</span></label>
       </div>
     </div>
     <div class="pergunta">
@@ -242,6 +261,8 @@
         <label><input type="checkbox" name="atividades" value="acao-social"><span>Ação social</span></label>
         <label><input type="checkbox" name="atividades" value="encontros"><span>Encontros e passeios</span></label>
         <label><input type="checkbox" name="atividades" value="online"><span>Atividades on-line</span></label>
+        <label><input type="checkbox" name="atividades" value="meditacao-guiada"><span>Meditação guiada</span></label>
+        <label><input type="checkbox" name="atividades" value="passe-desobsessao"><span>Passe e desobsessão coletiva</span></label>
         <label><input type="checkbox" name="atividades" value="festival"><span>Festival de Arte, Amor e Fraternidade</span></label>
       </div>
     </div>
@@ -366,6 +387,7 @@
     if (!document.getElementById("consentimento").checked) { msg.className = "msg erro"; msg.textContent = "Marque a autorização no final para enviar."; document.getElementById("consentimento").focus(); return; }
 
     const dados = { quem, horarios: marcados("horarios"), horarioOutro: valor("horarioOutro"), frequencia: valor("frequencia"),
+      virtualQuinzenal: valor("virtualQuinzenal"), atividadesCasa: valor("atividadesCasa"),
       temas: marcados("temas"), atividades: marcados("atividades"), sugestoes: valor("sugestoes"), consentimento: true, criadoEm: "__ts__" };
     if (quem === "responsavel") {
       Object.assign(dados, { nome: valor("nome"), whatsapp: valor("whatsapp"), frequenta: valor("frequenta"), quantos: valor("quantos"),
