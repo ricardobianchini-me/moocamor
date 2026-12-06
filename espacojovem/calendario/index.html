@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário 2027 — Espaço Jovem</title>
+<meta name="description" content="Calendário dos encontros do Espaço Jovem em 2027: temas, encontros presenciais, on-line e com as famílias.">
+<meta name="theme-color" content="#123c3f">
+<link rel="icon" type="image/png" href="../icone-espaco-jovem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .faixa { background: linear-gradient(135deg, rgba(18, 60, 63, 0.94), rgba(29, 107, 110, 0.88) 50%, rgba(118, 82, 168, 0.90)), url("../padrao-espaco-jovem.jpg") center / 480px auto repeat; color: #fff; text-align: center; padding: 56px 20px 48px; }
+  .faixa .olho { color: #bfe0dd; }
+  .faixa h1 { font-weight: 700; font-size: clamp(2rem, 6vw, 3rem); }
+  .faixa p { margin: 10px auto 0; max-width: 64ch; opacity: 0.94; }
+  .menu-simples { display: flex; gap: 2px; margin-left: auto; }
+  .menu-simples a { font-family: "Roboto Mono", monospace; font-size: 0.85rem; color: var(--ink-soft); text-decoration: none; padding: 8px 10px; }
+  .menu-simples a:hover { color: var(--ink); }
+
+  .legenda { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 36px; }
+  .leg { display: inline-flex; align-items: center; gap: 7px; font-family: "Roboto Mono", monospace; font-size: 0.78rem; background: var(--branco); border: 1.5px solid var(--linha); border-radius: 999px; padding: 6px 14px; }
+  .leg .ponto { width: 10px; height: 10px; border-radius: 50%; }
+
+  .meses { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .mes-card { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 20px; padding: 20px 22px; }
+  .mes-card header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+  .mes-card h3 { font-size: 1.15rem; margin: 0; }
+  .mes-card .tema { font-size: 0.86rem; color: var(--ink-soft); margin: 0 0 14px; }
+  .encontros { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .encontro { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: start; font-size: 0.92rem; }
+  .encontro .data { font-family: "Roboto Mono", monospace; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .encontro .tipo { display: inline-flex; align-items: center; gap: 6px; }
+  .encontro .ponto { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .encontro .obs { display: block; color: var(--ink-soft); font-size: 0.84rem; margin-top: 2px; }
+  .sem-encontro { color: var(--ink-soft); font-size: 0.86rem; font-style: italic; }
+
+  .c-presencial { background: var(--petroleo); }
+  .c-online { background: var(--roxo); }
+  .c-familia { background: var(--ambar); }
+  .c-festival { background: var(--laranja); }
+
+  .feriados { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .feriados li { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 14px; padding: 12px 16px; font-size: 0.9rem; }
+  .feriados b { display: block; font-family: "Poppins", sans-serif; }
+  .feriados span { color: var(--ink-soft); font-size: 0.86rem; }
+
+  @media print { .topo, .barra-acoes, .rodape { display: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="largo">
+    <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="36" height="36" alt=""><span>Espaço Jovem</span></a>
+    <nav class="menu-simples" aria-label="Navegação">
+      <a href="../">Site</a>
+      <a href="../plano/">Plano</a>
+      <a href="../professores/">Professores</a>
+    </nav>
+  </div>
+</header>
+
+<section class="faixa">
+  <p class="olho">Calendário 2027</p>
+  <h1>Os encontros do ano</h1>
+  <p>Sábados, quinzenal, das 14h às 15h30, de 13 de fevereiro a 18 de dezembro. Encontros on-line complementares na 3ª semana do mês e encontros com as famílias a cada dois meses. As datas evitam feriados e emendas — veja o detalhe no fim da página.</p>
+</section>
+
+<main class="secao">
+  <div class="largo" style="max-width:1100px">
+    <div class="legenda">
+      <span class="leg"><span class="ponto c-presencial"></span>Presencial</span>
+      <span class="leg"><span class="ponto c-online"></span>On-line complementar</span>
+      <span class="leg"><span class="ponto c-familia"></span>Encontro de família</span>
+      <span class="leg"><span class="ponto c-festival"></span>Festival (encerramento)</span>
+    </div>
+
+    <div class="meses">
+
+      <div class="mes-card">
+        <header><h3>Fevereiro</h3></header>
+        <p class="tema">Tema 1 — Acolhimento e amizade</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">13/02</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial — início do ano</span></li>
+          <li class="encontro"><span class="data">20/02</span><span class="tipo"><span class="ponto c-online"></span>On-line complementar</span></li>
+          <li class="encontro"><span class="data">27/02</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="ponto c-familia" style="margin-left:4px"></span>+ Encontro de família</span></li>
+        </ul>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Março</h3></header>
+        <p class="tema">Tema 2 — Criação e gratidão</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">13/03</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+          <li class="encontro"><span class="data">20/03</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="obs">(2º encontro antecipado; sem on-line este mês)</span></span></li>
+        </ul>
+        <p class="sem-encontro">Sem encontro em 27/03 — Sábado de Aleluia, fim de semana de Páscoa.</p>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Abril</h3></header>
+        <p class="tema">Tema 3 — Jesus e o Evangelho</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">10/04</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+          <li class="encontro"><span class="data">17/04</span><span class="tipo"><span class="ponto c-online"></span>On-line complementar <span class="obs">(semana pode ter ponte de Tiradentes, 19–21/04)</span></span></li>
+          <li class="encontro"><span class="data">24/04</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="ponto c-familia" style="margin-left:4px"></span>+ Encontro de família</span></li>
+        </ul>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Maio</h3></header>
+        <p class="tema">Tema 4 — Sentimentos e escolhas</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">08/05</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+          <li class="encontro"><span class="data">15/05</span><span class="tipo"><span class="ponto c-online"></span>On-line complementar</span></li>
+          <li class="encontro"><span class="data">22/05</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+        </ul>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Junho</h3></header>
+        <p class="tema">Tema 5 — Família e diálogo</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">12/06</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+          <li class="encontro"><span class="data">19/06</span><span class="tipo"><span class="ponto c-online"></span>On-line complementar</span></li>
+          <li class="encontro"><span class="data">26/06</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="ponto c-familia" style="margin-left:4px"></span>+ Encontro de família</span></li>
+        </ul>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Julho</h3></header>
+        <p class="tema">Tema 6 — Caridade e solidariedade</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">03/07</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="obs">(antecipado; 10/07 evitado pela ponte do feriado estadual de 09/07)</span></span></li>
+          <li class="encontro"><span class="data">17/07</span><span class="tipo"><span class="ponto c-online"></span>On-line complementar <span class="obs">(período de recesso escolar de inverno)</span></span></li>
+          <li class="encontro"><span class="data">24/07</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+        </ul>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Agosto</h3></header>
+        <p class="tema">Tema 7 — Progresso espiritual</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">14/08</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+          <li class="encontro"><span class="data">21/08</span><span class="tipo"><span class="ponto c-online"></span>On-line complementar</span></li>
+          <li class="encontro"><span class="data">28/08</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="ponto c-familia" style="margin-left:4px"></span>+ Encontro de família</span></li>
+        </ul>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Setembro</h3></header>
+        <p class="tema">Tema 8 — Convivência</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">11/09</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+          <li class="encontro"><span class="data">18/09</span><span class="tipo"><span class="ponto c-online"></span>On-line complementar</span></li>
+          <li class="encontro"><span class="data">25/09</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+        </ul>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Outubro</h3></header>
+        <p class="tema">Tema 9 — Perdão e reparação</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">02/10</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="obs">(antecipado; 09/10 evitado pela ponte do feriado de 12/10)</span></span></li>
+          <li class="encontro"><span class="data">16/10</span><span class="tipo"><span class="ponto c-online"></span>On-line complementar</span></li>
+          <li class="encontro"><span class="data">23/10</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="ponto c-familia" style="margin-left:4px"></span>+ Encontro de família</span></li>
+        </ul>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Novembro</h3></header>
+        <p class="tema">Tema 10 — Cuidado com a vida</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">06/11</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial <span class="obs">(antecipado; 13/11 evitado pela ponte do feriado de 15/11)</span></span></li>
+          <li class="encontro"><span class="data">27/11</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial</span></li>
+        </ul>
+        <p class="sem-encontro">Sem encontro on-line em novembro — 20/11 é feriado (Consciência Negra).</p>
+      </div>
+
+      <div class="mes-card">
+        <header><h3>Dezembro</h3></header>
+        <p class="tema">Tema 11 — Família e Evangelho · Tema 12 — Gratidão e avaliação</p>
+        <ul class="encontros">
+          <li class="encontro"><span class="data">11/12</span><span class="tipo"><span class="ponto c-presencial"></span>Presencial — Tema 11</span></li>
+          <li class="encontro"><span class="data">18/12</span><span class="tipo"><span class="ponto c-festival"></span>Festival de Arte, Amor e Fraternidade <span class="ponto c-familia" style="margin-left:4px"></span>+ Encontro de família <span class="obs">(encerramento do ano, antecipado; 25/12 é Natal)</span></span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="cab" style="margin-top:56px">
+      <p class="olho">Como o calendário foi montado</p>
+      <h2>Feriados <span class="marca-texto">evitados</span></h2>
+      <p class="intro">A regra de base é sábado, quinzenal, na 2ª e 4ª semana do mês, com o on-line na 3ª semana. Em seis meses, a data precisou mudar para não cair em cima de um feriado ou da ponte dele.</p>
+    </div>
+    <ul class="feriados">
+      <li><b>09/02 — Carnaval</b><span>Início em 13/02 já fica na semana seguinte, sem conflito.</span></li>
+      <li><b>26/03 — Sexta-feira Santa</b><span>27/03 (Sábado de Aleluia) sem encontro; 2º encontro do mês antecipado para 20/03.</span></li>
+      <li><b>21/04 — Tiradentes</b><span>On-line de 17/04 mantido, com aviso de possível ponte.</span></li>
+      <li><b>09/07 — Revolução Constitucionalista (SP)</b><span>10/07 evitado; presencial antecipado para 03/07.</span></li>
+      <li><b>12/10 — Nossa Senhora Aparecida</b><span>09/10 evitado (ponte da segunda-feira 11/10); presencial antecipado para 02/10.</span></li>
+      <li><b>15/11 — Proclamação da República</b><span>13/11 evitado (ponte do fim de semana); presencial antecipado para 06/11.</span></li>
+      <li><b>20/11 — Consciência Negra</b><span>Cai em cima do sábado do on-line de novembro; mês fica só com os dois presenciais.</span></li>
+      <li><b>25/12 — Natal</b><span>Festival de encerramento antecipado para 18/12.</span></li>
+    </ul>
+    <p class="nota" style="margin-top:20px">Datas sujeitas a confirmação da equipe. O <a href="https://www.fraternidadedoamor.org.br" target="_blank" rel="noopener">calendário oficial da casa</a> pode trazer ajustes locais não listados aqui (ex.: eventos da Fraternidade que ocupem a sala).</p>
+
+    <div class="barra-acoes" style="display:flex;justify-content:center;margin-top:30px">
+      <button class="btn claro" type="button" onclick="window.print()" style="background:var(--branco);color:var(--ink);border:1.5px solid var(--linha)">Imprimir ou salvar PDF</button>
+    </div>
+  </div>
+</main>
+
+<footer class="rodape">
+  <div class="largo"><p>Fraternidade do Amor · Espaço Jovem</p></div>
+</footer>
+
+</body>
+</html>
