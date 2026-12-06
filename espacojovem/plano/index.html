@@ -5,6 +5,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plano de Execução — Espaço Jovem</title>
+<meta name="robots" content="noindex">
 <meta name="description" content="Status e plano de execução do Espaço Jovem da Fraternidade do Amor, até o primeiro encontro em fevereiro de 2027.">
 <meta name="theme-color" content="#123c3f">
 <link rel="icon" type="image/png" href="../icone-espaco-jovem.png">
@@ -32,6 +33,19 @@
   .fase.feita h3 { color: var(--ink-soft); }
   .fase ul { margin: 8px 0 0; padding-left: 20px; }
   .fase li { font-size: 0.94rem; color: var(--ink-soft); margin-bottom: 4px; }
+
+  .portao { min-height: 58vh; display: grid; place-items: center; padding: 56px 20px; }
+  .portao form { width: 100%; max-width: 380px; text-align: center; background: var(--branco); border: 1.5px solid var(--linha); border-radius: 24px; padding: 30px 26px; box-shadow: var(--sombra); }
+  .portao img { width: 92px; height: 92px; border-radius: 50%; }
+  .portao h2 { font-size: 1.5rem; margin-top: 10px; }
+  .portao p { color: var(--ink-soft); margin: 8px 0 0; }
+  .portao input {
+    width: 100%; text-align: center; font-family: "Roboto Mono", monospace; font-size: 1.5rem; letter-spacing: 0.4em;
+    padding: 12px; border-radius: 14px; border: 1.5px solid var(--linha); background: var(--creme); color: var(--ink); margin: 18px 0 6px;
+  }
+  .portao input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .portao .erro { color: #c23b2a; min-height: 1.4em; margin: 0 0 10px; font-size: 0.9rem; }
+  .portao .btn { width: 100%; justify-content: center; }
 </style>
 </head>
 <body>
@@ -48,6 +62,19 @@
     </nav>
   </div>
 </header>
+
+<div class="portao" id="portao">
+  <form id="form-pin">
+    <img src="../logo-espaco-jovem.jpg" width="92" height="92" alt="">
+    <h2>Entrar</h2>
+    <p>Esta página é de uso interno do grupo de trabalho. Digite o PIN dos professores.</p>
+    <input type="password" inputmode="numeric" autocomplete="off" id="pin" maxlength="8" aria-label="PIN dos professores" required>
+    <p class="erro" id="erro"></p>
+    <button class="btn laranja" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="conteudo" hidden>
 
 <section class="faixa">
   <p class="olho">Fraternidade do Amor · Projeto Espaço Jovem</p>
@@ -142,7 +169,9 @@
   </section>
 </main>
 
-<footer class="rodape">
+</div>
+
+<footer class="rodape" id="rodape" hidden>
   <div class="largo">
     <h3>Fraternidade do Amor</h3>
     <p>Espaço Jovem · <a href="../">site do projeto</a> · <a href="../apresentacao/">apresentação completa</a></p>
@@ -159,6 +188,40 @@
   });
   menu.addEventListener("click", (e) => {
     if (e.target.tagName === "A") { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
+  });
+
+  // Porta simples, mesmo PIN da área dos professores (hábito já conhecido do
+  // grupo). Não protege segredo real: só evita que a página de bastidor seja
+  // vista por quem chega direto no endereço.
+  const PIN_HASH = "210c8b8d02f9f50584ea271549993fe7e2d6563339e8e63be230ef4279652dfe";
+  const CHAVE = "espacojovem.professores";
+
+  async function sha256(texto) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function liberar() {
+    document.getElementById("portao").hidden = true;
+    document.getElementById("conteudo").hidden = false;
+    document.getElementById("rodape").hidden = false;
+  }
+
+  try {
+    if (sessionStorage.getItem(CHAVE) === PIN_HASH) liberar();
+  } catch (e) {}
+
+  document.getElementById("form-pin").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const pin = document.getElementById("pin").value.trim();
+    const erro = document.getElementById("erro");
+    if ((await sha256("espacojovem:" + pin)) !== PIN_HASH) {
+      erro.textContent = "PIN incorreto.";
+      return;
+    }
+    erro.textContent = "";
+    try { sessionStorage.setItem(CHAVE, PIN_HASH); } catch (e) {}
+    liberar();
   });
 </script>
 </body>
