@@ -161,7 +161,7 @@ h3 { font-weight: 600; font-size: 1.25rem; margin: 34px 0 10px; }
 .fato:nth-child(2) b { color: var(--laranja-txt); }
 .fato:nth-child(3) b { color: var(--roxo); }
 
-/* Barra do encontro de 60 min */
+/* Barra do encontro de 90 min */
 .barra-encontro { display: flex; height: 54px; border-radius: 16px; overflow: hidden; box-shadow: var(--sombra); }
 .barra-encontro div { display: grid; place-items: center; color: #fff; font-family: "Roboto Mono", monospace; font-size: 0.78rem; font-weight: 700; }
 .etapas { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }

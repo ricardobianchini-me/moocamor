@@ -152,10 +152,11 @@ window.ESPACO_JOVEM_INCLUSAO = {
   encontro: [
     ["0–10 min", "Acolhida", "Sequência visual; escolha entre cartão de emoção, desenho ou conversa."],
     ["10–20 min", "História", "História breve com imagens ou objetos concretos."],
-    ["20–35 min", "Atividade em estações", "Desenho ou colagem, jogo cooperativo ou dramatização opcional, sobre o mesmo tema."],
-    ["35–45 min", "Conversa acessível", "Perguntas curtas, uma por vez, com tempo para pensar; ninguém é obrigado a contar experiências pessoais."],
-    ["45–55 min", "Música, pausa ou criação", "Com alternativa silenciosa ou espaço tranquilo."],
-    ["55–60 min", "Fechamento", "Retomar a ideia central, antecipar o próximo encontro e propor uma ação opcional."],
+    ["20–45 min", "Atividade em estações", "Desenho ou colagem, jogo cooperativo ou dramatização opcional, sobre o mesmo tema."],
+    ["45–60 min", "Lanche", "Pausa para o lanche; espaço tranquilo para quem preferir comer em silêncio."],
+    ["60–75 min", "Conversa acessível", "Perguntas curtas, uma por vez, com tempo para pensar; ninguém é obrigado a contar experiências pessoais."],
+    ["75–85 min", "Música ou criação livre", "Com alternativa silenciosa ou espaço tranquilo."],
+    ["85–90 min", "Fechamento", "Retomar a ideia central, antecipar o próximo encontro e propor uma ação opcional."],
   ],
   checklist: [
     "A sequência está visível e as mudanças foram avisadas?",

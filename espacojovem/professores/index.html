@@ -169,14 +169,15 @@
       <section class="secao branca">
         <div class="largo dois">
           <div class="bloco-texto">
-            <h3>Metodologia de cada encontro (cerca de 60 min)</h3>
+            <h3>Metodologia de cada encontro (14h às 15h30, 90 min)</h3>
             <ul class="lista-bolinha">
               <li><b>5 min · Acolhimento:</b> recepção, música ou dinâmica breve.</li>
               <li><b>10 min · Integração:</b> brincadeira ou partilha voluntária (a boa notícia).</li>
               <li><b>10 min · História ou conteúdo.</b></li>
-              <li><b>20 min · Atividade:</b> jogo, dramatização, arte ou roda de conversa.</li>
-              <li><b>10 min · Vivência:</b> escolher uma atitude possível para a semana.</li>
-              <li><b>5 min · Encerramento:</b> síntese e prece facultativa.</li>
+              <li><b>25 min · Atividade:</b> jogo, dramatização, arte ou roda de conversa.</li>
+              <li><b>15 min · Lanche:</b> pausa para o lanche, com conversa livre.</li>
+              <li><b>15 min · Vivência:</b> escolher uma atitude possível para a semana.</li>
+              <li><b>10 min · Encerramento:</b> síntese e prece facultativa.</li>
             </ul>
           </div>
           <div class="bloco-texto">
@@ -196,7 +197,7 @@
           <div class="dois">
             <div class="bloco-texto"><h3>Atividades práticas para os encontros</h3><ul class="lista-bolinha">${pares(inc.atividades)}</ul></div>
             <div class="bloco-texto"><h3>Acolhimento à neurodiversidade</h3><ul class="lista-bolinha">${pares(inc.principios)}</ul></div>
-            <div class="bloco-texto"><h3>Exemplo de encontro inclusivo (60 min)</h3><ul class="lista-bolinha">${inc.encontro.map(([t, n, d]) => `<li><b>${esc(t)} · ${esc(n)}:</b> ${esc(d)}</li>`).join("")}</ul></div>
+            <div class="bloco-texto"><h3>Exemplo de encontro inclusivo (14h às 15h30, 90 min)</h3><ul class="lista-bolinha">${inc.encontro.map(([t, n, d]) => `<li><b>${esc(t)} · ${esc(n)}:</b> ${esc(d)}</li>`).join("")}</ul></div>
             <div class="bloco-texto"><h3>Checklist antes de cada aula</h3><ul class="checklist">${inc.checklist.map((c) => `<li><label><input type="checkbox"> <span>${esc(c)}</span></label></li>`).join("")}</ul>
               <h3 style="margin-top:22px">Uso dos materiais</h3><ul class="lista-bolinha">${inc.usoMateriais.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
           </div>
