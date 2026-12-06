@@ -33,6 +33,7 @@
 
   .barra-acoes { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 0 0 26px; }
   .btn.claro { background: var(--branco); color: var(--ink); border: 1.5px solid var(--linha); }
+  .btn.roxo { background: var(--roxo); color: #fff; }
 
   details.aula { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 20px; }
   details.aula + details.aula { margin-top: 12px; }
@@ -153,12 +154,13 @@
           <div class="cab">
             <p class="olho">${esc(dados.status)}</p>
             <h2>${esc(dados.titulo)}: <span class="marca-texto">12 temas</span></h2>
-            <p class="intro">${esc(dados.nota)} Grupos: 3 a 5, 6 a 8, 9 a 11 e 12 a 17 anos.</p>
+            <p class="intro">${esc(dados.nota)}</p>
           </div>
           <div class="barra-acoes">
             <button class="btn claro" type="button" onclick="document.querySelectorAll('details.aula').forEach(d => d.open = true)">Abrir todas</button>
             <button class="btn claro" type="button" onclick="window.print()">Imprimir ou salvar PDF</button>
             <a class="btn petroleo" href="#inclusao">Guia de inclusão</a>
+            <a class="btn roxo" href="#combinados">Combinados</a>
             <a class="btn laranja" href="../enquete/resultados/">Resultados da enquete</a>
           </div>
           ${aulas}
@@ -199,9 +201,89 @@
               <h3 style="margin-top:22px">Uso dos materiais</h3><ul class="lista-bolinha">${inc.usoMateriais.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>
           </div>
         </div>
+      </section>
+      <section class="secao branca" id="combinados">
+        <div class="largo" style="max-width:900px">
+          <div class="cab">
+            <p class="olho">Página pública: <a href="../combinados/" target="_blank" rel="noopener">/espacojovem/combinados/</a></p>
+            <h2>Editar os <span class="marca-texto">combinados de acolhimento</span></h2>
+            <p class="intro">O que estiver salvo aqui aparece na hora para quem abrir a página dos combinados — alunos, famílias e equipe.</p>
+          </div>
+          <div id="combinados-editor"></div>
+        </div>
       </section>`;
     document.getElementById("sair").hidden = false;
     window.scrollTo(0, 0);
+    montarEditorCombinados();
+  }
+
+  const COMBINADOS_PADRAO = [
+    { icone: "🙋", titulo: "Você pode ser do seu jeito", texto: "Falar, desenhar, apontar ou só observar — todo jeito de participar vale." },
+    { icone: "🤫", titulo: "Falar é sempre opcional", texto: "Se não quiser falar hoje, pode mostrar um desenho, um gesto ou um cartão. Ninguém vai te obrigar." },
+    { icone: "🌿", titulo: "Pedir pausa não é feio", texto: "Se o barulho ou a agitação ficar demais, é só avisar. Tem lugar tranquilo pra você respirar." },
+    { icone: "🚫", titulo: "Zoar ou excluir não tem vez aqui", texto: "Cada diferença é bem-vinda. Rir de alguém ou deixar alguém de fora, a gente não faz." },
+    { icone: "✋", titulo: "Abraço e toque, só com combinado", texto: "Nem todo mundo gosta de abraço ou de mão na mão — e tá tudo bem perguntar antes." },
+    { icone: "💛", titulo: "Errar faz parte", texto: "Se alguém errar, a gente conserta com carinho. Aqui ninguém é humilhado por um erro." },
+  ];
+
+  function linhaCombinado(it) {
+    const div = document.createElement("div");
+    div.className = "combinado-linha";
+    div.style.cssText = "display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:start;background:var(--creme);border:1.5px solid var(--linha);border-radius:14px;padding:12px 14px;margin-bottom:10px";
+    div.innerHTML = `
+      <input class="c-icone" type="text" maxlength="4" value="${esc(it.icone || "")}" placeholder="🙂" style="font-size:1.3rem;text-align:center;border:1.5px solid var(--linha);border-radius:10px;padding:8px;background:var(--branco)">
+      <div style="display:grid;gap:6px">
+        <input class="c-titulo" type="text" maxlength="120" value="${esc(it.titulo || "")}" placeholder="Título do combinado" style="border:1.5px solid var(--linha);border-radius:10px;padding:8px 10px;font-family:'Poppins',sans-serif;font-weight:600;background:var(--branco)">
+        <textarea class="c-texto" maxlength="400" rows="2" placeholder="Explicação em linguagem simples" style="border:1.5px solid var(--linha);border-radius:10px;padding:8px 10px;font-family:inherit;background:var(--branco)">${esc(it.texto || "")}</textarea>
+      </div>
+      <button type="button" class="c-remover" title="Remover" style="background:none;border:none;color:var(--ink-soft);font-size:1.3rem;cursor:pointer;padding:6px">✕</button>`;
+    div.querySelector(".c-remover").addEventListener("click", () => div.remove());
+    return div;
+  }
+
+  function montarEditorCombinados() {
+    const wrap = document.getElementById("combinados-editor");
+    wrap.innerHTML = `
+      <div id="combinados-lista"></div>
+      <div class="barra-acoes" style="justify-content:flex-start">
+        <button class="btn claro" type="button" id="combinados-add">+ Adicionar combinado</button>
+        <button class="btn laranja" type="button" id="combinados-salvar">Salvar para todo mundo</button>
+      </div>
+      <p class="erro" id="combinados-msg" style="min-height:1.4em;color:var(--ink-soft)"></p>`;
+    const lista = document.getElementById("combinados-lista");
+
+    fetch("https://fraternidadedoamor-ef315-default-rtdb.firebaseio.com/escolaJovens/combinados/itens.json")
+      .then((r) => r.json())
+      .then((v) => (Array.isArray(v) && v.length ? v : COMBINADOS_PADRAO))
+      .catch(() => COMBINADOS_PADRAO)
+      .then((itens) => itens.forEach((it) => lista.appendChild(linhaCombinado(it))));
+
+    document.getElementById("combinados-add").addEventListener("click", () => {
+      lista.appendChild(linhaCombinado({}));
+    });
+
+    document.getElementById("combinados-salvar").addEventListener("click", async () => {
+      const msg = document.getElementById("combinados-msg");
+      const itens = [...lista.querySelectorAll(".combinado-linha")].map((div) => ({
+        icone: div.querySelector(".c-icone").value.trim(),
+        titulo: div.querySelector(".c-titulo").value.trim(),
+        texto: div.querySelector(".c-texto").value.trim(),
+      })).filter((it) => it.titulo && it.texto);
+      msg.textContent = "Salvando…";
+      try {
+        const pin = sessionStorage.getItem("espacojovem.pin") || "";
+        const resp = await fetch("/moocamor-api/professores/combinados", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Professores-Pin": pin },
+          body: JSON.stringify({ itens }),
+        });
+        if (!resp.ok) throw new Error(await resp.text());
+        msg.textContent = "Salvo! Já está valendo na página pública dos combinados.";
+      } catch (e) {
+        msg.textContent = "Não deu para salvar agora. Tente de novo em instantes.";
+        console.error(e);
+      }
+    });
   }
 
   document.getElementById("form-pin").addEventListener("submit", async (ev) => {
