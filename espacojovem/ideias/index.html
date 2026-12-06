@@ -123,11 +123,18 @@
   .wordmark { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
   .wordmark img { width: 34px; height: 34px; border-radius: 50%; }
   .wordmark span { font-family: "Roboto Mono", monospace; font-weight: 700; letter-spacing: 0.12em; font-size: 0.92rem; text-transform: uppercase; }
-  .menu-simples { margin-left: auto; display: flex; gap: 2px; }
-  .menu-simples a { font-family: "Roboto Mono", monospace; font-size: 0.85rem; color: var(--ink-soft); text-decoration: none; padding: 8px 10px; }
-  .menu-simples a:hover { color: var(--ink); }
+  .menu { margin-left: auto; display: flex; gap: 2px; }
+  .menu a { font-family: "Roboto Mono", monospace; font-size: 0.85rem; color: var(--ink-soft); text-decoration: none; padding: 8px 10px; }
+  .menu a:hover { color: var(--ink); }
+  .botao-menu { display: none; margin-left: auto; background: none; border: 1px solid var(--paper-line); border-radius: 10px; padding: 8px 12px; color: var(--ink); font-family: "Roboto Mono", monospace; font-size: 0.85rem; cursor: pointer; }
   .purpose a { color: var(--brand); font-weight: 700; }
-  @media (max-width: 480px) { .wordmark span { display: none; } .menu-simples a { padding: 8px 7px; } }
+  @media (max-width: 1300px) {
+    .botao-menu { display: inline-flex; }
+    .menu { display: none; position: absolute; top: 62px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--card); border-bottom: 1px solid var(--paper-line); padding: 6px 20px 16px; box-shadow: 0 10px 20px var(--shadow); }
+    .menu.aberto { display: flex; }
+    .menu a { padding: 12px 4px; border-bottom: 1px solid var(--paper-line); }
+  }
+  @media (max-width: 480px) { .wordmark span { display: none; } }
 
   header.ticket {
     background: linear-gradient(135deg, rgba(18, 60, 63, 0.94) 0%, rgba(29, 107, 110, 0.88) 50%, rgba(118, 82, 168, 0.90) 100%), url("../padrao-espaco-jovem.jpg") center / 480px auto repeat;
@@ -352,7 +359,8 @@
 <body>
 <header class="topo"><div class="topo-in">
   <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="34" height="34" alt=""><span>Espaço Jovem</span></a>
-  <nav class="menu-simples" aria-label="Navegação"><a href="../">Site</a><a href="../#missao">Objetivos</a><a href="../professores/">Professores</a></nav>
+  <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+  <nav class="menu" id="menu" aria-label="Navegação"><a href="../">Site</a><a href="../#missao">Objetivos</a><a href="../professores/">Professores</a></nav>
 </div></header>
 <div class="sheet" id="sheet">
   <p style="text-align:center;padding:40px 0;color:var(--ink-soft)">Carregando…</p>
@@ -743,6 +751,18 @@
     render();
     setStatus("erro de conexão", "err");
     console.error(err);
+  });
+</script>
+<script>
+  // Menu no celular
+  const botaoMenu = document.getElementById("botao-menu");
+  const menuNav = document.getElementById("menu");
+  botaoMenu.addEventListener("click", () => {
+    const aberto = menuNav.classList.toggle("aberto");
+    botaoMenu.setAttribute("aria-expanded", aberto);
+  });
+  menuNav.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") { menuNav.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", "false"); }
   });
 </script>
 </body>

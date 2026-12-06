@@ -17,9 +17,6 @@
   .faixa .olho { color: #bfe0dd; }
   .faixa h1 { font-weight: 700; font-size: clamp(2rem, 6vw, 3rem); }
   .faixa p { margin: 10px auto 0; max-width: 64ch; opacity: 0.94; }
-  .menu-simples { display: flex; gap: 2px; margin-left: auto; }
-  .menu-simples a { font-family: "Roboto Mono", monospace; font-size: 0.85rem; color: var(--ink-soft); text-decoration: none; padding: 8px 10px; }
-  .menu-simples a:hover { color: var(--ink); }
 
   .timeline { display: flex; flex-direction: column; border-left: 2px solid var(--linha); margin: 24px 0 0 8px; }
   .fase { position: relative; padding: 0 0 26px 28px; }
@@ -42,7 +39,8 @@
 <header class="topo">
   <div class="largo">
     <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="36" height="36" alt=""><span>Espaço Jovem</span></a>
-    <nav class="menu-simples" aria-label="Navegação">
+    <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Navegação">
       <a href="../">Site</a>
       <a href="../calendario/">Calendário</a>
       <a href="../neurodiversidade/">Neurodiversidade</a>
@@ -149,5 +147,17 @@
   </div>
 </footer>
 
+<script>
+  // Menu no celular
+  const botao = document.getElementById("botao-menu");
+  const menu = document.getElementById("menu");
+  botao.addEventListener("click", () => {
+    const aberto = menu.classList.toggle("aberto");
+    botao.setAttribute("aria-expanded", aberto);
+  });
+  menu.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
+  });
+</script>
 </body>
 </html>

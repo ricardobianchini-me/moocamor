@@ -60,10 +60,7 @@
   .checklist { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
   .checklist label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
   .checklist input { margin-top: 6px; width: 18px; height: 18px; accent-color: var(--petroleo); flex-shrink: 0; }
-  .menu-simples { display: flex; gap: 2px; margin-left: auto; }
-  .menu-simples a { font-family: "Roboto Mono", monospace; font-size: 0.85rem; color: var(--ink-soft); text-decoration: none; padding: 8px 10px; }
-  .menu-simples a:hover { color: var(--ink); }
-  @media (max-width: 480px) { .wordmark span { display: none; } .menu-simples a { padding: 8px 7px; } }
+  @media (max-width: 480px) { .wordmark span { display: none; } }
   @media print { .barra-acoes, .topo { display: none !important; } details.aula { break-inside: avoid; } }
 </style>
 </head>
@@ -72,7 +69,8 @@
 <header class="topo">
   <div class="largo">
     <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="36" height="36" alt=""><span>Espaço Jovem</span></a>
-    <nav class="menu-simples" aria-label="Navegação">
+    <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Navegação">
       <a href="../">Site</a>
       <a href="../plano/">Plano</a>
       <a href="../calendario/">Calendário</a>
@@ -307,6 +305,18 @@
   });
 
   if (liberado()) mostrarAulas();
+</script>
+<script>
+  // Menu no celular
+  const botaoMenu = document.getElementById("botao-menu");
+  const menuNav = document.getElementById("menu");
+  botaoMenu.addEventListener("click", () => {
+    const aberto = menuNav.classList.toggle("aberto");
+    botaoMenu.setAttribute("aria-expanded", aberto);
+  });
+  menuNav.addEventListener("click", (e) => {
+    if (e.target.tagName === "A" && !e.target.hidden) { menuNav.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", "false"); }
+  });
 </script>
 </body>
 </html>
