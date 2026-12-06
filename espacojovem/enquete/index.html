@@ -193,26 +193,8 @@
   </fieldset>
 
   <fieldset style="--c:var(--ambar);--on:#2a1606">
-    <legend><span class="n" data-num="dias">4</span><h2>Dias e horários</h2></legend>
-    <p class="explica"><b>A turma atual já está decidida: sábados, quinzenal (2ª e 4ª semana do mês), das 14h às 15h30.</b> As opções abaixo não mudam esse horário: servem só para planejar a expansão, quando surgirem novas turmas. Marque os dias que também funcionariam para vocês, além do sábado.</p>
-    <div class="pergunta">
-      <div class="opcoes coluna-unica">
-        <label><input type="checkbox" name="horarios" value="ter-tarde"><span>Terça à tarde <small>14h às 16h</small></span></label>
-        <label><input type="checkbox" name="horarios" value="ter-noite"><span>Terça à noite <small>18h30 às 20h</small></span></label>
-        <label><input type="checkbox" name="horarios" value="qua-noite"><span>Quarta à noite <small>18h30 às 20h</small></span></label>
-        <label><input type="checkbox" name="horarios" value="sab-manha"><span>Sábado de manhã <small>9h às 11h30</small></span></label>
-        <label><input type="checkbox" name="horarios" value="dom-pet"><span>1º domingo do mês <small>junto com o PET Fraterno</small></span></label>
-      </div>
-    </div>
-    <div class="pergunta"><label for="horarioOutro">Outro dia ou horário <small>(opcional)</small></label><input type="text" id="horarioOutro" name="horarioOutro" maxlength="120" placeholder="Ex.: sábado à tarde"></div>
-    <div class="pergunta">
-      <span class="rotulo">Com que frequência vocês viriam, se pudessem escolher?</span>
-      <div class="opcoes">
-        <label><input type="radio" name="frequencia" value="quinzenal"><span>Quinzenal <small>(já é o combinado atual)</small></span></label>
-        <label><input type="radio" name="frequencia" value="semanal"><span>Semanal</span></label>
-        <label><input type="radio" name="frequencia" value="mensal"><span>Mensal</span></label>
-      </div>
-    </div>
+    <legend><span class="n" data-num="dias">4</span><h2>Horário do encontro</h2></legend>
+    <p class="explica"><b>A turma já está decidida: sábados, quinzenal (2ª e 4ª semana do mês), das 14h às 15h30.</b> As perguntas abaixo são só para planejar detalhes extras, sem mudar esse horário.</p>
     <div class="pergunta">
       <span class="rotulo">Participaria de um encontro virtual complementar, quinzenal, entre os encontros presenciais?</span>
       <div class="opcoes">
@@ -384,8 +366,7 @@
     if (!quem) { msg.className = "msg erro"; msg.textContent = "Responda a pergunta 1: quem está respondendo."; form.querySelector('[name="quem"]').focus(); return; }
     if (!document.getElementById("consentimento").checked) { msg.className = "msg erro"; msg.textContent = "Marque a autorização no final para enviar."; document.getElementById("consentimento").focus(); return; }
 
-    const dados = { quem, horarios: marcados("horarios"), horarioOutro: valor("horarioOutro"), frequencia: valor("frequencia"),
-      virtualQuinzenal: valor("virtualQuinzenal"), atividadesCasa: valor("atividadesCasa"),
+    const dados = { quem, virtualQuinzenal: valor("virtualQuinzenal"), atividadesCasa: valor("atividadesCasa"),
       temas: marcados("temas"), atividades: marcados("atividades"), sugestoes: valor("sugestoes"), consentimento: true, criadoEm: "__ts__" };
     if (quem === "responsavel") {
       Object.assign(dados, { nome: valor("nome"), whatsapp: valor("whatsapp"), frequenta: valor("frequenta"), quantos: valor("quantos"),
