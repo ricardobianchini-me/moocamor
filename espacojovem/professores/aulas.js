@@ -22,7 +22,7 @@ window.ESPACO_JOVEM_FONTES = {
 
 window.ESPACO_JOVEM_AULAS = {
   titulo: "Planejamento anual",
-  status: "Proposta para aprovação das dirigentes",
+  status: "Aguardando aceite do grupo de trabalho",
   nota: "Um tema por mês, trabalhado nos dois encontros quinzenais. O grupo inicial fechou para 8 a 15 anos, numa turma única; cada aula ainda traz dois roteiros (8 a 11 e 12 a 15 anos) para adaptar a linguagem dentro da mesma turma. A vivência é um convite, nunca uma cobrança.",
   aulas: [
     {
