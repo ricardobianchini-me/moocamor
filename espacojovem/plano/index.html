@@ -188,6 +188,7 @@
   </div>
 </footer>
 
+<script src="../pin-professores.js"></script>
 <script>
   // Menu no celular
   const botao = document.getElementById("botao-menu");
@@ -202,14 +203,8 @@
 
   // Porta simples, mesmo PIN da área dos professores (hábito já conhecido do
   // grupo). Não protege segredo real: só evita que a página de bastidor seja
-  // vista por quem chega direto no endereço.
-  const PIN_HASH = "210c8b8d02f9f50584ea271549993fe7e2d6563339e8e63be230ef4279652dfe";
+  // vista por quem chega direto no endereço. Hash em pin-professores.js.
   const CHAVE = "espacojovem.professores";
-
-  async function sha256(texto) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  }
 
   function liberar() {
     document.getElementById("portao").hidden = true;
@@ -218,7 +213,7 @@
   }
 
   try {
-    if (sessionStorage.getItem(CHAVE) === PIN_HASH) liberar();
+    if (sessionStorage.getItem(CHAVE) === PIN_PROFESSORES_HASH) liberar();
   } catch (e) {}
 
   document.getElementById("form-pin").addEventListener("submit", async (ev) => {
@@ -226,7 +221,7 @@
     const pin = document.getElementById("pin").value.trim();
     const erro = document.getElementById("erro");
     try {
-      if ((await sha256("espacojovem:" + pin)) !== PIN_HASH) {
+      if (!(await pinProfessoresValido(pin))) {
         erro.textContent = "PIN incorreto.";
         return;
       }
@@ -235,7 +230,7 @@
       return;
     }
     erro.textContent = "";
-    try { sessionStorage.setItem(CHAVE, PIN_HASH); } catch (e) {}
+    try { sessionStorage.setItem(CHAVE, PIN_PROFESSORES_HASH); } catch (e) {}
     liberar();
   });
 </script>
