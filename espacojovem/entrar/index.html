@@ -146,12 +146,17 @@
     document.getElementById("area").classList.remove("oculto");
     document.getElementById("sair").hidden = false;
     document.getElementById("titulo-hero").textContent = "Bem-vindo(a) de volta";
-    document.getElementById("texto-hero").textContent = "Acompanhe as atividades e a presença.";
+    document.getElementById("texto-hero").textContent = filhos.length === 1
+      ? `Atividades e presença de ${filhos[0].nome}.`
+      : "Acompanhe as atividades e a presença.";
 
     const chips = document.getElementById("filhos-chips");
     filhoAtivo = filhos[0]?.cadastroId || null;
-    if (filhos.length <= 1) {
+    if (filhos.length === 0) {
       chips.hidden = true;
+    } else if (filhos.length === 1) {
+      chips.hidden = false;
+      chips.innerHTML = `<span class="filho-chip" aria-pressed="true" style="cursor:default">${esc(filhos[0].nome)}</span>`;
     } else {
       chips.hidden = false;
       chips.innerHTML = filhos.map((f) => `<button type="button" class="filho-chip" data-id="${esc(f.cadastroId)}" aria-pressed="${f.cadastroId === filhoAtivo}">${esc(f.nome)}</button>`).join("");
