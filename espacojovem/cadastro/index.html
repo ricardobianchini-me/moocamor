@@ -126,7 +126,10 @@
         <label><input type="checkbox" name="restricao" value="nenhuma"><span>Nenhuma</span></label>
         <label><input type="checkbox" name="restricao" value="alergia"><span>Alergia alimentar</span></label>
         <label><input type="checkbox" name="restricao" value="intolerancia-lactose"><span>Intolerância a lactose</span></label>
+        <label><input type="checkbox" name="restricao" value="doenca-celiaca"><span>Doença celíaca (sem glúten)</span></label>
         <label><input type="checkbox" name="restricao" value="vegetariano"><span>Vegetariano(a)</span></label>
+        <label><input type="checkbox" name="restricao" value="vegano"><span>Vegano(a)</span></label>
+        <label><input type="checkbox" name="restricao" value="diabetes"><span>Diabetes</span></label>
         <label><input type="checkbox" name="restricao" value="outra"><span>Outra</span></label>
       </div>
     </div>
@@ -136,7 +139,12 @@
       <div class="opcoes">
         <label><input type="checkbox" name="condicao" value="nenhuma"><span>Nenhuma</span></label>
         <label><input type="checkbox" name="condicao" value="tdah"><span>TDAH</span></label>
-        <label><input type="checkbox" name="condicao" value="tea"><span>TEA</span></label>
+        <label><input type="checkbox" name="condicao" value="tea"><span>TEA (Autismo)</span></label>
+        <label><input type="checkbox" name="condicao" value="dislexia"><span>Dislexia</span></label>
+        <label><input type="checkbox" name="condicao" value="dificuldade-aprendizagem"><span>Dificuldade de aprendizagem</span></label>
+        <label><input type="checkbox" name="condicao" value="ansiedade"><span>Ansiedade</span></label>
+        <label><input type="checkbox" name="condicao" value="deficiencia-fisica"><span>Deficiência física</span></label>
+        <label><input type="checkbox" name="condicao" value="deficiencia-intelectual"><span>Deficiência intelectual</span></label>
         <label><input type="checkbox" name="condicao" value="outra"><span>Outra</span></label>
       </div>
     </div>
@@ -205,6 +213,20 @@
   function marcados(nome) {
     return [...form.querySelectorAll(`[name="${nome}"]:checked`)].map((e) => e.value);
   }
+
+  // "Nenhuma" é exclusiva: marcar outra opção desmarca "Nenhuma", e vice-versa.
+  ["restricao", "condicao"].forEach((nome) => {
+    const caixas = [...form.querySelectorAll(`[name="${nome}"]`)];
+    caixas.forEach((caixa) => {
+      caixa.addEventListener("change", () => {
+        if (caixa.value === "nenhuma" && caixa.checked) {
+          caixas.forEach((c) => { if (c.value !== "nenhuma") c.checked = false; });
+        } else if (caixa.value !== "nenhuma" && caixa.checked) {
+          caixas.forEach((c) => { if (c.value === "nenhuma") c.checked = false; });
+        }
+      });
+    });
+  });
 
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
