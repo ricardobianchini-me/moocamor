@@ -56,6 +56,10 @@
   .msg { font-size: 0.9rem; margin-top: 10px; }
   .msg.erro { color: #c23b2a; }
   .msg.ok { color: var(--petroleo-esc); }
+
+  .btn.roxo { background: var(--roxo); color: #fff; }
+  .btn.claro { background: var(--branco); color: var(--ink); border: 1.5px solid var(--linha); }
+  .botoes-whatsapp { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -208,6 +212,40 @@
   const RESTRICAO_ROTULO = { alergia: "Alergia alimentar", "intolerancia-lactose": "Intolerância a lactose", "doenca-celiaca": "Doença celíaca", vegetariano: "Vegetariano(a)", vegano: "Vegano(a)", diabetes: "Diabetes", outra: "Restrição (outra)" };
   const CONDICAO_ROTULO = { tdah: "TDAH", tea: "TEA (Autismo)", dislexia: "Dislexia", "dificuldade-aprendizagem": "Dificuldade de aprendizagem", ansiedade: "Ansiedade", "deficiencia-fisica": "Deficiência física", "deficiencia-intelectual": "Deficiência intelectual", outra: "Condição (outra)" };
 
+  const URL_ENTRAR = "https://moocamor.duckdns.org/espacojovem/entrar/";
+
+  function telefoneWhatsapp(bruto) {
+    let digitos = String(bruto || "").replace(/\D/g, "");
+    if (!digitos) return "";
+    if (!digitos.startsWith("55") && (digitos.length === 10 || digitos.length === 11)) digitos = "55" + digitos;
+    return digitos;
+  }
+
+  function linkWhatsapp(numero, mensagem) {
+    return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+  }
+
+  function responsaveisDaFamilia(filhos) {
+    const vistos = new Map();
+    for (const f of filhos) {
+      const c = cadastros.find((x) => x.id === f.cadastroId);
+      const numero = c && telefoneWhatsapp(c.respWhatsapp);
+      if (numero && !vistos.has(numero)) vistos.set(numero, c.respNome || "Responsável");
+    }
+    return vistos;
+  }
+
+  function blocoBotoesWhatsapp(filhos, nomes, codigo) {
+    const responsaveis = responsaveisDaFamilia(filhos);
+    if (responsaveis.size === 0) {
+      return '<p class="detalhe-chip">Nenhum WhatsApp de responsável encontrado no cadastro — repasse o código manualmente.</p>';
+    }
+    const mensagem = `Olá! Aqui está o código de acesso à área da família do Espaço Jovem, para acompanhar as atividades e a presença de ${nomes}: *${codigo}*. Acesse em ${URL_ENTRAR} — guarde em local seguro, esse código é só da sua família.`;
+    const botoes = [...responsaveis].map(([numero, nome]) =>
+      `<a class="btn petroleo" href="${esc(linkWhatsapp(numero, mensagem))}" target="_blank" rel="noopener">Enviar por WhatsApp (${esc(nome)})</a>`).join("");
+    return `<div class="botoes-whatsapp">${botoes}</div>`;
+  }
+
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
@@ -287,8 +325,33 @@
     document.getElementById("familias-vazio").hidden = familias.length > 0;
     lista.innerHTML = familias.map((f) => {
       const nomes = (f.filhos || []).map((x) => esc(x.nome)).join(", ") || "(sem filhos)";
-      return `<div class="familia-existente"><b>${nomes}</b></div>`;
+      return `
+        <div class="familia-existente" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <b>${nomes}</b>
+          <button class="btn claro" type="button" data-novo-codigo="${esc(f.id)}" style="white-space:nowrap">Gerar novo código</button>
+        </div>`;
     }).join("");
+    lista.querySelectorAll("[data-novo-codigo]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        if (!confirm("Gerar um novo código para esta família? O código antigo deixa de funcionar imediatamente.")) return;
+        try {
+          const familia = familias.find((f) => f.id === b.dataset.novoCodigo);
+          const nomes = b.closest(".familia-existente").querySelector("b").textContent;
+          const resp = await chamar("/familias/" + encodeURIComponent(b.dataset.novoCodigo) + "/novo-codigo", { method: "POST" });
+          const bloco = document.getElementById("resultado-codigo");
+          bloco.hidden = false;
+          bloco.className = "resultado-codigo";
+          bloco.innerHTML = `
+            <p>Novo código de acesso para ${esc(nomes)}</p>
+            <div class="codigo">${esc(resp.codigo)}</div>
+            <p>Anote ou copie agora: esse código não aparece de novo depois de sair desta tela. Entregue à família por um canal seguro (não poste em grupos públicos). O código antigo já não funciona mais.</p>
+            ${blocoBotoesWhatsapp(familia?.filhos || [], nomes, resp.codigo)}`;
+          bloco.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (e) {
+          alert("Não foi possível gerar o novo código: " + e.message);
+        }
+      });
+    });
   }
 
   const TIPO_ROTULO = { encontro: "Atividade do encontro", casa: "Atividade para casa", lembrete: "Lembrete", link: "Link do encontro virtual" };
@@ -401,13 +464,15 @@
       .map((c) => ({ cadastroId: c.id, nome: c.alunoNome, nascimento: c.alunoNascimento }));
     try {
       const resp = await chamar("/familias/criar", { method: "POST", body: JSON.stringify({ filhos }) });
+      const nomes = filhos.map((f) => f.nome).join(", ");
       const bloco = document.getElementById("resultado-codigo");
       bloco.hidden = false;
       bloco.className = "resultado-codigo";
       bloco.innerHTML = `
-        <p>Código de acesso para ${esc(filhos.map((f) => f.nome).join(", "))}</p>
+        <p>Código de acesso para ${esc(nomes)}</p>
         <div class="codigo">${esc(resp.codigo)}</div>
-        <p>Anote ou copie agora: esse código não aparece de novo depois de sair desta tela. Entregue à família por um canal seguro (não poste em grupos públicos).</p>`;
+        <p>Anote ou copie agora: esse código não aparece de novo depois de sair desta tela. Entregue à família por um canal seguro (não poste em grupos públicos).</p>
+        ${blocoBotoesWhatsapp(filhos, nomes, resp.codigo)}`;
       bloco.scrollIntoView({ behavior: "smooth", block: "center" });
       selecionados.clear();
       await carregar();
