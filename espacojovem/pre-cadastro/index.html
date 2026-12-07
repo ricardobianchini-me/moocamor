@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pré-cadastro — Espaço Jovem</title>
+<meta name="description" content="Deixe seu e-mail e receba o link do cadastro completo do Espaço Jovem.">
+<meta name="theme-color" content="#123c3f">
+<link rel="icon" type="image/png" href="../icone-espaco-jovem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .faixa { background: linear-gradient(135deg, rgba(18, 60, 63, 0.94), rgba(29, 107, 110, 0.88) 50%, rgba(118, 82, 168, 0.90)), url("../padrao-espaco-jovem.jpg") center / 480px auto repeat; color: #fff; text-align: center; padding: 56px 20px 60px; }
+  .logos-faixa { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .faixa img { width: 110px; height: 110px; border-radius: 50%; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.10); }
+  .faixa .selo-fraternidade-hero img { width: auto; height: 64px; border-radius: 0; box-shadow: none; }
+  .faixa h1 { font-weight: 700; font-size: clamp(2rem, 6vw, 2.8rem); }
+  .faixa p { margin: 10px auto 0; max-width: 54ch; opacity: 0.94; }
+
+  .caixa-forms { max-width: 520px; margin: -32px auto 90px; padding: 0 16px; }
+  .cartao { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 24px; padding: 30px 28px; box-shadow: var(--sombra); }
+  .pergunta { margin: 0 0 16px; }
+  .pergunta label { display: block; font-family: "Poppins", sans-serif; font-weight: 600; margin-bottom: 8px; }
+  input[type="text"], input[type="email"] {
+    width: 100%; font: inherit; color: var(--ink); background: var(--creme); border: 1.5px solid var(--linha); border-radius: 14px; padding: 12px 14px;
+  }
+  input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .enviar { text-align: center; margin-top: 4px; }
+  .enviar .btn { width: 100%; font-size: 1.05rem; padding: 15px 20px; }
+  .msg { text-align: center; min-height: 1.5em; margin: 12px 0 0; font-weight: 700; }
+  .msg.erro { color: #c23b2a; }
+
+  .resultado { max-width: 520px; margin: -32px auto 90px; padding: 0 16px; }
+  .resultado .cartao { text-align: center; }
+  .resultado h2 { font-size: 1.6rem; margin-bottom: 8px; }
+  .resultado p { color: var(--ink-soft); }
+  .resultado .btn { display: inline-block; margin-top: 18px; font-size: 1.05rem; padding: 15px 30px; }
+  .resultado .nota { font-size: 0.86rem; margin-top: 16px; }
+  .oculto { display: none !important; }
+  @media (max-width: 480px) { .wordmark span { display: none; } .cartao { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="largo">
+    <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="36" height="36" alt=""><span>Espaço Jovem</span></a>
+    <a class="selo-fraternidade" href="https://www.fraternidadedoamor.org.br" target="_blank" rel="noopener"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></a>
+    <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Navegação"><a href="../">Site</a></nav>
+  </div>
+</header>
+
+<section class="faixa">
+  <div class="logos-faixa">
+    <img src="../logo-espaco-jovem.jpg" width="110" height="110" alt="Logo do Espaço Jovem">
+    <span class="selo-fraternidade-hero"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></span>
+  </div>
+  <p class="olho">Antes da matrícula</p>
+  <h1>Vamos começar?</h1>
+  <p>Deixe seu nome e e-mail para receber o link do cadastro completo da criança ou adolescente.</p>
+</section>
+
+<div class="caixa-forms" id="caixa-form">
+  <div class="cartao">
+    <form id="pre" novalidate>
+      <div class="pergunta"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" maxlength="120" autocomplete="name" required></div>
+      <div class="pergunta"><label for="email">Seu e-mail</label><input type="email" id="email" name="email" maxlength="120" autocomplete="email" required></div>
+      <div class="enviar">
+        <button class="btn laranja" type="submit" id="botao-enviar">Quero me cadastrar</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="resultado oculto" id="caixa-resultado">
+  <div class="cartao">
+    <h2>Pronto!</h2>
+    <p>Agora é só clicar no botão abaixo para fazer o cadastro completo, com os dados da criança ou adolescente.</p>
+    <a class="btn laranja" href="../cadastro/">Ir para o cadastro completo</a>
+    <p class="nota">Guardamos seu e-mail só para o caso de a coordenação precisar retomar contato, se o cadastro não for concluído.</p>
+  </div>
+</div>
+
+<footer class="rodape">
+  <div class="coluna">
+    <h3>Fraternidade do Amor</h3>
+    <p>Rua Madre de Deus, 915, Mooca, São Paulo (SP)</p>
+    <p class="creditos">Educar para o amor · Vivenciar o bem · Fortalecer os laços</p>
+  </div>
+</footer>
+
+<script>
+  // Grava pelo serviço da casa (/moocamor-api). O caminho espacoJovemPreCadastro/interessados/
+  // aceita escrita sem PIN, mas não é legível pela internet (regras do Firebase) — mesmo
+  // padrão já usado em espacojovem/enquete/ e espacojovem/cadastro/.
+  const API = "/moocamor-api/db/write";
+  const CAMINHO = "espacoJovemPreCadastro/interessados/";
+  const form = document.getElementById("pre");
+  const msg = document.getElementById("msg");
+
+  function novaChave() {
+    const t = Date.now().toString(36).padStart(9, "0");
+    let r = "";
+    while (r.length < 11) r += Math.random().toString(36).slice(2);
+    return t + r.slice(0, 11);
+  }
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    msg.className = "msg"; msg.textContent = "";
+    if (!form.reportValidity()) return;
+
+    const dados = {
+      nome: document.getElementById("nome").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      criadoEm: "__ts__",
+    };
+
+    const botao = document.getElementById("botao-enviar");
+    botao.disabled = true; msg.textContent = "Enviando…";
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ op: "set", path: CAMINHO + novaChave(), data: dados }) });
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById("caixa-form").classList.add("oculto");
+      document.getElementById("caixa-resultado").classList.remove("oculto");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      msg.className = "msg erro";
+      msg.textContent = "Não conseguimos enviar agora. Tente de novo em instantes.";
+    } finally {
+      botao.disabled = false;
+    }
+  });
+
+  // Menu no celular
+  const botaoMenu = document.getElementById("botao-menu");
+  const menuNav = document.getElementById("menu");
+  botaoMenu.addEventListener("click", () => {
+    const aberto = menuNav.classList.toggle("aberto");
+    botaoMenu.setAttribute("aria-expanded", aberto);
+  });
+  menuNav.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") { menuNav.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", "false"); }
+  });
+</script>
+</body>
+</html>
