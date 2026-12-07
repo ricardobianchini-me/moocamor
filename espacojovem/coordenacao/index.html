@@ -60,6 +60,28 @@
   .btn.roxo { background: var(--roxo); color: #fff; }
   .btn.claro { background: var(--branco); color: var(--ink); border: 1.5px solid var(--linha); }
   .botoes-whatsapp { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+
+  .chip.aviso { background: var(--ambar-soft); color: #7a4d06; }
+
+  dialog#modal-editar { border: none; border-radius: 20px; padding: 0; max-width: 560px; width: 92vw; box-shadow: var(--sombra); background: var(--branco); color: var(--ink); }
+  dialog#modal-editar::backdrop { background: rgba(0, 0, 0, 0.5); }
+  .modal-corpo { padding: 26px 26px 22px; max-height: 84vh; overflow-y: auto; }
+  .modal-corpo h3 { margin: 0 0 16px; }
+  .modal-corpo .pergunta { margin: 0 0 14px; }
+  .modal-corpo label.rotulo { display: block; font-family: "Poppins", sans-serif; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+  .modal-corpo input[type="text"], .modal-corpo input[type="tel"], .modal-corpo input[type="email"], .modal-corpo input[type="date"], .modal-corpo textarea {
+    width: 100%; font: inherit; color: var(--ink); background: var(--creme); border: 1.5px solid var(--linha); border-radius: 12px; padding: 10px 12px;
+  }
+  .modal-corpo .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modal-corpo .caixas { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+  .modal-corpo .caixas label { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; }
+  .modal-corpo .consent { display: flex; align-items: flex-start; gap: 8px; font-size: 0.88rem; margin-top: 4px; }
+  .modal-botoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+  @media (max-width: 480px) { .modal-corpo .grade2 { grid-template-columns: 1fr; } }
+
+  .tabela-resumo { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .tabela-resumo th, .tabela-resumo td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linha); }
+  .tabela-resumo th { font-family: "Poppins", sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -107,6 +129,16 @@
     </div>
 
     <div id="resultado-codigo" hidden></div>
+
+    <section class="secao" style="padding:24px 0">
+      <div class="cab" style="margin-bottom:14px">
+        <p class="olho">Antes da matrícula</p>
+        <h2>Pré-cadastros recebidos</h2>
+      </div>
+      <p id="pre-carregando" class="carregando">Carregando…</p>
+      <p id="pre-vazio" class="vazio" hidden>Ninguém deixou nome e e-mail no pré-cadastro ainda.</p>
+      <div id="lista-pre"></div>
+    </section>
 
     <section class="secao branca" style="padding:24px 0">
       <div class="cab" style="margin-bottom:14px">
@@ -186,10 +218,61 @@
       <p class="msg" id="msg-presenca"></p>
     </section>
 
+    <section class="secao" style="padding:24px 0 48px">
+      <div class="cab" style="margin-bottom:14px">
+        <p class="olho">Acompanhamento</p>
+        <h2>Resumo de presença</h2>
+      </div>
+      <p id="resumo-carregando" class="carregando">Carregando…</p>
+      <p id="resumo-vazio" class="vazio" hidden>Nenhuma presença marcada ainda.</p>
+      <div id="tabela-resumo-wrap" style="overflow-x:auto"></div>
+    </section>
+
   </div>
 </main>
 
 </div>
+
+<dialog id="modal-editar">
+  <div class="modal-corpo">
+    <h3>Editar cadastro</h3>
+    <form id="form-editar">
+      <input type="hidden" id="ed-id">
+      <div class="pergunta"><label class="rotulo" for="ed-respNome">Nome do responsável</label><input type="text" id="ed-respNome" required></div>
+      <div class="pergunta grade2">
+        <div><label class="rotulo" for="ed-respParentesco">Parentesco</label>
+          <select id="ed-respParentesco" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)">
+            <option value="mae">Mãe</option><option value="pai">Pai</option><option value="responsavel-legal">Responsável legal</option><option value="outro">Outro</option>
+          </select>
+        </div>
+        <div><label class="rotulo" for="ed-respWhatsapp">WhatsApp</label><input type="tel" id="ed-respWhatsapp"></div>
+      </div>
+      <div class="pergunta"><label class="rotulo" for="ed-respEmail">E-mail</label><input type="email" id="ed-respEmail"></div>
+      <div class="pergunta grade2">
+        <div><label class="rotulo" for="ed-alunoNome">Nome da criança/adolescente</label><input type="text" id="ed-alunoNome" required></div>
+        <div><label class="rotulo" for="ed-alunoNascimento">Nascimento</label><input type="date" id="ed-alunoNascimento"></div>
+      </div>
+      <div class="pergunta"><label class="rotulo">Restrição alimentar</label>
+        <div class="caixas" id="ed-restricao"></div>
+      </div>
+      <div class="pergunta"><label class="rotulo" for="ed-restricaoDetalhe">Detalhes da restrição</label><textarea id="ed-restricaoDetalhe" rows="2"></textarea></div>
+      <div class="pergunta"><label class="rotulo">Condição</label>
+        <div class="caixas" id="ed-condicao"></div>
+      </div>
+      <div class="pergunta"><label class="rotulo" for="ed-condicaoDetalhe">O que a equipe deveria saber</label><textarea id="ed-condicaoDetalhe" rows="2"></textarea></div>
+      <div class="pergunta grade2">
+        <div><label class="rotulo" for="ed-emergenciaNome">Contato de emergência</label><input type="text" id="ed-emergenciaNome"></div>
+        <div><label class="rotulo" for="ed-emergenciaTelefone">Telefone</label><input type="tel" id="ed-emergenciaTelefone"></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="ed-autorizaAcessoFilho"><span>Autoriza que o filho(a) acesse diretamente a área de atividades com o código da família.</span></label>
+      <p class="msg" id="msg-editar"></p>
+      <div class="modal-botoes">
+        <button type="button" class="btn claro" id="btn-cancelar-editar">Cancelar</button>
+        <button type="submit" class="btn roxo">Salvar</button>
+      </div>
+    </form>
+  </div>
+</dialog>
 
 <script>
   // Menu no celular
@@ -295,11 +378,12 @@
         <div class="cartao-cadastro">
           <input type="checkbox" data-id="${esc(c.id)}" ${jaTemFamilia ? "disabled" : ""} ${selecionados.has(c.id) ? "checked" : ""}>
           <div>
-            <h3>${esc(c.alunoNome || "(sem nome)")} ${jaTemFamilia ? '<span class="chip familia">já tem família</span>' : ""}</h3>
+            <h3>${esc(c.alunoNome || "(sem nome)")} ${jaTemFamilia ? '<span class="chip familia">já tem família</span>' : ""} ${!c.autorizaAcessoFilho ? '<span class="chip aviso">sem autorização de acesso direto</span>' : ""}</h3>
             <p class="linha-meta">Nasc.: ${esc(c.alunoNascimento || "—")} · Responsável: ${esc(c.respNome || "—")} (${esc(c.respParentesco || "—")}) · WhatsApp: ${esc(c.respWhatsapp || "—")}</p>
             ${chipsRestricao}${chipsCondicao}
             ${c.restricaoDetalhe ? `<p class="detalhe-chip"><b>Alimentação:</b> ${esc(c.restricaoDetalhe)}</p>` : ""}
             ${c.condicaoDetalhe ? `<p class="detalhe-chip"><b>Cuidados:</b> ${esc(c.condicaoDetalhe)}</p>` : ""}
+            <p class="detalhe-chip"><button type="button" class="btn claro" data-editar="${esc(c.id)}" style="padding:5px 12px;font-size:0.82rem">Editar cadastro</button></p>
           </div>
         </div>`;
     }).join("");
@@ -309,7 +393,111 @@
         atualizarBarraCriar();
       });
     });
+    lista.querySelectorAll("[data-editar]").forEach((b) => {
+      b.addEventListener("click", () => abrirEditar(b.dataset.editar));
+    });
     atualizarBarraCriar();
+  }
+
+  function montarCaixas(containerId, rotulos, selecionadosAtuais) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = Object.entries(rotulos).map(([valor, rotulo]) =>
+      `<label><input type="checkbox" value="${esc(valor)}" ${selecionadosAtuais.includes(valor) ? "checked" : ""}>${esc(rotulo)}</label>`).join("");
+  }
+
+  function lerCaixas(containerId) {
+    return [...document.querySelectorAll(`#${containerId} input:checked`)].map((i) => i.value);
+  }
+
+  const modalEditar = document.getElementById("modal-editar");
+
+  function abrirEditar(cadastroId) {
+    const c = cadastros.find((x) => x.id === cadastroId);
+    if (!c) return;
+    document.getElementById("ed-id").value = c.id;
+    document.getElementById("ed-respNome").value = c.respNome || "";
+    document.getElementById("ed-respParentesco").value = c.respParentesco || "mae";
+    document.getElementById("ed-respWhatsapp").value = c.respWhatsapp || "";
+    document.getElementById("ed-respEmail").value = c.respEmail || "";
+    document.getElementById("ed-alunoNome").value = c.alunoNome || "";
+    document.getElementById("ed-alunoNascimento").value = c.alunoNascimento || "";
+    document.getElementById("ed-restricaoDetalhe").value = c.restricaoDetalhe || "";
+    document.getElementById("ed-condicaoDetalhe").value = c.condicaoDetalhe || "";
+    document.getElementById("ed-emergenciaNome").value = c.emergenciaNome || "";
+    document.getElementById("ed-emergenciaTelefone").value = c.emergenciaTelefone || "";
+    document.getElementById("ed-autorizaAcessoFilho").checked = !!c.autorizaAcessoFilho;
+    montarCaixas("ed-restricao", RESTRICAO_ROTULO, c.restricao || []);
+    montarCaixas("ed-condicao", CONDICAO_ROTULO, c.condicao || []);
+    document.getElementById("msg-editar").textContent = "";
+    modalEditar.showModal();
+  }
+
+  document.getElementById("btn-cancelar-editar").addEventListener("click", () => modalEditar.close());
+
+  document.getElementById("form-editar").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const msg = document.getElementById("msg-editar");
+    msg.className = "msg"; msg.textContent = "Salvando…";
+    const corpo = {
+      respNome: document.getElementById("ed-respNome").value.trim(),
+      respParentesco: document.getElementById("ed-respParentesco").value,
+      respWhatsapp: document.getElementById("ed-respWhatsapp").value.trim(),
+      respEmail: document.getElementById("ed-respEmail").value.trim(),
+      alunoNome: document.getElementById("ed-alunoNome").value.trim(),
+      alunoNascimento: document.getElementById("ed-alunoNascimento").value,
+      restricao: lerCaixas("ed-restricao"),
+      restricaoDetalhe: document.getElementById("ed-restricaoDetalhe").value.trim(),
+      condicao: lerCaixas("ed-condicao"),
+      condicaoDetalhe: document.getElementById("ed-condicaoDetalhe").value.trim(),
+      emergenciaNome: document.getElementById("ed-emergenciaNome").value.trim(),
+      emergenciaTelefone: document.getElementById("ed-emergenciaTelefone").value.trim(),
+      autorizaAcessoFilho: document.getElementById("ed-autorizaAcessoFilho").checked,
+    };
+    try {
+      await chamar("/cadastro/" + encodeURIComponent(document.getElementById("ed-id").value), { method: "POST", body: JSON.stringify(corpo) });
+      modalEditar.close();
+      await carregar();
+    } catch (e) {
+      msg.className = "msg erro"; msg.textContent = e.message;
+    }
+  });
+
+  function renderPreCadastro(itens) {
+    document.getElementById("pre-carregando").hidden = true;
+    document.getElementById("pre-vazio").hidden = itens.length > 0;
+    const lista = document.getElementById("lista-pre");
+    lista.innerHTML = itens.map((p) => `
+      <div class="cartao-cadastro" style="grid-template-columns:1fr auto">
+        <div>
+          <h3>${esc(p.nome || "(sem nome)")}</h3>
+          <p class="linha-meta">${esc(p.email || "—")}</p>
+        </div>
+        <span class="chip ${p.jaCadastrado ? "familia" : "aviso"}">${p.jaCadastrado ? "já concluiu a matrícula" : "não concluiu ainda"}</span>
+      </div>`).join("");
+  }
+
+  async function carregarPreCadastro() {
+    const resp = await chamar("/pre-cadastro/listar");
+    renderPreCadastro(resp.itens || []);
+  }
+
+  function renderResumoPresenca(itens) {
+    document.getElementById("resumo-carregando").hidden = true;
+    document.getElementById("resumo-vazio").hidden = itens.length > 0;
+    const wrap = document.getElementById("tabela-resumo-wrap");
+    if (!itens.length) { wrap.innerHTML = ""; return; }
+    wrap.innerHTML = `
+      <table class="tabela-resumo">
+        <thead><tr><th>Aluno</th><th>Presenças</th><th>Faltas</th><th>Últimas faltas</th></tr></thead>
+        <tbody>
+          ${itens.map((i) => `<tr><td>${esc(nomeDoAluno(i.alunoId))}</td><td>${i.presentes}</td><td>${i.faltas}</td><td>${(i.faltasDatas || []).map(esc).join(", ") || "—"}</td></tr>`).join("")}
+        </tbody>
+      </table>`;
+  }
+
+  async function carregarResumoPresenca() {
+    const resp = await chamar("/presencas/resumo");
+    renderResumoPresenca(resp.itens || []);
   }
 
   function atualizarBarraCriar() {
@@ -399,6 +587,10 @@
     renderAtividadesAdmin();
   }
 
+  function alunoEstaEmFamilia(cadastroId) {
+    return familias.find((f) => (f.filhos || []).some((x) => x.cadastroId === cadastroId));
+  }
+
   document.getElementById("form-atividade").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const msg = document.getElementById("msg-atividade");
@@ -414,6 +606,23 @@
       await chamar("/atividades/criar", { method: "POST", body: JSON.stringify(corpo) });
       document.getElementById("form-atividade").reset();
       msg.className = "msg ok"; msg.textContent = "Publicado!";
+      const bloco = document.getElementById("resultado-codigo");
+      if (corpo.alunoId) {
+        const familia = alunoEstaEmFamilia(corpo.alunoId);
+        const nomeAluno = nomeDoAluno(corpo.alunoId);
+        if (familia) {
+          const mensagem = `Olá! Saiu uma novidade no Espaço Jovem para ${nomeAluno}: ${corpo.titulo}. Confira na área da família: ${URL_ENTRAR}`;
+          const responsaveis = responsaveisDaFamilia(familia.filhos || []);
+          if (responsaveis.size > 0) {
+            bloco.hidden = false;
+            bloco.className = "resultado-codigo";
+            bloco.innerHTML = `<p>Avisar a família de ${esc(nomeAluno)} sobre essa novidade?</p>
+              <div class="botoes-whatsapp">${[...responsaveis].map(([numero, nome]) =>
+                `<a class="btn petroleo" href="${esc(linkWhatsapp(numero, mensagem))}" target="_blank" rel="noopener">Enviar por WhatsApp (${esc(nome)})</a>`).join("")}</div>`;
+            bloco.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
       await carregarAtividades();
     } catch (e) {
       msg.className = "msg erro"; msg.textContent = e.message;
@@ -446,11 +655,13 @@
       renderCadastros();
       renderFamilias();
       preencherSelectAlunos();
-      await carregarAtividades();
+      await Promise.all([carregarAtividades(), carregarPreCadastro(), carregarResumoPresenca()]);
     } catch (e) {
       document.getElementById("cadastros-carregando").hidden = true;
       document.getElementById("familias-carregando").hidden = true;
       document.getElementById("atividades-carregando").hidden = true;
+      document.getElementById("pre-carregando").hidden = true;
+      document.getElementById("resumo-carregando").hidden = true;
       document.getElementById("aviso-sem-cred").hidden = false;
       document.getElementById("aviso-sem-cred").textContent = "Não foi possível carregar: " + e.message;
     }
@@ -459,9 +670,13 @@
   document.getElementById("btn-criar-familia").addEventListener("click", async () => {
     const msg = document.getElementById("msg-criar");
     msg.className = "msg"; msg.textContent = "";
-    const filhos = cadastros
-      .filter((c) => selecionados.has(c.id))
-      .map((c) => ({ cadastroId: c.id, nome: c.alunoNome, nascimento: c.alunoNascimento }));
+    const selecionadosCadastros = cadastros.filter((c) => selecionados.has(c.id));
+    const semAutorizacao = selecionadosCadastros.filter((c) => !c.autorizaAcessoFilho);
+    if (semAutorizacao.length > 0) {
+      const nomes = semAutorizacao.map((c) => c.alunoNome).join(", ");
+      if (!confirm(`${nomes}: o responsável não marcou a autorização de acesso direto no cadastro. Criar o código de acesso mesmo assim?`)) return;
+    }
+    const filhos = selecionadosCadastros.map((c) => ({ cadastroId: c.id, nome: c.alunoNome, nascimento: c.alunoNascimento }));
     try {
       const resp = await chamar("/familias/criar", { method: "POST", body: JSON.stringify({ filhos }) });
       const nomes = filhos.map((f) => f.nome).join(", ");
