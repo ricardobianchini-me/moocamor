@@ -287,8 +287,30 @@
     document.getElementById("familias-vazio").hidden = familias.length > 0;
     lista.innerHTML = familias.map((f) => {
       const nomes = (f.filhos || []).map((x) => esc(x.nome)).join(", ") || "(sem filhos)";
-      return `<div class="familia-existente"><b>${nomes}</b></div>`;
+      return `
+        <div class="familia-existente" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <b>${nomes}</b>
+          <button class="btn claro" type="button" data-novo-codigo="${esc(f.id)}" style="white-space:nowrap">Gerar novo código</button>
+        </div>`;
     }).join("");
+    lista.querySelectorAll("[data-novo-codigo]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        if (!confirm("Gerar um novo código para esta família? O código antigo deixa de funcionar imediatamente.")) return;
+        try {
+          const resp = await chamar("/familias/" + encodeURIComponent(b.dataset.novoCodigo) + "/novo-codigo", { method: "POST" });
+          const bloco = document.getElementById("resultado-codigo");
+          bloco.hidden = false;
+          bloco.className = "resultado-codigo";
+          bloco.innerHTML = `
+            <p>Novo código de acesso para ${esc(b.closest(".familia-existente").querySelector("b").textContent)}</p>
+            <div class="codigo">${esc(resp.codigo)}</div>
+            <p>Anote ou copie agora: esse código não aparece de novo depois de sair desta tela. Entregue à família por um canal seguro (não poste em grupos públicos). O código antigo já não funciona mais.</p>`;
+          bloco.scrollIntoView({ behavior: "smooth", block: "center" });
+        } catch (e) {
+          alert("Não foi possível gerar o novo código: " + e.message);
+        }
+      });
+    });
   }
 
   const TIPO_ROTULO = { encontro: "Atividade do encontro", casa: "Atividade para casa", lembrete: "Lembrete", link: "Link do encontro virtual" };
