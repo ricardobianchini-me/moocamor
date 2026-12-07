@@ -310,12 +310,21 @@
     return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
   }
 
+  function linkEmail(email, assunto, corpo) {
+    return `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+  }
+
   function responsaveisDaFamilia(filhos) {
+    // Chave por número (preferência) ou e-mail, pra não repetir o mesmo
+    // responsável quando ele aparece em mais de um filho da família.
     const vistos = new Map();
     for (const f of filhos) {
       const c = cadastros.find((x) => x.id === f.cadastroId);
-      const numero = c && telefoneWhatsapp(c.respWhatsapp);
-      if (numero && !vistos.has(numero)) vistos.set(numero, c.respNome || "Responsável");
+      if (!c) continue;
+      const numero = telefoneWhatsapp(c.respWhatsapp);
+      const email = (c.respEmail || "").trim();
+      const chave = numero || email;
+      if (chave && !vistos.has(chave)) vistos.set(chave, { nome: c.respNome || "Responsável", numero, email });
     }
     return vistos;
   }
@@ -323,11 +332,14 @@
   function blocoBotoesWhatsapp(filhos, nomes, codigo) {
     const responsaveis = responsaveisDaFamilia(filhos);
     if (responsaveis.size === 0) {
-      return '<p class="detalhe-chip">Nenhum WhatsApp de responsável encontrado no cadastro — repasse o código manualmente.</p>';
+      return '<p class="detalhe-chip">Nenhum WhatsApp nem e-mail de responsável encontrado no cadastro — repasse o código manualmente.</p>';
     }
     const mensagem = `Olá! Aqui está o código de acesso à área da família do Espaço Jovem, para acompanhar as atividades e a presença de ${nomes}: *${codigo}*. Acesse em ${URL_ENTRAR} — guarde em local seguro, esse código é só da sua família.`;
-    const botoes = [...responsaveis].map(([numero, nome]) =>
-      `<a class="btn petroleo" href="${esc(linkWhatsapp(numero, mensagem))}" target="_blank" rel="noopener">Enviar por WhatsApp (${esc(nome)})</a>`).join("");
+    const assunto = "Código de acesso à área da família do Espaço Jovem";
+    const botoes = [...responsaveis.values()].map((r) => r.numero
+      ? `<a class="btn petroleo" href="${esc(linkWhatsapp(r.numero, mensagem))}" target="_blank" rel="noopener">Enviar por WhatsApp (${esc(r.nome)})</a>`
+      : `<a class="btn claro" href="${esc(linkEmail(r.email, assunto, mensagem))}" target="_blank" rel="noopener">Enviar por e-mail (${esc(r.nome)})</a>`
+    ).join("");
     return `<div class="botoes-whatsapp">${botoes}</div>`;
   }
 
@@ -652,13 +664,16 @@
         const nomeAluno = nomeDoAluno(corpo.alunoId);
         if (familia) {
           const mensagem = `Olá! Saiu uma novidade no Espaço Jovem para ${nomeAluno}: ${corpo.titulo}. Confira na área da família: ${URL_ENTRAR}`;
+          const assuntoNovidade = `Novidade no Espaço Jovem: ${corpo.titulo}`;
           const responsaveis = responsaveisDaFamilia(familia.filhos || []);
           if (responsaveis.size > 0) {
             bloco.hidden = false;
             bloco.className = "resultado-codigo";
             bloco.innerHTML = `<p>Avisar a família de ${esc(nomeAluno)} sobre essa novidade?</p>
-              <div class="botoes-whatsapp">${[...responsaveis].map(([numero, nome]) =>
-                `<a class="btn petroleo" href="${esc(linkWhatsapp(numero, mensagem))}" target="_blank" rel="noopener">Enviar por WhatsApp (${esc(nome)})</a>`).join("")}</div>`;
+              <div class="botoes-whatsapp">${[...responsaveis.values()].map((r) => r.numero
+                ? `<a class="btn petroleo" href="${esc(linkWhatsapp(r.numero, mensagem))}" target="_blank" rel="noopener">Enviar por WhatsApp (${esc(r.nome)})</a>`
+                : `<a class="btn claro" href="${esc(linkEmail(r.email, assuntoNovidade, mensagem))}" target="_blank" rel="noopener">Enviar por e-mail (${esc(r.nome)})</a>`
+              ).join("")}</div>`;
             bloco.scrollIntoView({ behavior: "smooth", block: "center" });
           }
         }
