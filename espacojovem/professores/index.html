@@ -74,6 +74,7 @@
     <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
     <nav class="menu" id="menu" aria-label="Navegação">
       <a href="../">Site</a>
+      <a href="#mapa">Mapa do site</a>
       <a href="../calendario/">Calendário</a>
       <a href="../ideias/">Ideias</a>
       <a href="#" id="sair" hidden>Sair</a>
@@ -151,6 +152,53 @@
     const pares = (lista) => lista.map(([t, d]) => `<li><b>${esc(t)}:</b> ${esc(d)}</li>`).join("");
 
     document.getElementById("app").innerHTML = `
+      <section class="secao branca" id="mapa" style="padding-top:56px">
+        <div class="largo">
+          <div class="cab">
+            <p class="olho">Mapa do site</p>
+            <h2>Onde fica <span class="marca-texto">cada coisa</span></h2>
+            <p class="intro">Pra quem está chegando agora ou ficou um tempo fora: tudo que existe hoje no Espaço Jovem, o que é público e o que é só da equipe.</p>
+          </div>
+          <div class="dois">
+            <div class="bloco-texto">
+              <h3>Site público (sem PIN)</h3>
+              <ul class="lista-bolinha">
+                <li><b><a href="../">Página inicial</a>:</b> o projeto, agenda, manifesto, missão, conteúdo, famílias, voluntariado, acessibilidade.</li>
+                <li><b><a href="../calendario/">Calendário 2027</a>:</b> datas dos encontros, temas e formato (presencial/on-line/família).</li>
+                <li><b><a href="../enquete/">Enquete</a>:</b> ajuda a definir turmas, dias e horários com as famílias.</li>
+                <li><b><a href="../ideias/">Painel de ideias</a>:</b> qualquer pessoa pode deixar sugestão de conteúdo, atividade ou organização.</li>
+                <li><b><a href="../neurodiversidade/">Guia de neurodiversidade</a>:</b> como acolher, na prática, diferentes formas de comunicar e participar.</li>
+                <li><b><a href="../combinados/">Combinados de acolhimento</a>:</b> as regras combinadas pelo grupo, em linguagem simples (edição fica aqui embaixo).</li>
+                <li><b><a href="../apresentacao/">Apresentação à diretoria</a>:</b> o projeto explicado para quem aprova recursos.</li>
+              </ul>
+            </div>
+            <div class="bloco-texto">
+              <h3>Matrícula e área da família</h3>
+              <ul class="lista-bolinha">
+                <li><b><a href="../pre-cadastro/">Pré-cadastro</a>:</b> nome e e-mail, mostra na hora o link do cadastro completo.</li>
+                <li><b><a href="../cadastro/">Matrícula completa</a>:</b> dados do responsável, da criança, alimentação/saúde e autorizações.</li>
+                <li><b><a href="../entrar/">Área da família</a>:</b> login com o código que a coordenação gera; mostra atividades e presença do filho.</li>
+              </ul>
+            </div>
+            <div class="bloco-texto">
+              <h3>Equipe (com PIN dos professores)</h3>
+              <ul class="lista-bolinha">
+                <li><b>Professores</b> (você está aqui): <a href="#inclusao">guia de inclusão</a>, <a href="#combinados">editor dos combinados</a> e os 12 temas do ano, logo abaixo.</li>
+                <li><b><a href="../coordenacao/">Coordenação</a>:</b> consulta as matrículas, cria famílias e códigos de acesso, lança atividades/lembretes, marca presença e vê quem ainda não concluiu o pré-cadastro.</li>
+                <li><b><a href="../enquete/resultados/">Resultados da enquete</a>:</b> resumo das respostas (sem nome nem WhatsApp).</li>
+              </ul>
+            </div>
+            <div class="bloco-texto">
+              <h3>Acompanhamento do projeto</h3>
+              <ul class="lista-bolinha">
+                <li><b><a href="../plano/">Plano de execução</a>:</b> o que já está fechado e o que ainda falta decidir, até o primeiro encontro.</li>
+                <li><b>Documentos técnicos no Claude:</b> plano público, cadastro técnico (diagramas) e roteiro de divulgação — pergunte ao Ricardo o link se precisar.</li>
+              </ul>
+              <p class="nota">Esse mapa é atualizado conforme o site muda — se achar algo desatualizado ou faltando, avise o Ricardo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="secao" style="padding-top:56px">
         <div class="coluna" style="max-width:900px">
           <div class="cab">
@@ -159,6 +207,7 @@
             <p class="intro">${esc(dados.nota)}</p>
           </div>
           <div class="barra-acoes">
+            <a class="btn claro" href="#mapa">Mapa do site</a>
             <button class="btn claro" type="button" onclick="document.querySelectorAll('details.aula').forEach(d => d.open = true)">Abrir todas</button>
             <button class="btn claro" type="button" onclick="window.print()">Imprimir ou salvar PDF</button>
             <a class="btn petroleo" href="#inclusao">Guia de inclusão</a>
