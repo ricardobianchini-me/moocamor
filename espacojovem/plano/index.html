@@ -189,18 +189,8 @@
   </div>
 </footer>
 
+<script src="../menu.js"></script>
 <script>
-  // Menu no celular
-  const botao = document.getElementById("botao-menu");
-  const menu = document.getElementById("menu");
-  botao.addEventListener("click", () => {
-    const aberto = menu.classList.toggle("aberto");
-    botao.setAttribute("aria-expanded", aberto);
-  });
-  menu.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
-  });
-
   // Porta simples, mesmo PIN da área dos professores (hábito já conhecido do
   // grupo). Não protege segredo real: só evita que a página de bastidor seja
   // vista por quem chega direto no endereço. PIN checado no servidor

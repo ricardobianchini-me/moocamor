@@ -112,6 +112,7 @@
   </section>
 </main>
 
+<script src="../menu.js"></script>
 <script>
   const API = "/moocamor-api";
   const CHAVE = "espacojovem.familia";
@@ -242,16 +243,6 @@
     location.reload();
   });
 
-  // Menu no celular
-  const botaoMenu = document.getElementById("botao-menu");
-  const menuNav = document.getElementById("menu");
-  botaoMenu.addEventListener("click", () => {
-    const aberto = menuNav.classList.toggle("aberto");
-    botaoMenu.setAttribute("aria-expanded", aberto);
-  });
-  menuNav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { menuNav.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", "false"); }
-  });
 
   iniciar();
 </script>

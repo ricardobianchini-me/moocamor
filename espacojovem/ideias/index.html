@@ -376,6 +376,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-database-compat.js"></script>
 <script src="../../db-service.js"></script>
+<script src="../menu.js"></script>
 <script>
   const firebaseConfig = {
     apiKey: "AIzaSyDXQPP_tlk7k628PqJLQbearQlaN4pN_0w",
@@ -759,18 +760,6 @@
     render();
     setStatus("erro de conexão", "err");
     console.error(err);
-  });
-</script>
-<script>
-  // Menu no celular
-  const botaoMenu = document.getElementById("botao-menu");
-  const menuNav = document.getElementById("menu");
-  botaoMenu.addEventListener("click", () => {
-    const aberto = menuNav.classList.toggle("aberto");
-    botaoMenu.setAttribute("aria-expanded", aberto);
-  });
-  menuNav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { menuNav.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", "false"); }
   });
 </script>
 </body>

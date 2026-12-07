@@ -66,6 +66,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-database-compat.js"></script>
+<script src="../menu.js"></script>
 <script>
   const PADRAO = [
     ["🙋", "Você pode ser do seu jeito", "Falar, desenhar, apontar ou só observar — todo jeito de participar vale."],
@@ -112,16 +113,6 @@
     .catch(() => render(PADRAO));
 </script>
 <script>
-  // Menu no celular
-  const botao = document.getElementById("botao-menu");
-  const menu = document.getElementById("menu");
-  botao.addEventListener("click", () => {
-    const aberto = menu.classList.toggle("aberto");
-    botao.setAttribute("aria-expanded", aberto);
-  });
-  menu.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
-  });
 </script>
 </body>
 </html>
