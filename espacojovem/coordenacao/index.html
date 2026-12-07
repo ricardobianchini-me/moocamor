@@ -134,6 +134,7 @@
       <div class="cab" style="margin-bottom:14px">
         <p class="olho">Antes da matrícula</p>
         <h2>Pré-cadastros recebidos</h2>
+        <p class="intro" style="margin:6px 0 0;font-size:0.86rem;color:var(--ink-soft)">"Já concluiu" compara pelo e-mail informado — se a família usou um e-mail diferente no cadastro completo, pode aparecer como pendente mesmo tendo concluído. Vale confirmar antes de cobrar.</p>
       </div>
       <p id="pre-carregando" class="carregando">Carregando…</p>
       <p id="pre-vazio" class="vazio" hidden>Ninguém deixou nome e e-mail no pré-cadastro ainda.</p>
@@ -508,17 +509,55 @@
   }
 
   function renderFamilias() {
+    const usados = cadastrosComFamilia();
+    const disponiveis = cadastros.filter((c) => !usados.has(c.id));
+    const opcoesDisponiveis = disponiveis.map((c) => `<option value="${esc(c.id)}">${esc(c.alunoNome || "(sem nome)")}</option>`).join("");
     const lista = document.getElementById("lista-familias");
     document.getElementById("familias-carregando").hidden = true;
     document.getElementById("familias-vazio").hidden = familias.length > 0;
     lista.innerHTML = familias.map((f) => {
       const nomes = (f.filhos || []).map((x) => esc(x.nome)).join(", ") || "(sem filhos)";
       return `
-        <div class="familia-existente" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <b>${nomes}</b>
-          <button class="btn claro" type="button" data-novo-codigo="${esc(f.id)}" style="white-space:nowrap">Gerar novo código</button>
+        <div class="familia-existente">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <b>${nomes}</b>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn claro" type="button" data-adicionar-filho="${esc(f.id)}" style="white-space:nowrap" ${disponiveis.length === 0 ? "disabled" : ""}>+ Adicionar filho</button>
+              <button class="btn claro" type="button" data-novo-codigo="${esc(f.id)}" style="white-space:nowrap">Gerar novo código</button>
+            </div>
+          </div>
+          <div class="adicionar-filho-form" data-form-filho="${esc(f.id)}" hidden style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <select style="padding:8px 10px;border-radius:10px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)">${opcoesDisponiveis}</select>
+            <button class="btn roxo" type="button" data-confirmar-filho="${esc(f.id)}">Adicionar</button>
+            <span class="msg" data-msg-filho="${esc(f.id)}"></span>
+          </div>
         </div>`;
     }).join("");
+    lista.querySelectorAll("[data-adicionar-filho]").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelector(`[data-form-filho="${CSS.escape(b.dataset.adicionarFilho)}"]`).hidden = false;
+      });
+    });
+    lista.querySelectorAll("[data-confirmar-filho]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const familiaId = b.dataset.confirmarFilho;
+        const form = document.querySelector(`[data-form-filho="${CSS.escape(familiaId)}"]`);
+        const select = form.querySelector("select");
+        const msg = form.querySelector("[data-msg-filho]");
+        const cadastroId = select.value;
+        const c = cadastros.find((x) => x.id === cadastroId);
+        if (!c) return;
+        try {
+          await chamar("/familias/" + encodeURIComponent(familiaId) + "/filhos", {
+            method: "POST",
+            body: JSON.stringify({ cadastroId: c.id, nome: c.alunoNome, nascimento: c.alunoNascimento }),
+          });
+          await carregar();
+        } catch (e) {
+          msg.className = "msg erro"; msg.textContent = e.message;
+        }
+      });
+    });
     lista.querySelectorAll("[data-novo-codigo]").forEach((b) => {
       b.addEventListener("click", async () => {
         if (!confirm("Gerar um novo código para esta família? O código antigo deixa de funcionar imediatamente.")) return;
