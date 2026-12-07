@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área da Família — Espaço Jovem</title>
+<meta name="description" content="Entre com o código da família para ver as atividades do encontro, atividades para casa e a presença do seu filho ou filha.">
+<meta name="theme-color" content="#123c3f">
+<link rel="icon" type="image/png" href="../icone-espaco-jovem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .faixa { background: linear-gradient(135deg, rgba(18, 60, 63, 0.94), rgba(29, 107, 110, 0.88) 50%, rgba(118, 82, 168, 0.90)), url("../padrao-espaco-jovem.jpg") center / 480px auto repeat; color: #fff; text-align: center; padding: 56px 20px 60px; }
+  .logos-faixa { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+  .faixa img { width: 110px; height: 110px; border-radius: 50%; box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.10); }
+  .faixa .selo-fraternidade-hero img { width: auto; height: 64px; border-radius: 0; box-shadow: none; }
+  .faixa .olho { color: #bfe0dd; margin-top: 18px; }
+  .faixa h1 { font-weight: 700; font-size: clamp(2rem, 6vw, 2.8rem); }
+  .faixa p { margin: 10px auto 0; max-width: 58ch; opacity: 0.94; }
+
+  .caixa-login { max-width: 420px; margin: -32px auto 70px; padding: 0 16px; }
+  .caixa-login .cartao { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 24px; padding: 30px 26px; box-shadow: var(--sombra); text-align: center; }
+  .caixa-login input { width: 100%; text-align: center; font-family: "Roboto Mono", monospace; font-size: 1.5rem; letter-spacing: 0.3em; text-transform: uppercase; padding: 12px; border-radius: 14px; border: 1.5px solid var(--linha); background: var(--creme); color: var(--ink); margin: 16px 0 6px; }
+  .caixa-login input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .caixa-login .erro { color: #c23b2a; min-height: 1.4em; margin: 0 0 8px; font-size: 0.9rem; }
+  .caixa-login .btn { width: 100%; justify-content: center; }
+  .caixa-login p.ajuda { color: var(--ink-soft); font-size: 0.88rem; margin-top: 14px; }
+
+  main.area { max-width: 760px; margin: -32px auto 80px; padding: 0 16px; }
+  .filhos-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+  .filho-chip { border: 1.5px solid var(--linha); background: var(--branco); border-radius: 999px; padding: 10px 18px; font-family: "Poppins", sans-serif; font-weight: 600; cursor: pointer; }
+  .filho-chip[aria-pressed="true"] { background: var(--petroleo); color: #fff; border-color: var(--petroleo); }
+
+  .bloco-conteudo { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 22px; padding: 22px 24px; margin-bottom: 18px; }
+  .bloco-conteudo h2 { margin: 0 0 14px; font-size: 1.2rem; }
+  .carregando, .vazio { color: var(--ink-soft); font-size: 0.92rem; }
+
+  .item-atividade { border-radius: 16px; padding: 14px 16px; background: var(--fundo); margin-bottom: 10px; }
+  .item-atividade:last-child { margin-bottom: 0; }
+  .item-atividade .topo-item { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .item-atividade h3 { margin: 0; font-size: 1.02rem; }
+  .item-atividade .data { font-family: "Roboto Mono", monospace; font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap; }
+  .item-atividade p { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+  .tag-tipo { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-top: 4px; }
+  .tag-tipo.encontro { background: var(--verde-soft); color: var(--petroleo-esc); }
+  .tag-tipo.casa { background: var(--ambar-soft); color: #8a5a06; }
+  .tag-tipo.lembrete { background: var(--laranja-soft); color: var(--laranja-txt); }
+  .tag-tipo.link { background: var(--roxo-soft); color: var(--roxo); }
+
+  .presencas-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+  .presenca-item { font-family: "Roboto Mono", monospace; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; }
+  .presenca-item.sim { background: var(--verde-soft); color: var(--petroleo-esc); }
+  .presenca-item.nao { background: var(--cinza); color: var(--ink-soft); text-decoration: line-through; }
+
+  .msg { text-align: center; font-size: 0.9rem; margin-top: 10px; }
+  .msg.erro { color: #c23b2a; }
+  @media (max-width: 480px) { .wordmark span { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="largo">
+    <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="36" height="36" alt=""><span>Espaço Jovem</span></a>
+    <a class="selo-fraternidade" href="https://www.fraternidadedoamor.org.br" target="_blank" rel="noopener"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></a>
+    <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Navegação">
+      <a href="../">Site</a>
+      <a href="#" id="sair" hidden>Sair</a>
+    </nav>
+  </div>
+</header>
+
+<section class="faixa">
+  <div class="logos-faixa">
+    <img src="../logo-espaco-jovem.jpg" width="110" height="110" alt="Logo do Espaço Jovem">
+    <span class="selo-fraternidade-hero"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></span>
+  </div>
+  <p class="olho">Área da família</p>
+  <h1 id="titulo-hero">Entrar</h1>
+  <p id="texto-hero">Digite o código que a coordenação entregou para ver as atividades e a presença.</p>
+</section>
+
+<div class="caixa-login" id="caixa-login">
+  <form class="cartao" id="form-login">
+    <p>Código da família</p>
+    <input type="text" inputmode="text" autocomplete="off" id="codigo" maxlength="8" aria-label="Código da família" required>
+    <p class="erro" id="erro-login"></p>
+    <button class="btn laranja" type="submit">Entrar</button>
+    <p class="ajuda">Não tem um código ainda? Ele é entregue pela coordenação depois que sua matrícula é confirmada. <a href="../cadastro/">Fazer a matrícula</a></p>
+  </form>
+</div>
+
+<main class="area oculto" id="area">
+  <div class="filhos-chips" id="filhos-chips"></div>
+
+  <section class="bloco-conteudo">
+    <h2>Atividades e lembretes</h2>
+    <p class="carregando" id="atividades-carregando">Carregando…</p>
+    <p class="vazio oculto" id="atividades-vazio">Nenhuma atividade publicada ainda para este filho.</p>
+    <div id="lista-atividades"></div>
+  </section>
+
+  <section class="bloco-conteudo">
+    <h2>Presença</h2>
+    <p class="carregando" id="presencas-carregando">Carregando…</p>
+    <p class="vazio oculto" id="presencas-vazio">Ainda não há registro de presença.</p>
+    <div class="presencas-lista" id="lista-presencas"></div>
+  </section>
+</main>
+
+<script>
+  const API = "/moocamor-api";
+  const CHAVE = "espacojovem.familia";
+
+  const TIPO_ROTULO = { encontro: "Atividade do encontro", casa: "Atividade para casa", lembrete: "Lembrete", link: "Link do encontro virtual" };
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function formatarData(d) {
+    if (!d) return "";
+    const [ano, mes, dia] = d.split("-");
+    return dia && mes ? `${dia}/${mes}` : d;
+  }
+
+  function sessao() {
+    try { return JSON.parse(sessionStorage.getItem(CHAVE) || "null"); } catch (e) { return null; }
+  }
+  function salvarSessao(s) {
+    try { sessionStorage.setItem(CHAVE, JSON.stringify(s)); } catch (e) {}
+  }
+  function limparSessao() {
+    try { sessionStorage.removeItem(CHAVE); } catch (e) {}
+  }
+
+  let filhoAtivo = null;
+  let conteudoAtual = null;
+
+  function mostrarArea(filhos) {
+    document.getElementById("caixa-login").hidden = true;
+    document.getElementById("area").classList.remove("oculto");
+    document.getElementById("sair").hidden = false;
+    document.getElementById("titulo-hero").textContent = "Bem-vindo(a) de volta";
+    document.getElementById("texto-hero").textContent = "Acompanhe as atividades e a presença.";
+
+    const chips = document.getElementById("filhos-chips");
+    filhoAtivo = filhos[0]?.cadastroId || null;
+    if (filhos.length <= 1) {
+      chips.hidden = true;
+    } else {
+      chips.hidden = false;
+      chips.innerHTML = filhos.map((f) => `<button type="button" class="filho-chip" data-id="${esc(f.cadastroId)}" aria-pressed="${f.cadastroId === filhoAtivo}">${esc(f.nome)}</button>`).join("");
+      chips.querySelectorAll(".filho-chip").forEach((b) => {
+        b.addEventListener("click", () => {
+          filhoAtivo = b.dataset.id;
+          chips.querySelectorAll(".filho-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          renderConteudo();
+        });
+      });
+    }
+    renderConteudo();
+  }
+
+  function renderConteudo() {
+    if (!conteudoAtual) return;
+    const atividades = conteudoAtual.atividades.filter((a) => !a.alunoId || a.alunoId === filhoAtivo);
+    const listaAtividades = document.getElementById("lista-atividades");
+    document.getElementById("atividades-carregando").hidden = true;
+    document.getElementById("atividades-vazio").hidden = atividades.length > 0;
+    listaAtividades.innerHTML = atividades.map((a) => `
+      <div class="item-atividade">
+        <div class="topo-item"><h3>${esc(a.titulo)}</h3><span class="data">${esc(formatarData(a.data))}</span></div>
+        <span class="tag-tipo ${esc(a.tipo)}">${esc(TIPO_ROTULO[a.tipo] || a.tipo)}</span>
+        ${a.descricao ? `<p>${esc(a.descricao)}</p>` : ""}
+      </div>`).join("");
+
+    const presencas = conteudoAtual.presencas.filter((p) => p.alunoId === filhoAtivo);
+    const listaPresencas = document.getElementById("lista-presencas");
+    document.getElementById("presencas-carregando").hidden = true;
+    document.getElementById("presencas-vazio").hidden = presencas.length > 0;
+    listaPresencas.innerHTML = presencas.map((p) => `<span class="presenca-item ${p.presente ? "sim" : "nao"}">${esc(formatarData(p.data))}</span>`).join("");
+  }
+
+  async function carregarConteudo(familiaId, codigo) {
+    const resp = await fetch(API + "/familia/conteudo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ familiaId, codigo }),
+    });
+    if (!resp.ok) throw new Error((await resp.json()).detail || "Erro ao carregar");
+    return resp.json();
+  }
+
+  async function iniciar() {
+    const s = sessao();
+    if (!s) return;
+    try {
+      conteudoAtual = await carregarConteudo(s.familiaId, s.codigo);
+      mostrarArea(conteudoAtual.filhos);
+    } catch (e) {
+      limparSessao();
+    }
+  }
+
+  document.getElementById("form-login").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const erro = document.getElementById("erro-login");
+    erro.textContent = "";
+    const codigo = document.getElementById("codigo").value.trim();
+    try {
+      const resp = await fetch(API + "/familia/entrar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ codigo }),
+      });
+      if (!resp.ok) {
+        erro.textContent = (await resp.json()).detail || "Não foi possível entrar.";
+        return;
+      }
+      const dados = await resp.json();
+      salvarSessao({ familiaId: dados.familiaId, codigo });
+      conteudoAtual = await carregarConteudo(dados.familiaId, codigo);
+      mostrarArea(conteudoAtual.filhos);
+    } catch (e) {
+      erro.textContent = "Não foi possível entrar agora. Tente de novo em instantes.";
+    }
+  });
+
+  document.getElementById("sair").addEventListener("click", (ev) => {
+    ev.preventDefault();
+    limparSessao();
+    location.reload();
+  });
+
+  // Menu no celular
+  const botaoMenu = document.getElementById("botao-menu");
+  const menuNav = document.getElementById("menu");
+  botaoMenu.addEventListener("click", () => {
+    const aberto = menuNav.classList.toggle("aberto");
+    botaoMenu.setAttribute("aria-expanded", aberto);
+  });
+  menuNav.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") { menuNav.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", "false"); }
+  });
+
+  iniciar();
+</script>
+</body>
+</html>

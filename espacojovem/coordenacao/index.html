@@ -130,6 +130,58 @@
       <div id="lista-familias"></div>
     </section>
 
+    <section class="secao branca" style="padding:24px 0">
+      <div class="cab" style="margin-bottom:14px">
+        <p class="olho">Área da família</p>
+        <h2>Lançar atividade ou lembrete</h2>
+      </div>
+      <form id="form-atividade" class="cartao-cadastro" style="display:grid;grid-template-columns:1fr;gap:12px">
+        <div><label for="at-titulo" style="font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:6px">Título</label><input type="text" id="at-titulo" maxlength="160" required style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)"></div>
+        <div><label for="at-descricao" style="font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:6px">Descrição <small style="font-weight:400;color:var(--ink-soft)">(opcional)</small></label><textarea id="at-descricao" maxlength="2000" style="width:100%;min-height:70px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)"></textarea></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+          <div><label for="at-data" style="font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:6px">Data</label><input type="date" id="at-data" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)"></div>
+          <div><label for="at-tipo" style="font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:6px">Tipo</label>
+            <select id="at-tipo" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)">
+              <option value="encontro">Atividade do encontro</option>
+              <option value="casa">Atividade para casa</option>
+              <option value="lembrete">Lembrete</option>
+              <option value="link">Link do encontro virtual</option>
+            </select>
+          </div>
+          <div><label for="at-aluno" style="font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:6px">Para quem</label>
+            <select id="at-aluno" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)">
+              <option value="">Toda a turma</option>
+            </select>
+          </div>
+        </div>
+        <div style="text-align:right"><button class="btn roxo" type="submit">Publicar</button> <span class="msg" id="msg-atividade"></span></div>
+      </form>
+
+      <p id="atividades-carregando" class="carregando" style="margin-top:18px">Carregando atividades publicadas…</p>
+      <div id="lista-atividades-admin" style="margin-top:14px"></div>
+    </section>
+
+    <section class="secao" style="padding:24px 0 48px">
+      <div class="cab" style="margin-bottom:14px">
+        <p class="olho">Área da família</p>
+        <h2>Marcar presença</h2>
+      </div>
+      <form id="form-presenca" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end">
+        <div><label for="pr-aluno" style="font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:6px">Aluno</label>
+          <select id="pr-aluno" required style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)"></select>
+        </div>
+        <div><label for="pr-data" style="font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:6px">Data do encontro</label><input type="date" id="pr-data" required style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)"></div>
+        <div><label style="font-family:'Poppins',sans-serif;font-weight:600;display:block;margin-bottom:6px">Presença</label>
+          <select id="pr-presente" style="width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--linha);background:var(--creme);color:var(--ink)">
+            <option value="1">Presente</option>
+            <option value="0">Ausente</option>
+          </select>
+        </div>
+        <div><button class="btn laranja" type="submit">Salvar</button></div>
+      </form>
+      <p class="msg" id="msg-presenca"></p>
+    </section>
+
   </div>
 </main>
 
@@ -239,6 +291,90 @@
     }).join("");
   }
 
+  const TIPO_ROTULO = { encontro: "Atividade do encontro", casa: "Atividade para casa", lembrete: "Lembrete", link: "Link do encontro virtual" };
+  let atividadesAdmin = [];
+
+  function preencherSelectAlunos() {
+    const opcoes = cadastros.map((c) => `<option value="${esc(c.id)}">${esc(c.alunoNome || "(sem nome)")}</option>`).join("");
+    document.getElementById("at-aluno").innerHTML = `<option value="">Toda a turma</option>${opcoes}`;
+    document.getElementById("pr-aluno").innerHTML = opcoes || '<option value="">(nenhum cadastro ainda)</option>';
+  }
+
+  function nomeDoAluno(cadastroId) {
+    const c = cadastros.find((x) => x.id === cadastroId);
+    return c ? c.alunoNome : "(toda a turma)";
+  }
+
+  function renderAtividadesAdmin() {
+    document.getElementById("atividades-carregando").hidden = true;
+    const lista = document.getElementById("lista-atividades-admin");
+    if (!atividadesAdmin.length) {
+      lista.innerHTML = '<p class="vazio">Nenhuma atividade publicada ainda.</p>';
+      return;
+    }
+    lista.innerHTML = atividadesAdmin.map((a) => `
+      <div class="cartao-cadastro" style="grid-template-columns:1fr auto">
+        <div>
+          <h3>${esc(a.titulo)} <span class="chip condicao">${esc(TIPO_ROTULO[a.tipo] || a.tipo)}</span></h3>
+          <p class="linha-meta">${esc(a.data || "sem data")} · Para: ${esc(a.alunoId ? nomeDoAluno(a.alunoId) : "toda a turma")}</p>
+          ${a.descricao ? `<p class="detalhe-chip">${esc(a.descricao)}</p>` : ""}
+        </div>
+        <button class="btn claro" type="button" data-remover="${esc(a.id)}" style="align-self:center">Remover</button>
+      </div>`).join("");
+    lista.querySelectorAll("[data-remover]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        if (!confirm("Remover esta atividade?")) return;
+        await chamar("/atividades/" + encodeURIComponent(b.dataset.remover), { method: "DELETE" });
+        await carregarAtividades();
+      });
+    });
+  }
+
+  async function carregarAtividades() {
+    const resp = await chamar("/atividades/listar");
+    atividadesAdmin = resp.itens || [];
+    renderAtividadesAdmin();
+  }
+
+  document.getElementById("form-atividade").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const msg = document.getElementById("msg-atividade");
+    msg.className = "msg"; msg.textContent = "";
+    const corpo = {
+      titulo: document.getElementById("at-titulo").value.trim(),
+      descricao: document.getElementById("at-descricao").value.trim(),
+      data: document.getElementById("at-data").value,
+      tipo: document.getElementById("at-tipo").value,
+      alunoId: document.getElementById("at-aluno").value,
+    };
+    try {
+      await chamar("/atividades/criar", { method: "POST", body: JSON.stringify(corpo) });
+      document.getElementById("form-atividade").reset();
+      msg.className = "msg ok"; msg.textContent = "Publicado!";
+      await carregarAtividades();
+    } catch (e) {
+      msg.className = "msg erro"; msg.textContent = e.message;
+    }
+  });
+
+  document.getElementById("form-presenca").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const msg = document.getElementById("msg-presenca");
+    msg.className = "msg"; msg.textContent = "";
+    const corpo = {
+      alunoId: document.getElementById("pr-aluno").value,
+      data: document.getElementById("pr-data").value,
+      presente: document.getElementById("pr-presente").value === "1",
+    };
+    if (!corpo.alunoId || !corpo.data) { msg.className = "msg erro"; msg.textContent = "Escolha o aluno e a data."; return; }
+    try {
+      await chamar("/presencas/marcar", { method: "POST", body: JSON.stringify(corpo) });
+      msg.className = "msg ok"; msg.textContent = "Presença salva.";
+    } catch (e) {
+      msg.className = "msg erro"; msg.textContent = e.message;
+    }
+  });
+
   async function carregar() {
     try {
       const [respCadastros, respFamilias] = await Promise.all([chamar("/cadastro/listar"), chamar("/familias/listar")]);
@@ -246,9 +382,12 @@
       familias = respFamilias.itens || [];
       renderCadastros();
       renderFamilias();
+      preencherSelectAlunos();
+      await carregarAtividades();
     } catch (e) {
       document.getElementById("cadastros-carregando").hidden = true;
       document.getElementById("familias-carregando").hidden = true;
+      document.getElementById("atividades-carregando").hidden = true;
       document.getElementById("aviso-sem-cred").hidden = false;
       document.getElementById("aviso-sem-cred").textContent = "Não foi possível carregar: " + e.message;
     }
