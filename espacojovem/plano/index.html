@@ -46,6 +46,7 @@
   .portao input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .portao .erro { color: #c23b2a; min-height: 1.4em; margin: 0 0 10px; font-size: 0.9rem; }
   .portao .btn { width: 100%; justify-content: center; }
+  .portao .selo-fraternidade-pin { width: auto; height: 34px; border-radius: 0; margin: 10px 0 0; }
 </style>
 </head>
 <body>
@@ -53,6 +54,7 @@
 <header class="topo">
   <div class="largo">
     <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="36" height="36" alt=""><span>Espaço Jovem</span></a>
+    <a class="selo-fraternidade" href="https://www.fraternidadedoamor.org.br" target="_blank" rel="noopener"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></a>
     <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
     <nav class="menu" id="menu" aria-label="Navegação">
       <a href="../">Site</a>
@@ -66,6 +68,7 @@
 <div class="portao" id="portao">
   <form id="form-pin">
     <img src="../logo-espaco-jovem.jpg" width="92" height="92" alt="">
+    <img class="selo-fraternidade-pin" src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor">
     <h2>Entrar</h2>
     <p>Esta página é de uso interno do grupo de trabalho. Digite o PIN dos professores.</p>
     <input type="password" inputmode="numeric" autocomplete="off" id="pin" maxlength="8" aria-label="PIN dos professores" required>

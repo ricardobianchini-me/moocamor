@@ -21,6 +21,7 @@
   .portao { min-height: 58vh; display: grid; place-items: center; padding: 56px 20px; }
   .portao form { width: 100%; max-width: 380px; text-align: center; background: var(--branco); border: 1.5px solid var(--linha); border-radius: 24px; padding: 30px 26px; box-shadow: var(--sombra); }
   .portao img { width: 92px; height: 92px; border-radius: 50%; }
+  .portao .selo-fraternidade-pin { width: auto; height: 34px; border-radius: 0; margin: 10px 0 0; }
   .portao h2 { font-size: 1.5rem; margin-top: 10px; }
   .portao p { color: var(--ink-soft); margin: 8px 0 0; }
   .portao input {
@@ -69,6 +70,7 @@
 <header class="topo">
   <div class="largo">
     <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="36" height="36" alt=""><span>Espaço Jovem</span></a>
+    <a class="selo-fraternidade" href="https://www.fraternidadedoamor.org.br" target="_blank" rel="noopener"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></a>
     <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
     <nav class="menu" id="menu" aria-label="Navegação">
       <a href="../">Site</a>
@@ -89,6 +91,7 @@
   <div class="portao">
     <form id="form-pin">
       <img src="../logo-espaco-jovem.jpg" width="92" height="92" alt="">
+      <img class="selo-fraternidade-pin" src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor">
       <h2>Entrar</h2>
       <p>Digite o PIN dos professores.</p>
       <input type="password" inputmode="numeric" autocomplete="off" id="pin" maxlength="8" aria-label="PIN dos professores" required>

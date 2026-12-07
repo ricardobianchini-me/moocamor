@@ -43,6 +43,9 @@
 
   /* Capa */
   .capa img { width: clamp(150px, 22vw, 230px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.10), 0 18px 50px rgba(0, 0, 0, 0.35); }
+  .logos-capa { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .selo-fraternidade-capa { display: inline-flex; align-items: center; background: #fff; border-radius: 20px; padding: 14px 18px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
+  .capa .selo-fraternidade-capa img { width: auto; height: clamp(72px, 10vw, 100px); aspect-ratio: auto; object-fit: contain; border-radius: 0; box-shadow: none; }
   .capa h1 { font-weight: 700; font-size: clamp(2.8rem, 8vw, 5rem); letter-spacing: -0.02em; margin: 18px 0 4px; }
   .capa .sub { font-family: "Poppins", sans-serif; font-weight: 500; font-size: clamp(1.05rem, 2.4vw, 1.4rem); margin: 0; }
   .capa .lema { margin: 14px auto 0; opacity: 0.92; max-width: 40ch; font-size: 1.1rem; }
@@ -206,7 +209,7 @@
   .seta svg { width: 20px; height: 20px; }
   .contador { font-family: "Roboto Mono", monospace; font-size: 0.82rem; color: var(--ink-soft); min-width: 52px; text-align: center; }
   .botao-tela { font-family: "Roboto Mono", monospace; font-size: 0.78rem; border: 1.5px solid var(--linha); background: var(--branco); color: var(--ink-soft); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
-  @media (max-width: 640px) { .controles .marca span, .botao-tela, .pontos { display: none; } .controles { justify-content: space-between; } }
+  @media (max-width: 640px) { .controles .marca span, .controles .selo-fraternidade, .botao-tela, .pontos { display: none; } .controles { justify-content: space-between; } }
 
   @media print {
     body { overflow: visible; }
@@ -225,7 +228,10 @@
     <!-- 1. Capa -->
     <section class="slide estampa" aria-label="Capa">
       <div class="conteudo capa">
-        <img src="../logo-espaco-jovem.jpg" width="230" height="230" alt="Logo do Espaço Jovem — Fraternidade do Amor">
+        <div class="logos-capa">
+          <img src="../logo-espaco-jovem.jpg" width="230" height="230" alt="Logo do Espaço Jovem">
+          <span class="selo-fraternidade-capa"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></span>
+        </div>
         <h1>Espaço Jovem</h1>
         <p class="sub">Evangelização Espírita Infantojuvenil da Fraternidade do Amor</p>
         <p class="lema">Educar para o amor, vivenciar o bem e fortalecer os laços familiares.</p>
@@ -511,6 +517,7 @@
 
 <nav class="controles" aria-label="Navegação dos slides">
   <a class="marca" href="../"><img src="../logo-espaco-jovem.jpg" width="30" height="30" alt=""><span>Espaço Jovem</span></a>
+  <a class="selo-fraternidade" href="https://www.fraternidadedoamor.org.br" target="_blank" rel="noopener"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></a>
   <button class="seta" id="anterior" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
   <div class="pontos" id="pontos"></div>
   <span class="contador" id="contador" aria-live="polite"></span>
