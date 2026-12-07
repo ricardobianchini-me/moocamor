@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastros e Famílias — Espaço Jovem</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123c3f">
+<link rel="icon" type="image/png" href="../icone-espaco-jovem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .faixa { background: linear-gradient(135deg, rgba(18, 60, 63, 0.94), rgba(118, 82, 168, 0.90)), url("../padrao-espaco-jovem.jpg") center / 480px auto repeat; color: #fff; text-align: center; padding: 56px 20px 56px; }
+  .faixa .olho { color: #bfe0dd; }
+  .faixa h1 { font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+  .faixa p { margin: 10px auto 0; max-width: 60ch; opacity: 0.92; }
+
+  .portao { min-height: 58vh; display: grid; place-items: center; padding: 56px 20px; }
+  .portao form { width: 100%; max-width: 380px; text-align: center; background: var(--branco); border: 1.5px solid var(--linha); border-radius: 24px; padding: 30px 26px; box-shadow: var(--sombra); }
+  .portao img { width: 92px; height: 92px; border-radius: 50%; }
+  .portao .selo-fraternidade-pin { width: auto; height: 34px; border-radius: 0; margin: 10px 0 0; }
+  .portao h2 { font-size: 1.5rem; margin-top: 10px; }
+  .portao p { color: var(--ink-soft); margin: 8px 0 0; }
+  .portao input { width: 100%; text-align: center; font-family: "Roboto Mono", monospace; font-size: 1.5rem; letter-spacing: 0.4em; padding: 12px; border-radius: 14px; border: 1.5px solid var(--linha); background: var(--creme); color: var(--ink); margin: 18px 0 6px; }
+  .portao input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .portao .erro { color: #c23b2a; min-height: 1.4em; margin: 0 0 10px; font-size: 0.9rem; }
+  .portao .btn { width: 100%; justify-content: center; }
+
+  .aviso { background: var(--ambar-soft); border-radius: 14px; padding: 12px 16px; font-size: 0.9rem; color: var(--ink); margin-bottom: 18px; }
+  .carregando, .vazio { color: var(--ink-soft); font-size: 0.92rem; padding: 10px 0; }
+
+  .cartao-cadastro { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 18px; padding: 16px 18px; display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; align-items: start; }
+  .cartao-cadastro + .cartao-cadastro { margin-top: 10px; }
+  .cartao-cadastro input[type="checkbox"] { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--petroleo); }
+  .cartao-cadastro h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .cartao-cadastro .linha-meta { font-size: 0.86rem; color: var(--ink-soft); margin: 0 0 6px; }
+  .chip { display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; margin: 2px 4px 0 0; }
+  .chip.alerta { background: #fde7d4; color: #a8520f; }
+  .chip.condicao { background: var(--roxo-soft); color: var(--roxo); }
+  .chip.familia { background: var(--verde-soft); color: var(--petroleo-esc); }
+  .detalhe-chip { font-size: 0.86rem; color: var(--ink-soft); margin: 6px 0 0; }
+
+  .barra-criar { position: sticky; bottom: 0; background: var(--creme); border-top: 1.5px solid var(--linha); padding: 14px 0; margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .barra-criar .contagem { font-size: 0.9rem; color: var(--ink-soft); }
+
+  .resultado-codigo { background: var(--branco); border: 2px dashed var(--laranja); border-radius: 18px; padding: 22px; text-align: center; margin-bottom: 22px; }
+  .resultado-codigo .codigo { font-family: "Roboto Mono", monospace; font-size: 2.2rem; font-weight: 700; letter-spacing: 0.3em; color: var(--laranja-txt); margin: 10px 0; }
+  .resultado-codigo p { margin: 4px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
+
+  .familia-existente { background: var(--cinza); border-radius: 14px; padding: 12px 16px; font-size: 0.9rem; }
+  .familia-existente + .familia-existente { margin-top: 8px; }
+
+  .msg { font-size: 0.9rem; margin-top: 10px; }
+  .msg.erro { color: #c23b2a; }
+  .msg.ok { color: var(--petroleo-esc); }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="largo">
+    <a class="wordmark" href="../"><img src="../logo-espaco-jovem.jpg" width="36" height="36" alt=""><span>Espaço Jovem</span></a>
+    <a class="selo-fraternidade" href="https://www.fraternidadedoamor.org.br" target="_blank" rel="noopener"><img src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor"></a>
+    <button class="botao-menu" id="botao-menu" aria-expanded="false" aria-controls="menu">Menu ☰</button>
+    <nav class="menu" id="menu" aria-label="Navegação">
+      <a href="../">Site</a>
+      <a href="../plano/">Plano</a>
+      <a href="../professores/">Professores</a>
+      <a href="#" id="sair" hidden>Sair</a>
+    </nav>
+  </div>
+</header>
+
+<div class="portao" id="portao">
+  <form id="form-pin">
+    <img src="../logo-espaco-jovem.jpg" width="92" height="92" alt="">
+    <img class="selo-fraternidade-pin" src="../logo-fraternidade-do-amor.png" alt="Fraternidade do Amor">
+    <h2>Entrar</h2>
+    <p>Página de uso interno da coordenação. Digite o PIN dos professores.</p>
+    <input type="password" inputmode="numeric" autocomplete="off" id="pin" maxlength="8" aria-label="PIN dos professores" required>
+    <p class="erro" id="erro"></p>
+    <button class="btn laranja" type="submit">Entrar</button>
+  </form>
+</div>
+
+<div id="conteudo" hidden>
+
+<section class="faixa">
+  <p class="olho">Área da coordenação</p>
+  <h1>Cadastros e famílias</h1>
+  <p>Veja quem já se matriculou e agrupe os filhos de uma família para gerar o código de acesso à área de atividades.</p>
+</section>
+
+<main>
+  <div class="largo" style="max-width:820px">
+
+    <div id="aviso-sem-cred" class="aviso" hidden>
+      Ainda não dá para ver os cadastros: a credencial do servidor para este recurso não está ativa.
+      Confirme com o Ricardo se o serviço já foi atualizado.
+    </div>
+
+    <div id="resultado-codigo" hidden></div>
+
+    <section class="secao branca" style="padding:24px 0">
+      <div class="cab" style="margin-bottom:14px">
+        <p class="olho">Já cadastrados</p>
+        <h2>Matrículas recebidas</h2>
+      </div>
+      <p id="cadastros-carregando" class="carregando">Carregando cadastros…</p>
+      <p id="cadastros-vazio" class="vazio" hidden>Nenhum cadastro recebido ainda.</p>
+      <div id="lista-cadastros"></div>
+
+      <div class="barra-criar" id="barra-criar" hidden>
+        <span class="contagem" id="contagem-selecionados">0 selecionado(s)</span>
+        <button class="btn roxo" id="btn-criar-familia" type="button">Criar família com os selecionados</button>
+        <span class="msg" id="msg-criar"></span>
+      </div>
+    </section>
+
+    <section class="secao" style="padding:24px 0 48px">
+      <div class="cab" style="margin-bottom:14px">
+        <p class="olho">Já geradas</p>
+        <h2>Famílias com código de acesso</h2>
+      </div>
+      <p id="familias-carregando" class="carregando">Carregando famílias…</p>
+      <p id="familias-vazio" class="vazio" hidden>Nenhuma família criada ainda.</p>
+      <div id="lista-familias"></div>
+    </section>
+
+  </div>
+</main>
+
+</div>
+
+<script>
+  // Menu no celular
+  const botao = document.getElementById("botao-menu");
+  const menu = document.getElementById("menu");
+  botao.addEventListener("click", () => {
+    const aberto = menu.classList.toggle("aberto");
+    botao.setAttribute("aria-expanded", aberto);
+  });
+  menu.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
+  });
+
+  // Mesmo PIN e mesmo esquema de hash já usados em /plano/ e /professores/.
+  const PIN_HASH = "210c8b8d02f9f50584ea271549993fe7e2d6563339e8e63be230ef4279652dfe";
+  const CHAVE = "espacojovem.professores";
+  const CHAVE_PIN = "espacojovem.pin";
+  const API = "/moocamor-api";
+
+  const RESTRICAO_ROTULO = { alergia: "Alergia alimentar", "intolerancia-lactose": "Intolerância a lactose", "doenca-celiaca": "Doença celíaca", vegetariano: "Vegetariano(a)", vegano: "Vegano(a)", diabetes: "Diabetes", outra: "Restrição (outra)" };
+  const CONDICAO_ROTULO = { tdah: "TDAH", tea: "TEA (Autismo)", dislexia: "Dislexia", "dificuldade-aprendizagem": "Dificuldade de aprendizagem", ansiedade: "Ansiedade", "deficiencia-fisica": "Deficiência física", "deficiencia-intelectual": "Deficiência intelectual", outra: "Condição (outra)" };
+
+  function esc(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  async function sha256(texto) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function pinAtual() {
+    try { return sessionStorage.getItem(CHAVE_PIN) || ""; } catch (e) { return ""; }
+  }
+
+  async function chamar(caminho, opcoes = {}) {
+    const resp = await fetch(API + caminho, {
+      ...opcoes,
+      headers: { "Content-Type": "application/json", "X-Professores-Pin": pinAtual(), ...(opcoes.headers || {}) },
+    });
+    if (!resp.ok) {
+      let detalhe = "";
+      try { detalhe = (await resp.json()).detail || ""; } catch (e) {}
+      throw new Error(detalhe || `Erro ${resp.status}`);
+    }
+    return resp.json();
+  }
+
+  let cadastros = [];
+  let familias = [];
+  const selecionados = new Set();
+
+  function cadastrosComFamilia() {
+    const usados = new Set();
+    for (const f of familias) for (const filho of f.filhos || []) if (filho.cadastroId) usados.add(filho.cadastroId);
+    return usados;
+  }
+
+  function renderCadastros() {
+    const usados = cadastrosComFamilia();
+    const lista = document.getElementById("lista-cadastros");
+    document.getElementById("cadastros-carregando").hidden = true;
+    document.getElementById("cadastros-vazio").hidden = cadastros.length > 0;
+    lista.innerHTML = cadastros.map((c) => {
+      const jaTemFamilia = usados.has(c.id);
+      const chipsRestricao = (c.restricao || []).filter((v) => v !== "nenhuma").map((v) => `<span class="chip alerta">${esc(RESTRICAO_ROTULO[v] || v)}</span>`).join("");
+      const chipsCondicao = (c.condicao || []).filter((v) => v !== "nenhuma").map((v) => `<span class="chip condicao">${esc(CONDICAO_ROTULO[v] || v)}</span>`).join("");
+      return `
+        <div class="cartao-cadastro">
+          <input type="checkbox" data-id="${esc(c.id)}" ${jaTemFamilia ? "disabled" : ""} ${selecionados.has(c.id) ? "checked" : ""}>
+          <div>
+            <h3>${esc(c.alunoNome || "(sem nome)")} ${jaTemFamilia ? '<span class="chip familia">já tem família</span>' : ""}</h3>
+            <p class="linha-meta">Nasc.: ${esc(c.alunoNascimento || "—")} · Responsável: ${esc(c.respNome || "—")} (${esc(c.respParentesco || "—")}) · WhatsApp: ${esc(c.respWhatsapp || "—")}</p>
+            ${chipsRestricao}${chipsCondicao}
+            ${c.restricaoDetalhe ? `<p class="detalhe-chip"><b>Alimentação:</b> ${esc(c.restricaoDetalhe)}</p>` : ""}
+            ${c.condicaoDetalhe ? `<p class="detalhe-chip"><b>Cuidados:</b> ${esc(c.condicaoDetalhe)}</p>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+    lista.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener("change", () => {
+        if (cb.checked) selecionados.add(cb.dataset.id); else selecionados.delete(cb.dataset.id);
+        atualizarBarraCriar();
+      });
+    });
+    atualizarBarraCriar();
+  }
+
+  function atualizarBarraCriar() {
+    const barra = document.getElementById("barra-criar");
+    barra.hidden = cadastros.length === 0;
+    document.getElementById("contagem-selecionados").textContent = `${selecionados.size} selecionado(s)`;
+    document.getElementById("btn-criar-familia").disabled = selecionados.size === 0;
+  }
+
+  function renderFamilias() {
+    const lista = document.getElementById("lista-familias");
+    document.getElementById("familias-carregando").hidden = true;
+    document.getElementById("familias-vazio").hidden = familias.length > 0;
+    lista.innerHTML = familias.map((f) => {
+      const nomes = (f.filhos || []).map((x) => esc(x.nome)).join(", ") || "(sem filhos)";
+      return `<div class="familia-existente"><b>${nomes}</b></div>`;
+    }).join("");
+  }
+
+  async function carregar() {
+    try {
+      const [respCadastros, respFamilias] = await Promise.all([chamar("/cadastro/listar"), chamar("/familias/listar")]);
+      cadastros = respCadastros.itens || [];
+      familias = respFamilias.itens || [];
+      renderCadastros();
+      renderFamilias();
+    } catch (e) {
+      document.getElementById("cadastros-carregando").hidden = true;
+      document.getElementById("familias-carregando").hidden = true;
+      document.getElementById("aviso-sem-cred").hidden = false;
+      document.getElementById("aviso-sem-cred").textContent = "Não foi possível carregar: " + e.message;
+    }
+  }
+
+  document.getElementById("btn-criar-familia").addEventListener("click", async () => {
+    const msg = document.getElementById("msg-criar");
+    msg.className = "msg"; msg.textContent = "";
+    const filhos = cadastros
+      .filter((c) => selecionados.has(c.id))
+      .map((c) => ({ cadastroId: c.id, nome: c.alunoNome, nascimento: c.alunoNascimento }));
+    try {
+      const resp = await chamar("/familias/criar", { method: "POST", body: JSON.stringify({ filhos }) });
+      const bloco = document.getElementById("resultado-codigo");
+      bloco.hidden = false;
+      bloco.className = "resultado-codigo";
+      bloco.innerHTML = `
+        <p>Código de acesso para ${esc(filhos.map((f) => f.nome).join(", "))}</p>
+        <div class="codigo">${esc(resp.codigo)}</div>
+        <p>Anote ou copie agora: esse código não aparece de novo depois de sair desta tela. Entregue à família por um canal seguro (não poste em grupos públicos).</p>`;
+      bloco.scrollIntoView({ behavior: "smooth", block: "center" });
+      selecionados.clear();
+      await carregar();
+    } catch (e) {
+      msg.className = "msg erro"; msg.textContent = e.message;
+    }
+  });
+
+  function liberar() {
+    document.getElementById("portao").hidden = true;
+    document.getElementById("conteudo").hidden = false;
+    document.getElementById("sair").hidden = false;
+    carregar();
+  }
+
+  try {
+    if (sessionStorage.getItem(CHAVE) === PIN_HASH) liberar();
+  } catch (e) {}
+
+  document.getElementById("form-pin").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const pin = document.getElementById("pin").value.trim();
+    const erro = document.getElementById("erro");
+    try {
+      if ((await sha256("espacojovem:" + pin)) !== PIN_HASH) {
+        erro.textContent = "PIN incorreto.";
+        return;
+      }
+    } catch (e) {
+      erro.textContent = "Não foi possível verificar o PIN neste navegador. Tente atualizar a página ou usar outro navegador.";
+      return;
+    }
+    erro.textContent = "";
+    try { sessionStorage.setItem(CHAVE, PIN_HASH); sessionStorage.setItem(CHAVE_PIN, pin); } catch (e) {}
+    liberar();
+  });
+
+  document.getElementById("sair").addEventListener("click", (ev) => {
+    ev.preventDefault();
+    try { sessionStorage.removeItem(CHAVE); sessionStorage.removeItem(CHAVE_PIN); } catch (e) {}
+    location.reload();
+  });
+</script>
+</body>
+</html>
