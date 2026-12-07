@@ -293,8 +293,13 @@
     ev.preventDefault();
     const erro = document.getElementById("erro");
     const pin = document.getElementById("pin").value.trim();
-    if ((await sha256("espacojovem:" + pin)) !== PIN_HASH) {
-      erro.textContent = "PIN incorreto.";
+    try {
+      if ((await sha256("espacojovem:" + pin)) !== PIN_HASH) {
+        erro.textContent = "PIN incorreto.";
+        return;
+      }
+    } catch (e) {
+      erro.textContent = "Não foi possível verificar o PIN neste navegador. Tente atualizar a página ou usar outro navegador.";
       return;
     }
     try { sessionStorage.setItem(CHAVE, PIN_HASH); sessionStorage.setItem("espacojovem.pin", pin); } catch (e) {}
