@@ -188,7 +188,6 @@
   </div>
 </footer>
 
-<script src="../pin-professores.js"></script>
 <script>
   // Menu no celular
   const botao = document.getElementById("botao-menu");
@@ -203,8 +202,10 @@
 
   // Porta simples, mesmo PIN da área dos professores (hábito já conhecido do
   // grupo). Não protege segredo real: só evita que a página de bastidor seja
-  // vista por quem chega direto no endereço. Hash em pin-professores.js.
-  const CHAVE = "espacojovem.professores";
+  // vista por quem chega direto no endereço. PIN checado no servidor
+  // (/professores/verify) — nunca guardamos hash nem PIN calculado aqui.
+  const CHAVE_PIN = "espacojovem.pin";
+  const API = "/moocamor-api";
 
   function liberar() {
     document.getElementById("portao").hidden = true;
@@ -213,24 +214,25 @@
   }
 
   try {
-    if (sessionStorage.getItem(CHAVE) === PIN_PROFESSORES_HASH) liberar();
+    if (sessionStorage.getItem(CHAVE_PIN)) liberar();
   } catch (e) {}
 
   document.getElementById("form-pin").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const pin = document.getElementById("pin").value.trim();
     const erro = document.getElementById("erro");
+    erro.textContent = "";
+    let resp;
     try {
-      if (!(await pinProfessoresValido(pin))) {
-        erro.textContent = "PIN incorreto.";
-        return;
-      }
+      resp = await fetch(API + "/professores/verify", { method: "POST", headers: { "X-Professores-Pin": pin } });
     } catch (e) {
-      erro.textContent = "Não foi possível verificar o PIN neste navegador. Tente atualizar a página ou usar outro navegador.";
+      erro.textContent = "Não foi possível conectar. Tente de novo.";
       return;
     }
-    erro.textContent = "";
-    try { sessionStorage.setItem(CHAVE, PIN_PROFESSORES_HASH); } catch (e) {}
+    if (resp.status === 403) { erro.textContent = "PIN incorreto."; return; }
+    if (resp.status === 429) { erro.textContent = "Muitas tentativas. Tente de novo em 15 minutos."; return; }
+    if (!resp.ok) { erro.textContent = `Erro ${resp.status}. Tente de novo.`; return; }
+    try { sessionStorage.setItem(CHAVE_PIN, pin); } catch (e) {}
     liberar();
   });
 </script>

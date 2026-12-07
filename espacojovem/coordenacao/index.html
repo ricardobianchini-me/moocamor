@@ -276,7 +276,6 @@
   </div>
 </dialog>
 
-<script src="../pin-professores.js"></script>
 <script>
   // Menu no celular
   const botao = document.getElementById("botao-menu");
@@ -289,8 +288,9 @@
     if (e.target.tagName === "A") { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
   });
 
-  // Mesmo PIN já usado em /plano/ e /professores/; hash em pin-professores.js.
-  const CHAVE = "espacojovem.professores";
+  // Mesmo PIN já usado em /plano/ e /professores/. O PIN é checado no
+  // servidor (/professores/verify) — nunca guardamos hash nem PIN calculado
+  // no navegador, só o PIN que a família de fato digitou, nesta sessão.
   const CHAVE_PIN = "espacojovem.pin";
   const API = "/moocamor-api";
 
@@ -738,31 +738,33 @@
     carregar();
   }
 
-  try {
-    if (sessionStorage.getItem(CHAVE) === PIN_PROFESSORES_HASH) liberar();
-  } catch (e) {}
-
-  document.getElementById("form-pin").addEventListener("submit", async (ev) => {
-    ev.preventDefault();
-    const pin = document.getElementById("pin").value.trim();
+  async function tentarEntrar(pin) {
     const erro = document.getElementById("erro");
+    erro.textContent = "";
+    let resp;
     try {
-      if (!(await pinProfessoresValido(pin))) {
-        erro.textContent = "PIN incorreto.";
-        return;
-      }
+      resp = await fetch(API + "/professores/verify", { method: "POST", headers: { "X-Professores-Pin": pin } });
     } catch (e) {
-      erro.textContent = "Não foi possível verificar o PIN neste navegador. Tente atualizar a página ou usar outro navegador.";
+      erro.textContent = "Não foi possível conectar. Tente de novo.";
       return;
     }
-    erro.textContent = "";
-    try { sessionStorage.setItem(CHAVE, PIN_PROFESSORES_HASH); sessionStorage.setItem(CHAVE_PIN, pin); } catch (e) {}
+    if (resp.status === 403) { erro.textContent = "PIN incorreto."; return; }
+    if (resp.status === 429) { erro.textContent = "Muitas tentativas. Tente de novo em 15 minutos."; return; }
+    if (!resp.ok) { erro.textContent = `Erro ${resp.status}. Tente de novo.`; return; }
+    try { sessionStorage.setItem(CHAVE_PIN, pin); } catch (e) {}
     liberar();
+  }
+
+  if (pinAtual()) liberar();
+
+  document.getElementById("form-pin").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    tentarEntrar(document.getElementById("pin").value.trim());
   });
 
   document.getElementById("sair").addEventListener("click", (ev) => {
     ev.preventDefault();
-    try { sessionStorage.removeItem(CHAVE); sessionStorage.removeItem(CHAVE_PIN); } catch (e) {}
+    try { sessionStorage.removeItem(CHAVE_PIN); } catch (e) {}
     location.reload();
   });
 </script>
