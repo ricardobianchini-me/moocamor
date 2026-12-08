@@ -111,6 +111,7 @@
 <main id="app" aria-live="polite"></main>
 <div id="dica" role="tooltip"></div>
 
+<script src="../../menu.js"></script>
 <script>
   const API = "/moocamor-api/enquete/resumo";
   // Rótulos exatamente como as opções da enquete (../index.html).
@@ -348,16 +349,7 @@
 
   carregar(lerPin());
 
-  // Menu no celular
-  const botaoMenu = document.getElementById("botao-menu");
-  const menuNav = document.getElementById("menu");
-  botaoMenu.addEventListener("click", () => {
-    const aberto = menuNav.classList.toggle("aberto");
-    botaoMenu.setAttribute("aria-expanded", aberto);
-  });
-  menuNav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { menuNav.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", "false"); }
-  });
+
 </script>
 </body>
 </html>

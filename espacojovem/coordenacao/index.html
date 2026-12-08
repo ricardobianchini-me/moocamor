@@ -297,18 +297,8 @@
   </div>
 </dialog>
 
+<script src="../menu.js"></script>
 <script>
-  // Menu no celular
-  const botao = document.getElementById("botao-menu");
-  const menu = document.getElementById("menu");
-  botao.addEventListener("click", () => {
-    const aberto = menu.classList.toggle("aberto");
-    botao.setAttribute("aria-expanded", aberto);
-  });
-  menu.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { menu.classList.remove("aberto"); botao.setAttribute("aria-expanded", "false"); }
-  });
-
   // Mesmo PIN já usado em /plano/ e /professores/. O PIN é checado no
   // servidor (/professores/verify) — nunca guardamos hash nem PIN calculado
   // no navegador, só o PIN que a família de fato digitou, nesta sessão.

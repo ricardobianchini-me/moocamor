@@ -327,6 +327,7 @@
   </div>
 </footer>
 
+<script src="../menu.js"></script>
 <script>
   // Grava pelo serviço da casa (/moocamor-api). O caminho espacoJovemEnquete/respostas/
   // aceita escrita sem PIN, mas não é legível pela internet (regras do Firebase).
@@ -414,16 +415,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  // Menu no celular
-  const botaoMenu = document.getElementById("botao-menu");
-  const menuNav = document.getElementById("menu");
-  botaoMenu.addEventListener("click", () => {
-    const aberto = menuNav.classList.toggle("aberto");
-    botaoMenu.setAttribute("aria-expanded", aberto);
-  });
-  menuNav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { menuNav.classList.remove("aberto"); botaoMenu.setAttribute("aria-expanded", "false"); }
-  });
+
 </script>
 </body>
 </html>
