@@ -198,6 +198,10 @@
   const CAMINHO = "espacoJovemCadastro/respostas/";
   const form = document.getElementById("cadastro");
   const msg = document.getElementById("msg");
+  // Se a família veio do pré-cadastro, o link traz ?pre=<chave> — guardamos
+  // esse identificador junto do cadastro pra coordenação ligar as duas
+  // respostas sem depender do e-mail ser digitado igual nas duas vezes.
+  const preCadastroId = new URLSearchParams(location.search).get("pre") || "";
 
   function novaChave() {
     const t = Date.now().toString(36).padStart(9, "0");
@@ -246,6 +250,7 @@
       emergenciaNome: valor("emergenciaNome"), emergenciaTelefone: valor("emergenciaTelefone"),
       autorizaAcessoFilho: document.getElementById("autorizaAcessoFilho").checked,
       consentimentoDados: true, criadoEm: "__ts__",
+      preCadastroId,
     };
 
     const botao = document.getElementById("botao-enviar");

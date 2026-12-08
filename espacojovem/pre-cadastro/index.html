@@ -82,7 +82,7 @@
   <div class="cartao">
     <h2>Pronto!</h2>
     <p>Agora é só clicar no botão abaixo para fazer o cadastro completo, com os dados da criança ou adolescente.</p>
-    <a class="btn laranja" href="../cadastro/">Ir para o cadastro completo</a>
+    <a class="btn laranja" id="link-cadastro" href="../cadastro/">Ir para o cadastro completo</a>
     <p class="nota">Guardamos seu e-mail só para o caso de a coordenação precisar retomar contato, se o cadastro não for concluído.</p>
   </div>
 </div>
@@ -124,10 +124,14 @@
 
     const botao = document.getElementById("botao-enviar");
     botao.disabled = true; msg.textContent = "Enviando…";
+    const chave = novaChave();
     try {
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ op: "set", path: CAMINHO + novaChave(), data: dados }) });
+        body: JSON.stringify({ op: "set", path: CAMINHO + chave, data: dados }) });
       if (!r.ok) throw new Error(r.status);
+      // Leva o identificador deste pré-cadastro pro cadastro completo, assim a
+      // coordenação consegue ligar as duas respostas mesmo que o e-mail mude.
+      document.getElementById("link-cadastro").href = "../cadastro/?pre=" + encodeURIComponent(chave);
       document.getElementById("caixa-form").classList.add("oculto");
       document.getElementById("caixa-resultado").classList.remove("oculto");
       window.scrollTo({ top: 0, behavior: "smooth" });
