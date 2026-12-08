@@ -91,7 +91,7 @@
   <p><a href="../pre-cadastro/" style="color:#fff;text-decoration:underline">Ainda não deixou seu e-mail? Comece pelo pré-cadastro</a></p>
 </section>
 
-<div class="aviso-repita" style="max-width:760px;margin:-16px auto 18px;padding:14px 20px">Tem mais de um filho(a) participando? Preencha e envie o cadastro desta criança primeiro — ao final vai aparecer um botão para cadastrar o próximo filho já com os dados do responsável preenchidos, sem precisar digitar de novo.</div>
+<div class="aviso-repita" style="max-width:760px;margin:-16px auto 18px;padding:14px 20px">Tem mais de um filho(a) participando? Preencha os dados do responsável uma vez e use o botão "+ Adicionar outro filho(a)" para incluir cada criança antes de enviar — um único envio cadastra todos.</div>
 
 <form id="cadastro" novalidate>
 
@@ -112,56 +112,59 @@
     <div class="pergunta"><label for="respEmail">E-mail <small>(opcional)</small></label><input type="email" id="respEmail" name="respEmail" maxlength="120" autocomplete="email"></div>
   </fieldset>
 
-  <fieldset style="--c:var(--laranja)">
-    <legend><span class="n">2</span><h2>Criança ou adolescente</h2></legend>
-    <div class="pergunta"><label for="alunoNome">Nome completo</label><input type="text" id="alunoNome" name="alunoNome" maxlength="120" required></div>
-    <div class="pergunta"><label for="alunoNascimento">Data de nascimento</label><input type="date" id="alunoNascimento" name="alunoNascimento" required></div>
-  </fieldset>
+  <div id="filhos"></div>
 
-  <fieldset style="--c:var(--roxo)">
-    <legend><span class="n">3</span><h2>Alimentação e saúde</h2></legend>
-    <p class="explica">Essas informações são usadas só pela equipe que acompanha a turma no dia do encontro, para cuidar bem de cada criança. Não aparecem em nenhum lugar público.</p>
-    <div class="pergunta">
-      <span class="rotulo">Restrição alimentar</span>
-      <div class="opcoes">
-        <label><input type="checkbox" name="restricao" value="nenhuma"><span>Nenhuma</span></label>
-        <label><input type="checkbox" name="restricao" value="alergia"><span>Alergia alimentar</span></label>
-        <label><input type="checkbox" name="restricao" value="intolerancia-lactose"><span>Intolerância a lactose</span></label>
-        <label><input type="checkbox" name="restricao" value="doenca-celiaca"><span>Doença celíaca (sem glúten)</span></label>
-        <label><input type="checkbox" name="restricao" value="vegetariano"><span>Vegetariano(a)</span></label>
-        <label><input type="checkbox" name="restricao" value="vegano"><span>Vegano(a)</span></label>
-        <label><input type="checkbox" name="restricao" value="diabetes"><span>Diabetes</span></label>
-        <label><input type="checkbox" name="restricao" value="outra"><span>Outra</span></label>
-      </div>
-    </div>
-    <div class="pergunta"><label for="restricaoDetalhe">Detalhes da restrição <small>(se houver)</small></label><textarea id="restricaoDetalhe" name="restricaoDetalhe" maxlength="400" placeholder="Ex.: alergia a amendoim e castanhas"></textarea></div>
-    <div class="pergunta">
-      <span class="rotulo">Alguma condição que a equipe deveria conhecer?</span>
-      <div class="opcoes">
-        <label><input type="checkbox" name="condicao" value="nenhuma"><span>Nenhuma</span></label>
-        <label><input type="checkbox" name="condicao" value="tdah"><span>TDAH</span></label>
-        <label><input type="checkbox" name="condicao" value="tea"><span>TEA (Autismo)</span></label>
-        <label><input type="checkbox" name="condicao" value="dislexia"><span>Dislexia</span></label>
-        <label><input type="checkbox" name="condicao" value="dificuldade-aprendizagem"><span>Dificuldade de aprendizagem</span></label>
-        <label><input type="checkbox" name="condicao" value="ansiedade"><span>Ansiedade</span></label>
-        <label><input type="checkbox" name="condicao" value="deficiencia-fisica"><span>Deficiência física</span></label>
-        <label><input type="checkbox" name="condicao" value="deficiencia-intelectual"><span>Deficiência intelectual</span></label>
-        <label><input type="checkbox" name="condicao" value="outra"><span>Outra</span></label>
-      </div>
-    </div>
-    <div class="pergunta"><label for="condicaoDetalhe">O que a equipe deveria saber para cuidar bem no dia <small>(opcional)</small></label><textarea id="condicaoDetalhe" name="condicaoDetalhe" maxlength="600" placeholder="Ex.: precisa de pausas curtas, se incomoda com barulho alto…"></textarea></div>
-    <div class="pergunta"><label for="emergenciaNome">Contato de emergência <small>(se for diferente do responsável acima)</small></label><input type="text" id="emergenciaNome" name="emergenciaNome" maxlength="120" placeholder="Nome"></div>
-    <div class="pergunta"><label for="emergenciaTelefone">Telefone do contato de emergência</label><input type="tel" id="emergenciaTelefone" name="emergenciaTelefone" maxlength="20" placeholder="(11) 9xxxx-xxxx"></div>
-  </fieldset>
+  <div class="enviar" style="margin:-6px 0 18px">
+    <button class="btn claro" type="button" id="add-filho">+ Adicionar outro filho(a)</button>
+  </div>
 
-  <fieldset style="--c:var(--ambar);--on:#2a1606">
-    <legend><span class="n">4</span><h2>Área de atividades</h2></legend>
-    <p class="explica">Em breve a família vai receber um código de acesso para ver as atividades dos encontros, os lembretes e as atividades para fazer em casa. Marque abaixo se autoriza que a própria criança ou adolescente use esse código pelo celular dela.</p>
-    <label class="consent"><input type="checkbox" id="autorizaAcessoFilho" name="autorizaAcessoFilho"><span>Autorizo que meu filho(a) acesse diretamente, pelo celular, a área de atividades do Espaço Jovem, usando o código de acesso da família.</span></label>
-  </fieldset>
+  <template id="tpl-filho">
+    <fieldset class="bloco-filho" style="--c:var(--laranja)">
+      <legend><span class="n"></span><h2>Criança ou adolescente</h2><button type="button" class="btn claro remover-filho" style="margin-left:auto;font-size:0.85rem;padding:6px 12px">Remover</button></legend>
+      <div class="pergunta"><label>Nome completo</label><input type="text" class="f-nome" maxlength="120" required></div>
+      <div class="pergunta"><label>Nome social <small>(opcional, se preferir ser chamado por outro nome no dia a dia)</small></label><input type="text" class="f-nomeSocial" maxlength="120"></div>
+      <div class="pergunta"><label>Data de nascimento</label><input type="date" class="f-nascimento" required></div>
+
+      <p class="explica">Essas informações sobre alimentação e saúde são usadas só pela equipe que acompanha a turma no dia do encontro, para cuidar bem dessa criança. Não aparecem em nenhum lugar público.</p>
+      <div class="pergunta">
+        <span class="rotulo">Restrição alimentar</span>
+        <div class="opcoes grupo-restricao">
+          <label><input type="checkbox" class="f-restricao" value="nenhuma"><span>Nenhuma</span></label>
+          <label><input type="checkbox" class="f-restricao" value="alergia"><span>Alergia alimentar</span></label>
+          <label><input type="checkbox" class="f-restricao" value="intolerancia-lactose"><span>Intolerância a lactose</span></label>
+          <label><input type="checkbox" class="f-restricao" value="doenca-celiaca"><span>Doença celíaca (sem glúten)</span></label>
+          <label><input type="checkbox" class="f-restricao" value="vegetariano"><span>Vegetariano(a)</span></label>
+          <label><input type="checkbox" class="f-restricao" value="vegano"><span>Vegano(a)</span></label>
+          <label><input type="checkbox" class="f-restricao" value="diabetes"><span>Diabetes</span></label>
+          <label><input type="checkbox" class="f-restricao" value="outra"><span>Outra</span></label>
+        </div>
+      </div>
+      <div class="pergunta"><label>Detalhes da restrição <small>(se houver)</small></label><textarea class="f-restricaoDetalhe" maxlength="400" placeholder="Ex.: alergia a amendoim e castanhas"></textarea></div>
+      <div class="pergunta">
+        <span class="rotulo">Alguma condição que a equipe deveria conhecer?</span>
+        <div class="opcoes grupo-condicao">
+          <label><input type="checkbox" class="f-condicao" value="nenhuma"><span>Nenhuma</span></label>
+          <label><input type="checkbox" class="f-condicao" value="tdah"><span>TDAH</span></label>
+          <label><input type="checkbox" class="f-condicao" value="tea"><span>TEA (Autismo)</span></label>
+          <label><input type="checkbox" class="f-condicao" value="dislexia"><span>Dislexia</span></label>
+          <label><input type="checkbox" class="f-condicao" value="dificuldade-aprendizagem"><span>Dificuldade de aprendizagem</span></label>
+          <label><input type="checkbox" class="f-condicao" value="ansiedade"><span>Ansiedade</span></label>
+          <label><input type="checkbox" class="f-condicao" value="deficiencia-fisica"><span>Deficiência física</span></label>
+          <label><input type="checkbox" class="f-condicao" value="deficiencia-intelectual"><span>Deficiência intelectual</span></label>
+          <label><input type="checkbox" class="f-condicao" value="outra"><span>Outra</span></label>
+        </div>
+      </div>
+      <div class="pergunta"><label>O que a equipe deveria saber para cuidar bem no dia <small>(opcional)</small></label><textarea class="f-condicaoDetalhe" maxlength="600" placeholder="Ex.: precisa de pausas curtas, se incomoda com barulho alto…"></textarea></div>
+      <div class="pergunta"><label>Contato de emergência <small>(se for diferente do responsável acima)</small></label><input type="text" class="f-emergenciaNome" maxlength="120" placeholder="Nome"></div>
+      <div class="pergunta"><label>Telefone do contato de emergência</label><input type="tel" class="f-emergenciaTelefone" maxlength="20" placeholder="(11) 9xxxx-xxxx"></div>
+
+      <p class="explica">Em breve a família vai receber um código de acesso para ver as atividades dos encontros, os lembretes e as atividades para fazer em casa. Marque abaixo se autoriza que a própria criança ou adolescente use esse código pelo celular dela.</p>
+      <label class="consent"><input type="checkbox" class="f-autorizaAcesso"><span>Autorizo que essa criança/adolescente acesse diretamente, pelo celular, a área de atividades do Espaço Jovem, usando o código de acesso da família.</span></label>
+    </fieldset>
+  </template>
 
   <fieldset style="--c:var(--petroleo)">
-    <legend><span class="n">5</span><h2>Autorização de uso dos dados</h2></legend>
+    <legend><span class="n" id="n-consentimento"></span><h2>Autorização de uso dos dados</h2></legend>
     <p class="explica">Nome, WhatsApp e os dados sobre alimentação e saúde ficam guardados de forma reservada, acessíveis só à coordenação e aos educadores que cuidam da turma. Podem ser corrigidos ou apagados a qualquer momento, a seu pedido. Serão usados apenas para organizar o Espaço Jovem e cuidar bem de cada criança, e apagados quando não forem mais necessários.</p>
     <label class="consent"><input type="checkbox" id="consentimentoDados" name="consentimentoDados" required><span>Autorizo o uso dos dados informados neste formulário — incluindo os de alimentação e saúde da criança ou adolescente — pela coordenação e pelos educadores do Espaço Jovem, para fins de organização e cuidado nos dias de atividade.</span></label>
   </fieldset>
@@ -216,13 +219,15 @@
     const el = form.querySelector(`[name="${nome}"]:checked`) || form.querySelector(`[name="${nome}"]:not([type=radio]):not([type=checkbox])`);
     return el ? el.value.trim() : "";
   }
-  function marcados(nome) {
-    return [...form.querySelectorAll(`[name="${nome}"]:checked`)].map((e) => e.value);
-  }
 
-  // "Nenhuma" é exclusiva: marcar outra opção desmarca "Nenhuma", e vice-versa.
-  ["restricao", "condicao"].forEach((nome) => {
-    const caixas = [...form.querySelectorAll(`[name="${nome}"]`)];
+  // --- blocos de filho (repetíveis) ---------------------------------------
+  const filhosContainer = document.getElementById("filhos");
+  const tplFilho = document.getElementById("tpl-filho");
+
+  // "Nenhuma" é exclusiva dentro do próprio bloco: marcar outra opção
+  // desmarca "Nenhuma", e vice-versa. Cada filho tem seu próprio grupo.
+  function aplicarExclusividade(grupoEl) {
+    const caixas = [...grupoEl.querySelectorAll("input[type=checkbox]")];
     caixas.forEach((caixa) => {
       caixa.addEventListener("change", () => {
         if (caixa.value === "nenhuma" && caixa.checked) {
@@ -232,7 +237,51 @@
         }
       });
     });
+  }
+
+  function renumerarFilhos() {
+    const blocos = [...filhosContainer.querySelectorAll(".bloco-filho")];
+    blocos.forEach((bloco, i) => {
+      bloco.querySelector(".n").textContent = String(i + 2);
+      bloco.querySelector(".remover-filho").style.display = blocos.length > 1 ? "" : "none";
+    });
+    document.getElementById("n-consentimento").textContent = String(blocos.length + 2);
+  }
+
+  function adicionarFilho() {
+    const bloco = tplFilho.content.firstElementChild.cloneNode(true);
+    bloco.querySelector(".remover-filho").addEventListener("click", () => {
+      bloco.remove();
+      renumerarFilhos();
+    });
+    aplicarExclusividade(bloco.querySelector(".grupo-restricao"));
+    aplicarExclusividade(bloco.querySelector(".grupo-condicao"));
+    filhosContainer.appendChild(bloco);
+    renumerarFilhos();
+    return bloco;
+  }
+
+  document.getElementById("add-filho").addEventListener("click", () => {
+    const bloco = adicionarFilho();
+    bloco.scrollIntoView({ behavior: "smooth", block: "center" });
   });
+
+  function lerFilho(bloco) {
+    return {
+      alunoNome: bloco.querySelector(".f-nome").value.trim(),
+      alunoNomeSocial: bloco.querySelector(".f-nomeSocial").value.trim(),
+      alunoNascimento: bloco.querySelector(".f-nascimento").value,
+      restricao: [...bloco.querySelectorAll(".f-restricao:checked")].map((e) => e.value),
+      restricaoDetalhe: bloco.querySelector(".f-restricaoDetalhe").value.trim(),
+      condicao: [...bloco.querySelectorAll(".f-condicao:checked")].map((e) => e.value),
+      condicaoDetalhe: bloco.querySelector(".f-condicaoDetalhe").value.trim(),
+      emergenciaNome: bloco.querySelector(".f-emergenciaNome").value.trim(),
+      emergenciaTelefone: bloco.querySelector(".f-emergenciaTelefone").value.trim(),
+      autorizaAcessoFilho: bloco.querySelector(".f-autorizaAcesso").checked,
+    };
+  }
+
+  adicionarFilho(); // sempre começa com ao menos um bloco de filho
 
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -244,29 +293,27 @@
     }
     if (!form.reportValidity()) return;
 
-    const dados = {
+    const compartilhado = {
       respNome: valor("respNome"), respParentesco: valor("respParentesco"), respWhatsapp: valor("respWhatsapp"), respEmail: valor("respEmail"),
-      alunoNome: valor("alunoNome"), alunoNascimento: valor("alunoNascimento"),
-      restricao: marcados("restricao"), restricaoDetalhe: valor("restricaoDetalhe"),
-      condicao: marcados("condicao"), condicaoDetalhe: valor("condicaoDetalhe"),
-      emergenciaNome: valor("emergenciaNome"), emergenciaTelefone: valor("emergenciaTelefone"),
-      autorizaAcessoFilho: document.getElementById("autorizaAcessoFilho").checked,
-      consentimentoDados: true, criadoEm: "__ts__",
-      preCadastroId,
+      consentimentoDados: true, criadoEm: "__ts__", preCadastroId,
     };
+    const blocos = [...filhosContainer.querySelectorAll(".bloco-filho")];
 
     const botao = document.getElementById("botao-enviar");
     botao.disabled = true; msg.textContent = "Enviando…";
     try {
-      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ op: "set", path: CAMINHO + novaChave(), data: dados }) });
-      if (!r.ok) throw new Error(r.status);
+      for (let i = 0; i < blocos.length; i++) {
+        const dados = { ...compartilhado, ...lerFilho(blocos[i]) };
+        const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ op: "set", path: CAMINHO + novaChave(), data: dados }) });
+        if (!r.ok) throw new Error(r.status);
+      }
       form.classList.add("oculto");
       document.getElementById("obrigado").classList.remove("oculto");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
       msg.className = "msg erro";
-      msg.textContent = "Não conseguimos enviar agora. Tente de novo em instantes.";
+      msg.textContent = "Não conseguimos enviar agora. Se algum filho(a) já tiver sido salvo, não precisa reenviar — tente de novo em instantes.";
     } finally {
       botao.disabled = false;
     }
@@ -275,6 +322,8 @@
   document.getElementById("outro").addEventListener("click", () => {
     const respNome = valor("respNome"), respParentesco = valor("respParentesco"), respWhatsapp = valor("respWhatsapp"), respEmail = valor("respEmail");
     form.reset();
+    filhosContainer.innerHTML = "";
+    adicionarFilho();
     document.getElementById("respNome").value = respNome;
     document.getElementById("respWhatsapp").value = respWhatsapp;
     document.getElementById("respEmail").value = respEmail;

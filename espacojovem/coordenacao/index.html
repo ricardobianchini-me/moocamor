@@ -273,8 +273,9 @@
       <div class="pergunta"><label class="rotulo" for="ed-respEmail">E-mail</label><input type="email" id="ed-respEmail"></div>
       <div class="pergunta grade2">
         <div><label class="rotulo" for="ed-alunoNome">Nome da criança/adolescente</label><input type="text" id="ed-alunoNome" required></div>
-        <div><label class="rotulo" for="ed-alunoNascimento">Nascimento</label><input type="date" id="ed-alunoNascimento"></div>
+        <div><label class="rotulo" for="ed-alunoNomeSocial">Nome social</label><input type="text" id="ed-alunoNomeSocial"></div>
       </div>
+      <div class="pergunta"><label class="rotulo" for="ed-alunoNascimento">Nascimento</label><input type="date" id="ed-alunoNascimento"></div>
       <div class="pergunta"><label class="rotulo">Restrição alimentar</label>
         <div class="caixas" id="ed-restricao"></div>
       </div>
@@ -358,6 +359,12 @@
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  // No dia a dia (card, seletor, presença, avisos), mostra o nome social
+  // quando a família preencheu; o nome completo continua guardado e editável.
+  function nomeExibicao(c) {
+    return (c && (c.alunoNomeSocial || c.alunoNome)) || "(sem nome)";
+  }
+
   function pinAtual() {
     try { return sessionStorage.getItem(CHAVE_PIN) || ""; } catch (e) { return ""; }
   }
@@ -398,7 +405,7 @@
         <div class="cartao-cadastro">
           <input type="checkbox" data-id="${esc(c.id)}" ${jaTemFamilia ? "disabled" : ""} ${selecionados.has(c.id) ? "checked" : ""}>
           <div>
-            <h3>${esc(c.alunoNome || "(sem nome)")} ${jaTemFamilia ? '<span class="chip familia">já tem família</span>' : ""} ${!c.autorizaAcessoFilho ? '<span class="chip aviso">sem autorização de acesso direto</span>' : ""}</h3>
+            <h3>${esc(nomeExibicao(c))} ${jaTemFamilia ? '<span class="chip familia">já tem família</span>' : ""} ${!c.autorizaAcessoFilho ? '<span class="chip aviso">sem autorização de acesso direto</span>' : ""}</h3>
             <p class="linha-meta">Nasc.: ${esc(c.alunoNascimento || "—")} · Responsável: ${esc(c.respNome || "—")} (${esc(c.respParentesco || "—")}) · WhatsApp: ${esc(c.respWhatsapp || "—")}</p>
             ${chipsRestricao}${chipsCondicao}
             ${c.restricaoDetalhe ? `<p class="detalhe-chip"><b>Alimentação:</b> ${esc(c.restricaoDetalhe)}</p>` : ""}
@@ -440,6 +447,7 @@
     document.getElementById("ed-respWhatsapp").value = c.respWhatsapp || "";
     document.getElementById("ed-respEmail").value = c.respEmail || "";
     document.getElementById("ed-alunoNome").value = c.alunoNome || "";
+    document.getElementById("ed-alunoNomeSocial").value = c.alunoNomeSocial || "";
     document.getElementById("ed-alunoNascimento").value = c.alunoNascimento || "";
     document.getElementById("ed-restricaoDetalhe").value = c.restricaoDetalhe || "";
     document.getElementById("ed-condicaoDetalhe").value = c.condicaoDetalhe || "";
@@ -464,6 +472,7 @@
       respWhatsapp: document.getElementById("ed-respWhatsapp").value.trim(),
       respEmail: document.getElementById("ed-respEmail").value.trim(),
       alunoNome: document.getElementById("ed-alunoNome").value.trim(),
+      alunoNomeSocial: document.getElementById("ed-alunoNomeSocial").value.trim(),
       alunoNascimento: document.getElementById("ed-alunoNascimento").value,
       restricao: lerCaixas("ed-restricao"),
       restricaoDetalhe: document.getElementById("ed-restricaoDetalhe").value.trim(),
@@ -567,7 +576,7 @@
   function renderFamilias() {
     const usados = cadastrosComFamilia();
     const disponiveis = cadastros.filter((c) => !usados.has(c.id));
-    const opcoesDisponiveis = disponiveis.map((c) => `<option value="${esc(c.id)}">${esc(c.alunoNome || "(sem nome)")}</option>`).join("");
+    const opcoesDisponiveis = disponiveis.map((c) => `<option value="${esc(c.id)}">${esc(nomeExibicao(c))}</option>`).join("");
     const lista = document.getElementById("lista-familias");
     document.getElementById("familias-carregando").hidden = true;
     document.getElementById("familias-vazio").hidden = familias.length > 0;
@@ -606,7 +615,7 @@
         try {
           await chamar("/familias/" + encodeURIComponent(familiaId) + "/filhos", {
             method: "POST",
-            body: JSON.stringify({ cadastroId: c.id, nome: c.alunoNome, nascimento: c.alunoNascimento }),
+            body: JSON.stringify({ cadastroId: c.id, nome: nomeExibicao(c), nascimento: c.alunoNascimento }),
           });
           await carregar();
         } catch (e) {
@@ -641,14 +650,14 @@
   let atividadesAdmin = [];
 
   function preencherSelectAlunos() {
-    const opcoes = cadastros.map((c) => `<option value="${esc(c.id)}">${esc(c.alunoNome || "(sem nome)")}</option>`).join("");
+    const opcoes = cadastros.map((c) => `<option value="${esc(c.id)}">${esc(nomeExibicao(c))}</option>`).join("");
     document.getElementById("at-aluno").innerHTML = `<option value="">Toda a turma</option>${opcoes}`;
     document.getElementById("pr-aluno").innerHTML = opcoes || '<option value="">(nenhum cadastro ainda)</option>';
   }
 
   function nomeDoAluno(cadastroId) {
     const c = cadastros.find((x) => x.id === cadastroId);
-    return c ? c.alunoNome : "(toda a turma)";
+    return c ? nomeExibicao(c) : "(toda a turma)";
   }
 
   function renderAtividadesAdmin() {
@@ -771,10 +780,10 @@
     const selecionadosCadastros = cadastros.filter((c) => selecionados.has(c.id));
     const semAutorizacao = selecionadosCadastros.filter((c) => !c.autorizaAcessoFilho);
     if (semAutorizacao.length > 0) {
-      const nomes = semAutorizacao.map((c) => c.alunoNome).join(", ");
+      const nomes = semAutorizacao.map((c) => nomeExibicao(c)).join(", ");
       if (!confirm(`${nomes}: o responsável não marcou a autorização de acesso direto no cadastro. Criar o código de acesso mesmo assim?`)) return;
     }
-    const filhos = selecionadosCadastros.map((c) => ({ cadastroId: c.id, nome: c.alunoNome, nascimento: c.alunoNascimento }));
+    const filhos = selecionadosCadastros.map((c) => ({ cadastroId: c.id, nome: nomeExibicao(c), nascimento: c.alunoNascimento }));
     try {
       const resp = await chamar("/familias/criar", { method: "POST", body: JSON.stringify({ filhos }) });
       const nomes = filhos.map((f) => f.nome).join(", ");
