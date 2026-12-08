@@ -105,23 +105,19 @@
 <script src="aulas.js"></script>
 <script>
   // Porta simples, por decisão do grupo: o PIN só esconde a tela. O conteúdo
-  // está no código público (aulas.js), então não é segredo. Guardamos aqui só
-  // o SHA-256 de "espacojovem:<PIN>", nunca o PIN.
-  const PIN_HASH = "210c8b8d02f9f50584ea271549993fe7e2d6563339e8e63be230ef4279652dfe";
-  const CHAVE = "espacojovem.professores";
+  // está no código público (aulas.js), então não é segredo. Mesmo assim, o
+  // PIN é checado no servidor (/professores/verify) — nunca guardamos hash
+  // nem PIN calculado no navegador.
+  const CHAVE_PIN = "espacojovem.pin";
+  const API = "/moocamor-api";
   const CORES = ["var(--petroleo)", "var(--laranja)", "var(--roxo)", "var(--ambar)"];
-
-  async function sha256(texto) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  function liberado() {
-    try { return sessionStorage.getItem(CHAVE) === PIN_HASH; } catch (e) { return false; }
+  function pinAtual() {
+    try { return sessionStorage.getItem(CHAVE_PIN) || ""; } catch (e) { return ""; }
   }
 
   function mostrarAulas() {
@@ -343,30 +339,35 @@
     });
   }
 
-  document.getElementById("form-pin").addEventListener("submit", async (ev) => {
-    ev.preventDefault();
+  async function tentarEntrar(pin) {
     const erro = document.getElementById("erro");
-    const pin = document.getElementById("pin").value.trim();
+    erro.textContent = "";
+    let resp;
     try {
-      if ((await sha256("espacojovem:" + pin)) !== PIN_HASH) {
-        erro.textContent = "PIN incorreto.";
-        return;
-      }
+      resp = await fetch(API + "/professores/verify", { method: "POST", headers: { "X-Professores-Pin": pin } });
     } catch (e) {
-      erro.textContent = "Não foi possível verificar o PIN neste navegador. Tente atualizar a página ou usar outro navegador.";
+      erro.textContent = "Não foi possível conectar. Tente de novo.";
       return;
     }
-    try { sessionStorage.setItem(CHAVE, PIN_HASH); sessionStorage.setItem("espacojovem.pin", pin); } catch (e) {}
+    if (resp.status === 403) { erro.textContent = "PIN incorreto."; return; }
+    if (resp.status === 429) { erro.textContent = "Muitas tentativas. Tente de novo em 15 minutos."; return; }
+    if (!resp.ok) { erro.textContent = `Erro ${resp.status}. Tente de novo.`; return; }
+    try { sessionStorage.setItem(CHAVE_PIN, pin); } catch (e) {}
     mostrarAulas();
+  }
+
+  document.getElementById("form-pin").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    tentarEntrar(document.getElementById("pin").value.trim());
   });
 
   document.getElementById("sair").addEventListener("click", (ev) => {
     ev.preventDefault();
-    try { sessionStorage.removeItem(CHAVE); sessionStorage.removeItem("espacojovem.pin"); } catch (e) {}
+    try { sessionStorage.removeItem(CHAVE_PIN); } catch (e) {}
     location.reload();
   });
 
-  if (liberado()) mostrarAulas();
+  if (pinAtual()) mostrarAulas();
 </script>
 <script>
   // Menu no celular

@@ -203,14 +203,10 @@
 
   // Porta simples, mesmo PIN da área dos professores (hábito já conhecido do
   // grupo). Não protege segredo real: só evita que a página de bastidor seja
-  // vista por quem chega direto no endereço.
-  const PIN_HASH = "210c8b8d02f9f50584ea271549993fe7e2d6563339e8e63be230ef4279652dfe";
-  const CHAVE = "espacojovem.professores";
-
-  async function sha256(texto) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
-    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  }
+  // vista por quem chega direto no endereço. PIN checado no servidor
+  // (/professores/verify) — nunca guardamos hash nem PIN calculado aqui.
+  const CHAVE_PIN = "espacojovem.pin";
+  const API = "/moocamor-api";
 
   function liberar() {
     document.getElementById("portao").hidden = true;
@@ -219,24 +215,25 @@
   }
 
   try {
-    if (sessionStorage.getItem(CHAVE) === PIN_HASH) liberar();
+    if (sessionStorage.getItem(CHAVE_PIN)) liberar();
   } catch (e) {}
 
   document.getElementById("form-pin").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const pin = document.getElementById("pin").value.trim();
     const erro = document.getElementById("erro");
+    erro.textContent = "";
+    let resp;
     try {
-      if ((await sha256("espacojovem:" + pin)) !== PIN_HASH) {
-        erro.textContent = "PIN incorreto.";
-        return;
-      }
+      resp = await fetch(API + "/professores/verify", { method: "POST", headers: { "X-Professores-Pin": pin } });
     } catch (e) {
-      erro.textContent = "Não foi possível verificar o PIN neste navegador. Tente atualizar a página ou usar outro navegador.";
+      erro.textContent = "Não foi possível conectar. Tente de novo.";
       return;
     }
-    erro.textContent = "";
-    try { sessionStorage.setItem(CHAVE, PIN_HASH); } catch (e) {}
+    if (resp.status === 403) { erro.textContent = "PIN incorreto."; return; }
+    if (resp.status === 429) { erro.textContent = "Muitas tentativas. Tente de novo em 15 minutos."; return; }
+    if (!resp.ok) { erro.textContent = `Erro ${resp.status}. Tente de novo.`; return; }
+    try { sessionStorage.setItem(CHAVE_PIN, pin); } catch (e) {}
     liberar();
   });
 </script>
