@@ -82,6 +82,13 @@
   .tabela-resumo { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   .tabela-resumo th, .tabela-resumo td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linha); }
   .tabela-resumo th { font-family: "Poppins", sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink-soft); }
+
+  @media print {
+    body * { visibility: hidden; }
+    #painel-dia-secao, #painel-dia-secao * { visibility: visible; }
+    #painel-dia-secao { position: absolute; top: 0; left: 0; width: 100%; }
+    #btn-gerar-painel-dia, #btn-imprimir-painel-dia { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -228,6 +235,20 @@
       <p id="resumo-carregando" class="carregando">Carregando…</p>
       <p id="resumo-vazio" class="vazio" hidden>Nenhuma presença marcada ainda.</p>
       <div id="tabela-resumo-wrap" style="overflow-x:auto"></div>
+    </section>
+
+    <section class="secao" style="padding:24px 0 48px" id="painel-dia-secao">
+      <div class="cab" style="margin-bottom:14px">
+        <p class="olho">Antes do sábado</p>
+        <h2>Painel do dia</h2>
+      </div>
+      <p class="aviso">Primeiro nome, restrição alimentar e condição relevante de cada aluno — pra imprimir e levar pra sala. Não leva nome completo, endereço nem outro dado sensível.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <button class="btn laranja" type="button" id="btn-gerar-painel-dia">Gerar lista</button>
+        <button class="btn claro" type="button" id="btn-imprimir-painel-dia" hidden>Imprimir</button>
+      </div>
+      <p id="painel-dia-msg" class="msg"></p>
+      <div id="painel-dia-wrap" style="overflow-x:auto"></div>
     </section>
 
   </div>
@@ -501,6 +522,43 @@
     const resp = await chamar("/presencas/resumo");
     renderResumoPresenca(resp.itens || []);
   }
+
+  function renderPainelDoDia(itens) {
+    const wrap = document.getElementById("painel-dia-wrap");
+    const msg = document.getElementById("painel-dia-msg");
+    document.getElementById("btn-imprimir-painel-dia").hidden = itens.length === 0;
+    if (!itens.length) {
+      wrap.innerHTML = "";
+      msg.textContent = "Nenhum aluno cadastrado ainda.";
+      return;
+    }
+    msg.textContent = "";
+    wrap.innerHTML = `
+      <table class="tabela-resumo">
+        <thead><tr><th>Nome</th><th>Restrição alimentar</th><th>Condição</th></tr></thead>
+        <tbody>
+          ${itens.map((i) => {
+            const restricoes = [...(i.restricao || []).map((v) => RESTRICAO_ROTULO[v] || v), i.restricaoDetalhe].filter(Boolean).join(" — ");
+            const condicoes = [...(i.condicao || []).map((v) => CONDICAO_ROTULO[v] || v), i.condicaoDetalhe].filter(Boolean).join(" — ");
+            return `<tr><td>${esc(i.primeiroNome || "—")}</td><td>${esc(restricoes) || "—"}</td><td>${esc(condicoes) || "—"}</td></tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
+  }
+
+  async function carregarPainelDoDia() {
+    const msg = document.getElementById("painel-dia-msg");
+    msg.textContent = "Carregando…";
+    try {
+      const resp = await chamar("/painel-do-dia");
+      renderPainelDoDia(resp.itens || []);
+    } catch (e) {
+      msg.textContent = "Não foi possível carregar: " + e.message;
+    }
+  }
+
+  document.getElementById("btn-gerar-painel-dia").addEventListener("click", carregarPainelDoDia);
+  document.getElementById("btn-imprimir-painel-dia").addEventListener("click", () => window.print());
 
   function atualizarBarraCriar() {
     const barra = document.getElementById("barra-criar");
