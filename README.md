@@ -20,6 +20,11 @@ Páginas estáticas (HTML puro, sem build), publicadas em dois lugares a cada pu
 | Estudo de Obras Espíritas | `LivrosEscolaMediuns/` | `livrosEspiritas` |
 | Espaço Jovem: site da proposta | `espacojovem/` (estilo em `estilo.css`) | só lê a contagem de ideias |
 | Espaço Jovem: painel de ideias | `espacojovem/ideias/` (`escoladejovens/` redireciona para cá) | `escolaJovens` (nome antigo mantido para não perder os dados) |
+| Espaço Jovem: pré-cadastro | `espacojovem/pre-cadastro/` | escreve em `espacoJovemPreCadastro/interessados` (escrita pública, sem leitura pública); o link pro cadastro completo leva o identificador do registro (`?pre=<chave>`), pra coordenação casar as duas respostas |
+| Espaço Jovem: matrícula completa | `espacojovem/cadastro/` | escreve em `espacoJovemCadastro/respostas` (escrita pública, sem leitura pública: tem dado sensível de saúde/alimentação da criança) |
+| Espaço Jovem: área da família | `espacojovem/entrar/` | login por código de família (sem PIN); lê `espacoJovemFamilias` e mostra atividades, lembretes e presença do filho |
+| Espaço Jovem: coordenação | `espacojovem/coordenacao/` (PIN dos professores) | consulta matrículas e pré-cadastros, cria famílias e gera código de acesso, lança atividades/lembretes e marca presença — tudo via `/moocamor-api` (hlera_bot); não lê o cadastro direto do Firebase |
+| Espaço Jovem: plano de execução | `espacojovem/plano/` (PIN dos professores) | só documentação do andamento do projeto; nenhum dado no Firebase |
 | Espaço Jovem: área dos professores | `espacojovem/professores/`; aulas em `professores/aulas.js` (o site lê os títulos daqui) | nenhum. O PIN só esconde a tela: o conteúdo é público no repositório |
 | Espaço Jovem: enquete das famílias | `espacojovem/enquete/` | `espacoJovemEnquete/respostas` (escrita pública, **sem leitura pública**: não entra em `database.rules.json` porque tem nome e WhatsApp; respostas completas só pelo console do Firebase) |
 | Espaço Jovem: resultados da enquete | `espacojovem/enquete/resultados/` (PIN dos professores; link na área dos professores) | lê `GET /moocamor-api/enquete/resumo` do hlera_bot, que confere o PIN no servidor e devolve só contagens e textos livres, nunca nome nem WhatsApp. A enquete em si (`espacojovem/enquete/`) é aberta, sem PIN |
