@@ -200,24 +200,18 @@
 
 <script src="../menu.js"></script>
 <script>
-  // Grava pelo serviço da casa (/moocamor-api). O caminho espacoJovemCadastro/respostas/
-  // aceita escrita sem PIN, mas não é legível pela internet (regras do Firebase) —
-  // mesmo padrão já usado em espacojovem/enquete/.
-  const API = "/moocamor-api/db/write";
-  const CAMINHO = "espacoJovemCadastro/respostas/";
+  // Grava pelo serviço da casa (/moocamor-api). O endpoint /cadastro/criar aceita
+  // escrita sem PIN (mesma política pública de espacoJovemCadastro/respostas/ no
+  // db/write), mas já valida duplicidade (mesmo responsável + mesma criança) no
+  // servidor, algo que o /db/write genérico não consegue, pois o navegador não lê
+  // o caminho de volta.
+  const API = "/moocamor-api/cadastro/criar";
   const form = document.getElementById("cadastro");
   const msg = document.getElementById("msg");
   // Se a família veio do pré-cadastro, o link traz ?pre=<chave> — guardamos
   // esse identificador junto do cadastro pra coordenação ligar as duas
   // respostas sem depender do e-mail ser digitado igual nas duas vezes.
   const preCadastroId = new URLSearchParams(location.search).get("pre") || "";
-
-  function novaChave() {
-    const t = Date.now().toString(36).padStart(9, "0");
-    let r = "";
-    while (r.length < 11) r += Math.random().toString(36).slice(2);
-    return t + r.slice(0, 11);
-  }
 
   function valor(nome) {
     const el = form.querySelector(`[name="${nome}"]:checked`) || form.querySelector(`[name="${nome}"]:not([type=radio]):not([type=checkbox])`);
@@ -301,7 +295,7 @@
 
     const compartilhado = {
       respNome: valor("respNome"), respParentesco: valor("respParentesco"), respWhatsapp: valor("respWhatsapp"), respEmail: valor("respEmail"),
-      consentimentoDados: true, criadoEm: "__ts__", preCadastroId,
+      consentimentoDados: true, preCadastroId,
     };
     const blocos = [...filhosContainer.querySelectorAll(".bloco-filho")];
 
@@ -310,16 +304,22 @@
     try {
       for (let i = 0; i < blocos.length; i++) {
         const dados = { ...compartilhado, ...lerFilho(blocos[i]) };
-        const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ op: "set", path: CAMINHO + novaChave(), data: dados }) });
-        if (!r.ok) throw new Error(r.status);
+        const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+        if (!r.ok) {
+          let detalhe = "";
+          try { detalhe = (await r.json()).detail || ""; } catch (err) {}
+          const erro = new Error(detalhe || `Erro ${r.status}`);
+          erro.amigavel = r.status === 409 || r.status === 400;
+          throw erro;
+        }
       }
       form.classList.add("oculto");
       document.getElementById("obrigado").classList.remove("oculto");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
       msg.className = "msg erro";
-      msg.textContent = "Não conseguimos enviar agora. Se algum filho(a) já tiver sido salvo, não precisa reenviar — tente de novo em instantes.";
+      msg.textContent = e.amigavel ? e.message
+        : "Não conseguimos enviar agora. Se algum filho(a) já tiver sido salvo, não precisa reenviar — tente de novo em instantes.";
     } finally {
       botao.disabled = false;
     }
