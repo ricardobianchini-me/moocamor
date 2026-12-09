@@ -112,10 +112,14 @@
     <div class="pergunta"><label for="respEmail">E-mail <small>(opcional)</small></label><input type="email" id="respEmail" name="respEmail" maxlength="120" autocomplete="email"></div>
   </fieldset>
 
+  <div class="enviar" style="margin:0 0 10px">
+    <button class="btn claro add-filho" type="button">+ Adicionar outro filho(a)</button>
+  </div>
+
   <div id="filhos"></div>
 
   <div class="enviar" style="margin:-6px 0 18px">
-    <button class="btn claro" type="button" id="add-filho">+ Adicionar outro filho(a)</button>
+    <button class="btn claro add-filho" type="button">+ Adicionar outro filho(a)</button>
   </div>
 
   <template id="tpl-filho">
@@ -261,9 +265,11 @@
     return bloco;
   }
 
-  document.getElementById("add-filho").addEventListener("click", () => {
-    const bloco = adicionarFilho();
-    bloco.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.querySelectorAll(".add-filho").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const bloco = adicionarFilho();
+      bloco.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
   });
 
   function lerFilho(bloco) {
