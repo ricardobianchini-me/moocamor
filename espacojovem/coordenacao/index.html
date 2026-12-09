@@ -40,7 +40,7 @@
   .chip { display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; margin: 2px 4px 0 0; }
   .chip.alerta { background: #fde7d4; color: #a8520f; }
   .chip.condicao { background: var(--roxo-soft); color: var(--roxo); }
-  .chip.familia { background: var(--verde-soft); color: var(--petroleo-esc); }
+  .chip.familia { background: var(--verde-soft); color: var(--petroleo); }
   .detalhe-chip { font-size: 0.86rem; color: var(--ink-soft); margin: 6px 0 0; }
 
   .barra-criar { position: sticky; bottom: 0; background: var(--creme); border-top: 1.5px solid var(--linha); padding: 14px 0; margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -55,7 +55,7 @@
 
   .msg { font-size: 0.9rem; margin-top: 10px; }
   .msg.erro { color: #c23b2a; }
-  .msg.ok { color: var(--petroleo-esc); }
+  .msg.ok { color: var(--petroleo); }
 
   .btn.roxo { background: var(--roxo); color: #fff; }
   .btn.claro { background: var(--branco); color: var(--ink); border: 1.5px solid var(--linha); }
@@ -291,6 +291,7 @@
       <label class="consent"><input type="checkbox" id="ed-autorizaAcessoFilho"><span>Autoriza que o filho(a) acesse diretamente a área de atividades com o código da família.</span></label>
       <p class="msg" id="msg-editar"></p>
       <div class="modal-botoes">
+        <button type="button" class="btn claro" id="btn-excluir-editar" style="margin-right:auto;color:#c23b2a;border-color:#c23b2a">Excluir cadastro</button>
         <button type="button" class="btn claro" id="btn-cancelar-editar">Cancelar</button>
         <button type="submit" class="btn roxo">Salvar</button>
       </div>
@@ -461,6 +462,26 @@
   }
 
   document.getElementById("btn-cancelar-editar").addEventListener("click", () => modalEditar.close());
+
+  document.getElementById("btn-excluir-editar").addEventListener("click", async () => {
+    const id = document.getElementById("ed-id").value;
+    const c = cadastros.find((x) => x.id === id);
+    const nome = c ? nomeExibicao(c) : "este cadastro";
+    const temFamilia = cadastrosComFamilia().has(id);
+    const aviso = temFamilia
+      ? `${nome} já tem família criada na área dos pais — excluir o cadastro NÃO remove o acesso dela, só este registro de matrícula. Confirma a exclusão?`
+      : `Excluir o cadastro de ${nome}? Essa ação não pode ser desfeita.`;
+    if (!confirm(aviso)) return;
+    const msg = document.getElementById("msg-editar");
+    msg.className = "msg"; msg.textContent = "Excluindo…";
+    try {
+      await chamar("/cadastro/" + encodeURIComponent(id), { method: "DELETE" });
+      modalEditar.close();
+      await carregar();
+    } catch (e) {
+      msg.className = "msg erro"; msg.textContent = e.message;
+    }
+  });
 
   document.getElementById("form-editar").addEventListener("submit", async (ev) => {
     ev.preventDefault();
