@@ -10,8 +10,8 @@
 <meta property="og:site_name" content="Fraternidade do Amor">
 <meta property="og:title" content="Enquete do Espaço Jovem — Fraternidade do Amor">
 <meta property="og:description" content="3 minutinhos para ajudar a montar as turmas, os horários e as atividades do Espaço Jovem.">
-<meta property="og:url" content="https://moocamor.duckdns.org/espacojovem/enquete/">
-<meta property="og:image" content="https://moocamor.duckdns.org/espacojovem/og-espaco-jovem.jpg">
+<meta property="og:url" content="https://espacojovem.fraternidadedoamor.org.br/enquete/">
+<meta property="og:image" content="https://espacojovem.fraternidadedoamor.org.br/og-espaco-jovem.jpg">
 <meta name="theme-color" content="#123c3f">
 <link rel="icon" type="image/png" href="../icone-espaco-jovem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -402,7 +402,7 @@
 
   // Copiar o link da enquete (para colar no WhatsApp)
   document.getElementById("copiar-link").addEventListener("click", async (ev) => {
-    const botao = ev.currentTarget, link = "https://moocamor.duckdns.org/espacojovem/enquete/";
+    const botao = ev.currentTarget, link = "https://espacojovem.fraternidadedoamor.org.br/enquete/";
     try { await navigator.clipboard.writeText(link); botao.textContent = "Link copiado"; }
     catch (e) { window.prompt("Copie o link da enquete:", link); }
     setTimeout(() => { botao.textContent = "Copiar link"; }, 2500);

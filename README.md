@@ -5,6 +5,8 @@ Páginas estáticas (HTML puro, sem build), publicadas em dois lugares a cada pu
 - https://moocamor.duckdns.org — VM-1 (OCI), `git pull` por cron a cada 5 minutos. É aqui que a escrita funciona.
 - https://ricardobianchini-me.github.io/moocamor/ — GitHub Pages (só leitura: não tem a rota `/moocamor-api`).
 
+**Espaço Jovem tem domínio próprio desde 2026-12-10:** https://espacojovem.fraternidadedoamor.org.br — mesma VM-1, mesmo conteúdo da pasta `espacojovem/` abaixo, só sem o prefixo `/espacojovem/` na URL (config em `nginx/vm1-apps/espacojovem` no repo `hlera-bot`). `moocamor.duckdns.org/espacojovem/...` continua funcionando em paralelo até ser desligado; use o domínio novo em qualquer link/mensagem nova.
+
 ## Como os dados funcionam
 
 - **Leitura:** cada página lê direto do Firebase Realtime Database (`fraternidadedoamor-ef315`), só no próprio caminho.
