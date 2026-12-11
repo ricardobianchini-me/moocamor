@@ -22,7 +22,7 @@ window.ESPACO_JOVEM_FONTES = {
 
 window.ESPACO_JOVEM_AULAS = {
   titulo: "Planejamento anual",
-  status: "Aguardando aceite do grupo de trabalho",
+  status: "Conteúdo programático aprovado pelo grupo de trabalho",
   nota: "Um tema por mês, trabalhado nos dois encontros quinzenais. O grupo inicial fechou para 8 a 15 anos, numa turma única; cada aula ainda traz dois roteiros (8 a 11 e 12 a 15 anos) para adaptar a linguagem dentro da mesma turma. A vivência é um convite, nunca uma cobrança.",
   aulas: [
     {
@@ -32,6 +32,26 @@ window.ESPACO_JOVEM_AULAS = {
       maiores: "Roda de escuta: o que esperam do Espaço Jovem e quais atividades gostariam de fazer (ouvir antes de fechar o programa). Combinados construídos pelo grupo. Jogo cooperativo com papéis variados.",
       vivencia: "Fazer um gesto de acolhida a alguém durante a semana.",
       referencias: [], fontes: ["desenhos"],
+      // Modelo de aprofundamento (2026-12-11): materiais, passo a passo com minutagem
+      // dentro dos 30 min de "Atividade em estações", e um plano B por idade. Primeiro
+      // mês como piloto do padrão — replicar pros outros 11 depois de validado.
+      materiais: "Cartões de acolhida (1 por participante, com perguntas leves como \"como você chegou hoje?\"); novelo de lã; cartolina ou papel pardo grande; giz de cera, canetinhas ou lápis de cor; fita adesiva; folhas avulsas e canetas (12 a 15 anos).",
+      passoAPasso: {
+        criancas: [
+          { tempo: "0–8 min", texto: "Roda de nomes com o novelo de lã: em círculo, cada criança segura o fio e passa o novelo dizendo o nome e algo de que gosta; ao final, mostrar a teia formada como símbolo do grupo." },
+          { tempo: "8–20 min", texto: "Jogo cooperativo que só se completa em grupo (ex.: nó humano, ou passar um aro de mão em mão sem soltar)." },
+          { tempo: "20–30 min", texto: "Combinados com desenhos: no cartaz coletivo, cada criança desenha ou escreve um combinado que o grupo escolheu junto (ex.: \"escutar quem está falando\")." },
+        ],
+        maiores: [
+          { tempo: "0–10 min", texto: "Roda de escuta guiada (\"o que esperam do Espaço Jovem\", \"que atividades gostariam de fazer\") — anotar as respostas; servem de insumo real pra ajustar o programa." },
+          { tempo: "10–20 min", texto: "Jogo cooperativo com papéis variados (um desafio que só se resolve se cada um exercer uma função diferente)." },
+          { tempo: "20–30 min", texto: "Construção dos combinados do grupo por escrito, com rodízio de quem lê em voz alta no final." },
+        ],
+      },
+      alternativas: {
+        criancas: "Sem novelo de lã: usar uma bola de papel amassado passada de mão em mão. Espaço pequeno para o jogo cooperativo: trocar por uma dinâmica sentada, como telefone sem fio do bem.",
+        maiores: "Grupo tímido pra falar em roda: recolher em post-its anônimos e ler em voz alta. Faltando tempo: reduzir a roda de escuta a só duas perguntas-chave.",
+      },
     },
     {
       mes: "2º mês", titulo: "Criação e gratidão", atividade: "Mural, desenho e cuidado com a natureza.",
@@ -152,8 +172,8 @@ window.ESPACO_JOVEM_INCLUSAO = {
   encontro: [
     ["0–10 min", "Acolhida", "Sequência visual; escolha entre cartão de emoção, desenho ou conversa."],
     ["10–20 min", "História", "História breve com imagens ou objetos concretos."],
-    ["20–45 min", "Atividade em estações", "Desenho ou colagem, jogo cooperativo ou dramatização opcional, sobre o mesmo tema."],
-    ["45–60 min", "Lanche", "Pausa para o lanche; espaço tranquilo para quem preferir comer em silêncio."],
+    ["20–50 min", "Atividade em estações", "Desenho ou colagem, jogo cooperativo ou dramatização opcional, sobre o mesmo tema. Ganhou os 5 min tirados do lanche, pra dar mais tempo ao conteúdo."],
+    ["50–60 min", "Lanche", "Pausa de 10 minutos para o lanche; espaço tranquilo para quem preferir comer em silêncio."],
     ["60–75 min", "Conversa acessível", "Perguntas curtas, uma por vez, com tempo para pensar; ninguém é obrigado a contar experiências pessoais."],
     ["75–85 min", "Música ou criação livre", "Com alternativa silenciosa ou espaço tranquilo."],
     ["85–90 min", "Fechamento", "Retomar a ideia central, antecipar o próximo encontro e propor uma ação opcional."],
