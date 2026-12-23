@@ -21,7 +21,7 @@
   .faixa h1 { font-weight: 700; font-size: clamp(2rem, 6vw, 2.8rem); }
   .faixa p { margin: 10px auto 0; max-width: 58ch; opacity: 0.94; }
 
-  .caixa-login { max-width: 420px; margin: -32px auto 70px; padding: 0 16px; }
+  .caixa-login { max-width: 420px; margin: 24px auto 70px; padding: 0 16px; }
   .caixa-login .cartao { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 24px; padding: 30px 26px; box-shadow: var(--sombra); text-align: center; }
   .caixa-login input { width: 100%; text-align: center; font-family: "Roboto Mono", monospace; font-size: 1.5rem; letter-spacing: 0.3em; text-transform: uppercase; padding: 12px; border-radius: 14px; border: 1.5px solid var(--linha); background: var(--creme); color: var(--ink); margin: 16px 0 6px; }
   .caixa-login input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -30,6 +30,7 @@
   .caixa-login p.ajuda { color: var(--ink-soft); font-size: 0.88rem; margin-top: 14px; }
 
   main.area { max-width: 760px; margin: -32px auto 80px; padding: 0 16px; }
+  main.area#area { margin-top: 24px; }
   .filhos-chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
   .filho-chip { border: 1.5px solid var(--linha); background: var(--branco); border-radius: 999px; padding: 10px 18px; font-family: "Poppins", sans-serif; font-weight: 600; cursor: pointer; }
   .filho-chip[aria-pressed="true"] { background: var(--petroleo); color: #fff; border-color: var(--petroleo); }
@@ -54,6 +55,7 @@
   .presenca-item { font-family: "Roboto Mono", monospace; font-size: 0.82rem; padding: 6px 12px; border-radius: 999px; }
   .presenca-item.sim { background: var(--verde-soft); color: var(--petroleo); }
   .presenca-item.nao { background: var(--cinza); color: var(--ink-soft); text-decoration: line-through; }
+  .oculto { display: none !important; }
 
   .sobre-selos { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
   .temas-ano { display: grid; gap: 10px; }
@@ -91,19 +93,7 @@
   <p id="texto-hero">Digite o código que a coordenação entregou para ver as atividades e a presença.</p>
 </section>
 
-<div class="caixa-login" id="caixa-login">
-  <form class="cartao" id="form-login">
-    <p>Código da família</p>
-    <input type="text" inputmode="text" autocomplete="off" id="codigo" maxlength="8" aria-label="Código da família" required>
-    <p class="erro" id="erro-login"></p>
-    <button class="btn laranja" type="submit">Entrar</button>
-    <p class="ajuda">Não tem um código ainda? Ele é entregue pela coordenação depois que sua matrícula é confirmada. <a href="../cadastro/">Fazer a matrícula</a></p>
-  </form>
-</div>
-
-<main class="area oculto" id="area">
-  <div class="filhos-chips" id="filhos-chips"></div>
-
+<main class="area">
   <section class="bloco-conteudo">
     <h2>O que é o Espaço Jovem</h2>
     <p>É um espaço da Fraternidade do Amor pra gente aprender junto sobre o amor, o bem e a amizade — ouvindo, conversando, fazendo arte, jogando e se ajudando. A ideia é que todo mundo se sinta bem-vindo e tenha voz.</p>
@@ -124,6 +114,20 @@
     <p class="vazio" style="margin-bottom:10px">Um tema novo a cada mês — clique pra ver do que se trata.</p>
     <div class="temas-ano" id="temas-ano"></div>
   </section>
+</main>
+
+<div class="caixa-login" id="caixa-login">
+  <form class="cartao" id="form-login">
+    <p>Código da família</p>
+    <input type="text" inputmode="text" autocomplete="off" id="codigo" maxlength="8" aria-label="Código da família" required>
+    <p class="erro" id="erro-login"></p>
+    <button class="btn laranja" type="submit">Entrar</button>
+    <p class="ajuda">Não tem um código ainda? Ele é entregue pela coordenação depois que sua matrícula é confirmada. <a href="../cadastro/">Fazer a matrícula</a></p>
+  </form>
+</div>
+
+<main class="area oculto" id="area">
+  <div class="filhos-chips" id="filhos-chips"></div>
 
   <section class="bloco-conteudo">
     <h2>Atividades e lembretes</h2>
@@ -207,7 +211,6 @@
         });
       });
     }
-    renderTemasDoAno();
     renderConteudo();
   }
 
@@ -283,6 +286,7 @@
   });
 
 
+  renderTemasDoAno();
   iniciar();
 </script>
 </body>
