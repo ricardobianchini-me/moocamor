@@ -35,9 +35,7 @@ window.ESPACO_JOVEM_AULAS = {
       // Modelo de aprofundamento (2026-12-11): materiais, passo a passo com minutagem
       // dentro dos 30 min de "Atividade em estações", e um plano B por idade. Primeiro
       // mês como piloto do padrão — replicar pros outros 11 depois de validado.
-      // Sugestão da Bárbara (áudio no WhatsApp, 2026-12-23): abertura com música e
-      // conversa guiada sobre o que é ser amigo, conectando com os ensinamentos de
-      // Jesus — incorporada ao roteiro e ao passo a passo abaixo.
+      creditos: "Sugestão da Bárbara (áudio no WhatsApp, 23/12): abertura com música e a conversa guiada sobre \"o que é ser amigo?\", conectando com os ensinamentos de Jesus.",
       materiais: "Cartões de acolhida (1 por participante, com perguntas leves como \"como você chegou hoje?\"); novelo de lã; cartolina ou papel pardo grande; giz de cera, canetinhas ou lápis de cor; fita adesiva; folhas avulsas e canetas (12 a 15 anos); playlist leve para tocar na chegada (opcional).",
       passoAPasso: {
         criancas: [
