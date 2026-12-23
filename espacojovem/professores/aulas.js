@@ -26,30 +26,35 @@ window.ESPACO_JOVEM_AULAS = {
   nota: "Um tema por mês, trabalhado nos dois encontros quinzenais. O grupo inicial fechou para 7 a 15 anos, numa turma única (mesma sala, mesmo horário); dentro dela, cada aula traz duas atividades paralelas, uma para 7 a 11 e outra para 12 a 15 anos, conduzidas ao mesmo tempo por dois voluntários — decisão da coordenação do curso. A vivência é um convite, nunca uma cobrança.",
   aulas: [
     {
-      mes: "1º mês", titulo: "Acolhimento e amizade", atividade: "Combinados coletivos e jogo cooperativo.",
-      objetivo: "Acolher, conhecer cada um e construir juntos os combinados do grupo.",
-      criancas: "Roda da acolhida: cada um escolhe um cartão para mostrar como chegou (falar é opcional). Roda de nomes com um novelo de lã. Jogo cooperativo. Combinados com desenhos colados num cartaz.",
-      maiores: "Roda de escuta: o que esperam do Espaço Jovem e quais atividades gostariam de fazer (ouvir antes de fechar o programa). Combinados construídos pelo grupo. Jogo cooperativo com papéis variados.",
-      vivencia: "Fazer um gesto de acolhida a alguém durante a semana.",
+      mes: "1º mês", titulo: "Acolhimento e amizade", atividade: "Combinados coletivos, jogo cooperativo e conversa sobre o que é ser amigo.",
+      objetivo: "Acolher, conhecer cada um, refletir sobre o que é ser amigo — à luz dos ensinamentos de Jesus — e construir juntos os combinados do grupo.",
+      criancas: "Chegada com música tocando. Roda da acolhida: cada um escolhe um cartão para mostrar como chegou (falar é opcional). Roda de nomes com um novelo de lã, dizendo também o que acha que vai acontecer naquele espaço. Jogo cooperativo. Conversa sobre o que é ser amigo, até chegar em amigo é parceria, é andar junto, é ajuda mútua — como Jesus nos ensinou. Combinados e desenho sobre amizade, colados num cartaz.",
+      maiores: "Chegada com música tocando. Roda de escuta: o que esperam do Espaço Jovem e quais atividades gostariam de fazer (ouvir antes de fechar o programa). Jogo cooperativo com papéis variados. Conversa sobre o que é ser amigo (eles têm amigos? como é ser amigo?), até chegar em amigo é parceria, é andar junto, é ajuda mútua — como Jesus nos ensinou. Combinados construídos pelo grupo.",
+      vivencia: "Fazer um gesto de acolhimento e amizade a alguém durante a semana.",
       referencias: [], fontes: ["desenhos"],
       // Modelo de aprofundamento (2026-12-11): materiais, passo a passo com minutagem
       // dentro dos 30 min de "Atividade em estações", e um plano B por idade. Primeiro
       // mês como piloto do padrão — replicar pros outros 11 depois de validado.
-      materiais: "Cartões de acolhida (1 por participante, com perguntas leves como \"como você chegou hoje?\"); novelo de lã; cartolina ou papel pardo grande; giz de cera, canetinhas ou lápis de cor; fita adesiva; folhas avulsas e canetas (12 a 15 anos).",
+      // Sugestão da Bárbara (áudio no WhatsApp, 2026-12-23): abertura com música e
+      // conversa guiada sobre o que é ser amigo, conectando com os ensinamentos de
+      // Jesus — incorporada ao roteiro e ao passo a passo abaixo.
+      materiais: "Cartões de acolhida (1 por participante, com perguntas leves como \"como você chegou hoje?\"); novelo de lã; cartolina ou papel pardo grande; giz de cera, canetinhas ou lápis de cor; fita adesiva; folhas avulsas e canetas (12 a 15 anos); playlist leve para tocar na chegada (opcional).",
       passoAPasso: {
         criancas: [
-          { tempo: "0–8 min", texto: "Roda de nomes com o novelo de lã: em círculo, cada criança segura o fio e passa o novelo dizendo o nome e algo de que gosta; ao final, mostrar a teia formada como símbolo do grupo." },
-          { tempo: "8–20 min", texto: "Jogo cooperativo que só se completa em grupo (ex.: nó humano, ou passar um aro de mão em mão sem soltar)." },
-          { tempo: "20–30 min", texto: "Combinados com desenhos: no cartaz coletivo, cada criança desenha ou escreve um combinado que o grupo escolheu junto (ex.: \"escutar quem está falando\")." },
+          { tempo: "0–6 min", texto: "Com música tocando na chegada, roda de nomes com o novelo de lã: em círculo, cada criança segura o fio e passa o novelo dizendo o nome, algo de que gosta e o que acha que vai acontecer naquele espaço; ao final, mostrar a teia formada como símbolo do grupo." },
+          { tempo: "6–14 min", texto: "Jogo cooperativo que só se completa em grupo (ex.: nó humano, ou passar um aro de mão em mão sem soltar)." },
+          { tempo: "14–22 min", texto: "Conversa guiada sobre o que é ser amigo: eles têm amigos? Como é ser amigo? Ajudar o grupo a chegar em amigo é parceria, é andar junto, é ajuda mútua — e que é isso que vamos viver ali, caminhando com amizade junto com os ensinamentos de Jesus." },
+          { tempo: "22–30 min", texto: "Combinados com desenhos: no cartaz coletivo, cada criança desenha ou escreve um combinado que o grupo escolheu junto, ou o que entendeu sobre amizade (ex.: \"escutar quem está falando\")." },
         ],
         maiores: [
-          { tempo: "0–10 min", texto: "Roda de escuta guiada (\"o que esperam do Espaço Jovem\", \"que atividades gostariam de fazer\") — anotar as respostas; servem de insumo real pra ajustar o programa." },
-          { tempo: "10–20 min", texto: "Jogo cooperativo com papéis variados (um desafio que só se resolve se cada um exercer uma função diferente)." },
-          { tempo: "20–30 min", texto: "Construção dos combinados do grupo por escrito, com rodízio de quem lê em voz alta no final." },
+          { tempo: "0–7 min", texto: "Com música tocando na chegada, roda de escuta guiada (\"o que esperam do Espaço Jovem\", \"que atividades gostariam de fazer\") — anotar as respostas; servem de insumo real pra ajustar o programa." },
+          { tempo: "7–15 min", texto: "Jogo cooperativo com papéis variados (um desafio que só se resolve se cada um exercer uma função diferente)." },
+          { tempo: "15–23 min", texto: "Conversa sobre o que é ser amigo: eles têm amigos? Como é ser amigo? Guiar o grupo até amigo é parceria, é andar junto, é ajuda mútua — e que é isso que vamos viver ali, caminhando com amizade junto com os ensinamentos de Jesus." },
+          { tempo: "23–30 min", texto: "Construção dos combinados do grupo por escrito, com rodízio de quem lê em voz alta no final." },
         ],
       },
       alternativas: {
-        criancas: "Sem novelo de lã: usar uma bola de papel amassado passada de mão em mão. Espaço pequeno para o jogo cooperativo: trocar por uma dinâmica sentada, como telefone sem fio do bem.",
+        criancas: "Sem novelo de lã: usar uma bola de papel amassado passada de mão em mão. Espaço pequeno para o jogo cooperativo: trocar por uma dinâmica sentada, como telefone sem fio do bem. Grupo tímido pra falar em roda sobre amizade: começar com exemplos concretos (\"me ajudou quando eu caí\") em vez da pergunta aberta.",
         maiores: "Grupo tímido pra falar em roda: recolher em post-its anônimos e ler em voz alta. Faltando tempo: reduzir a roda de escuta a só duas perguntas-chave.",
       },
     },
