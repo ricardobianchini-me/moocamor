@@ -23,12 +23,12 @@ window.ESPACO_JOVEM_FONTES = {
 window.ESPACO_JOVEM_AULAS = {
   titulo: "Planejamento anual",
   status: "Conteúdo programático aprovado pelo grupo de trabalho",
-  nota: "Um tema por mês, trabalhado nos dois encontros quinzenais. O grupo inicial fechou para 7 a 15 anos, numa turma única (mesma sala, mesmo horário); dentro dela, cada aula traz duas atividades paralelas, uma para 7 a 11 e outra para 12 a 15 anos, conduzidas ao mesmo tempo por dois voluntários — decisão da coordenação do curso. A vivência é um convite, nunca uma cobrança.",
+  nota: "Um tema por mês, trabalhado nos dois encontros quinzenais. O grupo inicial fechou para 7 a 15 anos, numa turma única (mesma sala, mesmo horário); dentro dela, cada aula traz duas atividades paralelas, uma para 7 a 11 e outra para 12 a 15 anos, conduzidas ao mesmo tempo por dois voluntários — decisão da coordenação do curso. A vivência é um convite, nunca uma cobrança. A árvore das boas ações, iniciada no mês 1, fica fixada na sala o ano todo: a cada encontro, antes de ir embora, cada um cola uma folha nova contando uma atitude de gentileza vivida — e a árvore cresce junto com o grupo.",
   aulas: [
     {
       mes: "1º mês", titulo: "Acolhimento e amizade", atividade: "Combinados coletivos, jogo cooperativo e conversa sobre o que é ser amigo.",
       objetivo: "Acolher, conhecer cada um, refletir sobre o que é ser amigo — à luz dos ensinamentos de Jesus — e construir juntos os combinados do grupo.",
-      criancas: "Chegada com música tocando. Roda da acolhida: cada um escolhe um cartão para mostrar como chegou (falar é opcional). Roda de nomes com um novelo de lã, dizendo também o que acha que vai acontecer naquele espaço. Jogo cooperativo. Conversa sobre o que é ser amigo, até chegar em amigo é parceria, é andar junto, é ajuda mútua — como Jesus nos ensinou. Árvore das boas ações: cada um desenha ou escreve numa folha uma atitude de gentileza, formando a árvore coletiva do grupo.",
+      criancas: "Chegada com música tocando. Roda da acolhida: cada um escolhe um cartão para mostrar como chegou (falar é opcional). Roda de nomes com um novelo de lã, dizendo também o que acha que vai acontecer naquele espaço. Jogo cooperativo. Conversa sobre o que é ser amigo, até chegar em amigo é parceria, é andar junto, é ajuda mútua — como Jesus nos ensinou. Árvore das boas ações: cada um desenha ou escreve numa folha uma atitude de gentileza, dando início à árvore coletiva do grupo, que vai ganhar novas folhas a cada encontro, ao longo do ano.",
       maiores: "Chegada com música tocando. Roda de escuta: o que esperam do Espaço Jovem e quais atividades gostariam de fazer (ouvir antes de fechar o programa). Jogo cooperativo com papéis variados. Conversa sobre o que é ser amigo (eles têm amigos? como é ser amigo?), até chegar em amigo é parceria, é andar junto, é ajuda mútua — como Jesus nos ensinou. Combinados construídos pelo grupo.",
       vivencia: "Fazer um gesto de acolhimento e amizade a alguém durante a semana.",
       referencias: [], fontes: ["desenhos"],
@@ -36,19 +36,19 @@ window.ESPACO_JOVEM_AULAS = {
       // dentro dos 30 min de "Atividade em estações", e um plano B por idade. Primeiro
       // mês como piloto do padrão — replicar pros outros 11 depois de validado.
       creditos: "Sugestão da Bárbara (áudio no WhatsApp, 23/12): abertura com música e a conversa guiada sobre \"o que é ser amigo?\", conectando com os ensinamentos de Jesus.",
-      materiais: "Cartões de acolhida (1 por participante, com perguntas leves como \"como você chegou hoje?\"); novelo de lã; árvore (tronco e galhos) já desenhada numa cartolina ou papel pardo grande, fixada na parede; folhas de papel colorido recortadas (1 por participante) para colar na árvore; giz de cera, canetinhas ou lápis de cor; fita adesiva; folhas avulsas e canetas (12 a 15 anos); playlist leve para tocar na chegada (opcional).",
+      materiais: "Cartões de acolhida (1 por participante, com perguntas leves como \"como você chegou hoje?\"); novelo de lã; árvore (tronco e galhos) já desenhada numa cartolina ou papel pardo grande, fixada na parede pro ano todo; folhas de papel colorido recortadas (1 por participante, e reservar estoque pros próximos encontros); giz de cera, canetinhas ou lápis de cor; fita adesiva; folhas avulsas e canetas (12 a 15 anos); playlist leve para tocar na chegada (opcional).",
       passoAPasso: {
         criancas: [
           { tempo: "0–6 min", texto: "Com música tocando na chegada, roda de nomes com o novelo de lã: em círculo, cada criança segura o fio e passa o novelo dizendo o nome, algo de que gosta e o que acha que vai acontecer naquele espaço; ao final, mostrar a teia formada como símbolo do grupo." },
           { tempo: "6–14 min", texto: "Jogo cooperativo que só se completa em grupo (ex.: nó humano, ou passar um aro de mão em mão sem soltar)." },
           { tempo: "14–22 min", texto: "Conversa guiada sobre o que é ser amigo: eles têm amigos? Como é ser amigo? Ajudar o grupo a chegar em amigo é parceria, é andar junto, é ajuda mútua — e que é isso que vamos viver ali, caminhando com amizade junto com os ensinamentos de Jesus." },
-          { tempo: "22–30 min", texto: "Árvore das boas ações: numa folha de papel colorido, cada criança desenha ou escreve uma atitude de gentileza — um combinado do grupo ou o que entendeu sobre amizade (ex.: \"escutar quem está falando\") — e cola na árvore fixada na parede, formando a árvore coletiva do grupo." },
+          { tempo: "22–30 min", texto: "Árvore das boas ações: numa folha de papel colorido, cada criança desenha ou escreve uma atitude de gentileza — um combinado do grupo ou o que entendeu sobre amizade (ex.: \"escutar quem está falando\") — e cola na árvore fixada na parede, dando início à árvore coletiva do grupo. A árvore fica na sala o ano todo: a cada encontro, antes de ir embora, todo mundo cola mais uma folha." },
         ],
         maiores: [
           { tempo: "0–7 min", texto: "Com música tocando na chegada, roda de escuta guiada (\"o que esperam do Espaço Jovem\", \"que atividades gostariam de fazer\") — anotar as respostas; servem de insumo real pra ajustar o programa." },
           { tempo: "7–15 min", texto: "Jogo cooperativo com papéis variados (um desafio que só se resolve se cada um exercer uma função diferente)." },
           { tempo: "15–23 min", texto: "Conversa sobre o que é ser amigo: eles têm amigos? Como é ser amigo? Guiar o grupo até amigo é parceria, é andar junto, é ajuda mútua — e que é isso que vamos viver ali, caminhando com amizade junto com os ensinamentos de Jesus." },
-          { tempo: "23–30 min", texto: "Construção dos combinados do grupo por escrito, com rodízio de quem lê em voz alta no final." },
+          { tempo: "23–30 min", texto: "Construção dos combinados do grupo por escrito, com rodízio de quem lê em voz alta no final, e cada um cola uma folha na árvore das boas ações (junto com os menores) — ritual que se repete a cada encontro, ao longo do ano." },
         ],
       },
       alternativas: {
