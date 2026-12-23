@@ -56,6 +56,7 @@
   .plano-b { margin-top: 10px; font-size: 0.9rem; font-style: italic; }
   .meta { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
   .meta b { color: var(--ink); }
+  .meta.creditos { margin-top: 6px; background: var(--ambar-soft); color: var(--laranja-txt); border-radius: 10px; padding: 8px 12px; display: inline-block; }
   .vivencia { background: var(--ambar-soft); border-radius: 14px; padding: 10px 14px; }
 
   .dois { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
@@ -137,6 +138,7 @@
           <summary><span class="num">${i + 1}</span><h3>${esc(a.titulo)}</h3><span class="ativ">${esc(a.mes)} · ${esc(a.atividade)}</span></summary>
           <div class="corpo">
             <p class="objetivo"><b>Objetivo:</b> ${esc(a.objetivo)}</p>
+            ${a.creditos ? `<p class="meta creditos">💡 ${esc(a.creditos)}</p>` : ""}
             <div class="lados">
               <div class="lado" style="--c:var(--laranja-txt);--fundo:var(--laranja-soft)">
                 <h4>7 a 11 anos</h4><p>${esc(a.criancas)}</p>
