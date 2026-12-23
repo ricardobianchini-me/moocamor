@@ -57,13 +57,6 @@
   .presenca-item.nao { background: var(--cinza); color: var(--ink-soft); text-decoration: line-through; }
   .oculto { display: none !important; }
 
-  .sobre-selos { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
-  .temas-ano { display: grid; gap: 10px; }
-  .temas-ano details { background: var(--fundo); border-radius: 14px; padding: 12px 16px; }
-  .temas-ano summary { cursor: pointer; font-family: "Poppins", sans-serif; font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
-  .temas-ano summary .num { font-family: "Roboto Mono", monospace; color: var(--ink-soft); font-weight: 400; }
-  .temas-ano p { margin: 8px 0 0; color: var(--ink-soft); font-size: 0.92rem; }
-
   .msg { text-align: center; font-size: 0.9rem; margin-top: 10px; }
   .msg.erro { color: #c23b2a; }
   @media (max-width: 480px) { .wordmark span { display: none; } }
@@ -94,25 +87,10 @@
 </section>
 
 <main class="area">
-  <section class="bloco-conteudo">
-    <h2>O que é o Espaço Jovem</h2>
-    <p>É um espaço da Fraternidade do Amor pra gente aprender junto sobre o amor, o bem e a amizade — ouvindo, conversando, fazendo arte, jogando e se ajudando. A ideia é que todo mundo se sinta bem-vindo e tenha voz.</p>
-    <div class="sobre-selos">
-      <span class="selo" style="--c:var(--petroleo);--r:-3deg">Amor fraterno</span>
-      <span class="selo" style="--c:var(--laranja);--r:2deg">Respeito</span>
-      <span class="selo" style="--c:var(--roxo);--r:-1deg">Empatia</span>
-      <span class="selo" style="--c:var(--ambar);--r:3deg">Responsabilidade</span>
-      <span class="selo" style="--c:var(--petroleo);--r:2deg">Caridade gratuita</span>
-      <span class="selo" style="--c:var(--laranja);--r:-2deg">Acolhimento e inclusão</span>
-      <span class="selo" style="--c:var(--roxo);--r:1deg">Todos têm voz</span>
-    </div>
-    <p>Os encontros são aos sábados, de 14h às 15h30, a cada duas semanas. <a href="../calendario/">Veja o calendário completo com todas as datas</a>.</p>
-  </section>
-
-  <section class="bloco-conteudo">
-    <h2>Os temas do ano</h2>
-    <p class="vazio" style="margin-bottom:10px">Um tema novo a cada mês — clique pra ver do que se trata.</p>
-    <div class="temas-ano" id="temas-ano"></div>
+  <section class="bloco-conteudo" style="text-align:center">
+    <h2>Conheça o Espaço Jovem</h2>
+    <p>Missão, valores, horário e os temas do ano — numa apresentação feita pra ver com a turma, direto na tela.</p>
+    <p style="margin-top:16px"><a class="btn laranja" href="apresentacao/">Ver a apresentação</a></p>
   </section>
 </main>
 
@@ -145,7 +123,6 @@
 </main>
 
 <script src="../menu.js"></script>
-<script src="../professores/aulas.js"></script>
 <script>
   const API = "/moocamor-api";
   const CHAVE = "espacojovem.familia";
@@ -174,15 +151,6 @@
 
   let filhoAtivo = null;
   let conteudoAtual = null;
-
-  function renderTemasDoAno() {
-    const aulas = window.ESPACO_JOVEM_AULAS?.aulas || [];
-    document.getElementById("temas-ano").innerHTML = aulas.map((a, i) => `
-      <details${i === 0 ? " open" : ""}>
-        <summary><span class="num">${esc(a.mes)}</span> ${esc(a.titulo)}</summary>
-        <p>${esc(a.objetivo)}</p>
-      </details>`).join("");
-  }
 
   function mostrarArea(filhos) {
     document.getElementById("caixa-login").hidden = true;
@@ -286,7 +254,6 @@
   });
 
 
-  renderTemasDoAno();
   iniciar();
 </script>
 </body>
