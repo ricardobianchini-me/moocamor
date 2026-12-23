@@ -360,6 +360,11 @@
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  function fmtCriadoEm(ms) {
+    if (!ms) return "—";
+    return new Date(ms).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+  }
+
   // No dia a dia (card, seletor, presença, avisos), mostra o nome social
   // quando a família preencheu; o nome completo continua guardado e editável.
   function nomeExibicao(c) {
@@ -408,6 +413,7 @@
           <div>
             <h3>${esc(nomeExibicao(c))} ${jaTemFamilia ? '<span class="chip familia">já tem família</span>' : ""} ${!c.autorizaAcessoFilho ? '<span class="chip aviso">sem autorização de acesso direto</span>' : ""}</h3>
             <p class="linha-meta">Nasc.: ${esc(c.alunoNascimento || "—")} · Responsável: ${esc(c.respNome || "—")} (${esc(c.respParentesco || "—")}) · WhatsApp: ${esc(c.respWhatsapp || "—")}</p>
+            <p class="linha-meta">Cadastrado em: ${esc(fmtCriadoEm(c.criadoEm))}</p>
             ${chipsRestricao}${chipsCondicao}
             ${c.restricaoDetalhe ? `<p class="detalhe-chip"><b>Alimentação:</b> ${esc(c.restricaoDetalhe)}</p>` : ""}
             ${c.condicaoDetalhe ? `<p class="detalhe-chip"><b>Cuidados:</b> ${esc(c.condicaoDetalhe)}</p>` : ""}
