@@ -25,7 +25,7 @@
   .cartao { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 24px; padding: 30px 28px; box-shadow: var(--sombra); }
   .pergunta { margin: 0 0 16px; }
   .pergunta label { display: block; font-family: "Poppins", sans-serif; font-weight: 600; margin-bottom: 8px; }
-  input[type="text"], input[type="email"] {
+  input[type="text"], input[type="email"], input[type="tel"] {
     width: 100%; font: inherit; color: var(--ink); background: var(--creme); border: 1.5px solid var(--linha); border-radius: 14px; padding: 12px 14px;
   }
   input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
@@ -62,7 +62,7 @@
   </div>
   <p class="olho">Antes da matrícula</p>
   <h1>Vamos começar?</h1>
-  <p>Deixe seu nome e e-mail para receber o link do cadastro completo da criança ou adolescente.</p>
+  <p>Deixe seu nome, e-mail e WhatsApp para receber o link do cadastro completo da criança ou adolescente.</p>
 </section>
 
 <div class="caixa-forms" id="caixa-form">
@@ -70,6 +70,7 @@
     <form id="pre" novalidate>
       <div class="pergunta"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" maxlength="120" autocomplete="name" required></div>
       <div class="pergunta"><label for="email">Seu e-mail</label><input type="email" id="email" name="email" maxlength="120" autocomplete="email" required></div>
+      <div class="pergunta"><label for="whatsapp">Seu WhatsApp</label><input type="tel" id="whatsapp" name="whatsapp" maxlength="20" autocomplete="tel" placeholder="(11) 9xxxx-xxxx" required></div>
       <div class="enviar">
         <button class="btn laranja" type="submit" id="botao-enviar">Quero me cadastrar</button>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -83,7 +84,7 @@
     <h2>Pronto!</h2>
     <p>Agora é só clicar no botão abaixo para fazer o cadastro completo, com os dados da criança ou adolescente.</p>
     <a class="btn laranja" id="link-cadastro" href="../cadastro/">Ir para o cadastro completo</a>
-    <p class="nota">Guardamos seu e-mail só para o caso de a coordenação precisar retomar contato, se o cadastro não for concluído.</p>
+    <p class="nota">Guardamos seu e-mail e WhatsApp só para o caso de a coordenação precisar retomar contato, se o cadastro não for concluído.</p>
   </div>
 </div>
 
@@ -120,6 +121,7 @@
     const dados = {
       nome: document.getElementById("nome").value.trim(),
       email: document.getElementById("email").value.trim(),
+      whatsapp: document.getElementById("whatsapp").value.trim(),
       criadoEm: "__ts__",
     };
 
