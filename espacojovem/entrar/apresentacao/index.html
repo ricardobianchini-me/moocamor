@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bem-vindo ao Espaço Jovem</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Apresentação do Espaço Jovem para o primeiro encontro com as crianças e adolescentes.">
+<meta name="theme-color" content="#123c3f">
+<link rel="icon" type="image/png" href="../../icone-espaco-jovem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../estilo.css">
+<style>
+  html, body { height: 100%; }
+  body { overflow: hidden; background: var(--creme); }
+  .palco { position: fixed; inset: 0 0 64px 0; overflow: hidden; }
+  .trilho { display: flex; height: 100%; transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  @media (prefers-reduced-motion: reduce) { .trilho { transition: none; } }
+  .slide { flex: 0 0 100%; height: 100%; overflow-y: auto; display: grid; place-items: center; padding: 44px 24px; position: relative; }
+  .slide > .conteudo { width: 100%; max-width: 1080px; text-align: center; }
+  .slide.escuro { background: var(--petroleo-esc); color: #eef6f5; }
+  .slide.escuro p, .slide.escuro li { color: #cfe3e1; }
+  .slide.escuro h2, .slide.escuro h3 { color: #fff; }
+  .slide.estampa { background: linear-gradient(135deg, rgba(18, 60, 63, 0.93), rgba(29, 107, 110, 0.86) 45%, rgba(118, 82, 168, 0.88)), url("../../padrao-espaco-jovem.jpg") center / 520px auto repeat; color: #fff; text-align: center; }
+  .slide.laranja { background: var(--laranja-soft); }
+  .slide.branco { background: var(--branco); }
+
+  .num-slide { position: absolute; top: 18px; right: 24px; font-family: "Roboto Mono", monospace; font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.08em; }
+  .slide.escuro .num-slide, .slide.estampa .num-slide { color: rgba(255, 255, 255, 0.6); }
+  .olho { font-family: "Roboto Mono", monospace; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 10px; }
+  .slide.escuro .olho, .slide.estampa .olho { color: #a9d2ce; }
+  h2.titulo { font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.12; margin: 0 0 18px; letter-spacing: -0.01em; }
+  h2.titulo::after { display: none; }
+  .lead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--ink-soft); max-width: 62ch; margin: 0 auto 24px; }
+  .slide.escuro .lead, .slide.estampa .lead { color: #cfe3e1; }
+
+  .capa img { width: clamp(150px, 22vw, 230px); height: auto; border-radius: 50%; box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.10), 0 18px 50px rgba(0, 0, 0, 0.35); }
+  .capa h1 { font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.4rem); letter-spacing: -0.02em; margin: 18px 0 4px; }
+  .capa .lema { margin: 14px auto 0; opacity: 0.94; max-width: 44ch; font-size: 1.15rem; }
+
+  .selos { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 6px 0 0; }
+  .selo { display: inline-block; font-family: "Poppins", sans-serif; font-weight: 600; padding: 9px 18px; border-radius: 999px; background: var(--branco); border: 2px solid var(--c); transform: rotate(var(--r, -2deg)); }
+
+  .fatos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .fato { background: var(--branco); border: 1.5px solid var(--linha); border-radius: 22px; padding: 22px; }
+  .fato b { display: block; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--petroleo); }
+  .fato p { margin: 0; }
+
+  .deck-trilha { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px 12px; grid-template-columns: repeat(6, 1fr); counter-reset: p; text-align: left; }
+  .deck-trilha li { position: relative; background: var(--branco); border: 1.5px solid var(--linha); border-radius: 16px; padding: 30px 12px 12px; font-size: 0.88rem; }
+  .deck-trilha li::before { counter-increment: p; content: counter(p); position: absolute; top: -14px; left: 12px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: "Poppins", sans-serif; font-weight: 700; background: var(--petroleo); box-shadow: 0 0 0 4px var(--creme); }
+  .deck-trilha li:nth-child(4n+2)::before { background: var(--laranja); }
+  .deck-trilha li:nth-child(4n+3)::before { background: var(--roxo); }
+  .deck-trilha li:nth-child(4n+4)::before { background: var(--ambar); }
+  .deck-trilha li.hoje { border-color: var(--laranja); border-width: 2.5px; }
+  .deck-trilha b { display: block; font-family: "Poppins", sans-serif; font-weight: 600; line-height: 1.25; }
+  .deck-trilha span { color: var(--ink-soft); }
+  @media (max-width: 900px) { .deck-trilha { grid-template-columns: repeat(2, 1fr); } }
+
+  .card-hoje { background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.18); border-radius: 22px; padding: 22px 26px; margin-top: 18px; text-align: left; max-width: 56ch; margin-inline: auto; }
+  .card-hoje i { display: block; font-style: normal; font-family: "Roboto Mono", monospace; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: #a9d2ce; margin-bottom: 6px; }
+
+  .controles { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: var(--branco); border-top: 1px solid var(--linha); z-index: 10; }
+  .controles .marca { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-family: "Roboto Mono", monospace; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .controles .marca img { width: 30px; height: 30px; border-radius: 50%; }
+  .pontos { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; flex: 1; }
+  .pontos button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: none; background: var(--linha); cursor: pointer; transition: transform 0.2s ease, background 0.2s ease; }
+  .pontos button[aria-current="true"] { background: var(--laranja); transform: scale(1.35); }
+  .seta { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--linha); background: var(--branco); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  .seta:disabled { opacity: 0.35; cursor: default; }
+  .seta svg { width: 20px; height: 20px; }
+  .contador { font-family: "Roboto Mono", monospace; font-size: 0.82rem; color: var(--ink-soft); min-width: 52px; text-align: center; }
+  .botao-tela { font-family: "Roboto Mono", monospace; font-size: 0.78rem; border: 1.5px solid var(--linha); background: var(--branco); color: var(--ink-soft); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+  @media (max-width: 640px) { .controles .marca span, .botao-tela, .pontos { display: none; } .controles { justify-content: space-between; } }
+  @media print { .controles, .palco { position: static; } .slide { height: auto; page-break-after: always; } .trilho { display: block; transform: none !important; } }
+</style>
+</head>
+<body>
+
+<main class="palco">
+  <div class="trilho" id="trilho">
+
+    <section class="slide estampa capa" aria-label="Capa">
+      <div class="conteudo">
+        <img src="../../logo-espaco-jovem.jpg" alt="Logo do Espaço Jovem">
+        <p class="olho">Primeiro encontro</p>
+        <h1>Bem-vindo(a) ao<br>Espaço Jovem!</h1>
+        <p class="lema">Um espaço da Fraternidade do Amor pra gente aprender junto sobre o amor, o bem e a amizade.</p>
+      </div>
+    </section>
+
+    <section class="slide branco" aria-label="O que é o Espaço Jovem">
+      <div class="conteudo">
+        <p class="olho">Sobre o Espaço Jovem</p>
+        <h2 class="titulo">Um lugar pra ser você mesmo</h2>
+        <p class="lead">Aqui a gente se encontra pra ouvir, conversar, fazer arte, jogar e se ajudar — sempre com respeito, e com espaço pra todo mundo ter voz.</p>
+        <div class="selos">
+          <span class="selo" style="--c:var(--petroleo);--r:-3deg">Amor fraterno</span>
+          <span class="selo" style="--c:var(--laranja);--r:2deg">Respeito</span>
+          <span class="selo" style="--c:var(--roxo);--r:-1deg">Empatia</span>
+          <span class="selo" style="--c:var(--ambar);--r:3deg">Responsabilidade</span>
+          <span class="selo" style="--c:var(--petroleo);--r:2deg">Caridade gratuita</span>
+          <span class="selo" style="--c:var(--laranja);--r:-2deg">Acolhimento e inclusão</span>
+          <span class="selo" style="--c:var(--roxo);--r:1deg">Todos têm voz</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide laranja" aria-label="Como funciona">
+      <div class="conteudo">
+        <p class="olho">Como funciona</p>
+        <h2 class="titulo">De duas em duas semanas, aos sábados</h2>
+        <div class="fatos">
+          <div class="fato"><b>14h às 15h30</b><p>90 minutos de encontro, com música, conversa, atividade e lanche.</p></div>
+          <div class="fato"><b>10 minutos</b><p>De pausa pro lanche, no meio do encontro.</p></div>
+          <div class="fato"><b>12 temas</b><p>Um tema novo por mês, pra gente viver junto o ano todo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide branco" aria-label="Os temas do ano">
+      <div class="conteudo">
+        <p class="olho">O que vamos viver</p>
+        <h2 class="titulo">Os temas do ano</h2>
+        <ol class="deck-trilha" id="trilha"></ol>
+      </div>
+    </section>
+
+    <section class="slide escuro" aria-label="Hoje">
+      <div class="conteudo" id="slide-hoje">
+        <p class="olho">Hoje é dia de</p>
+        <h2 class="titulo" id="hoje-titulo">—</h2>
+        <p class="lead" id="hoje-atividade"></p>
+        <div class="card-hoje"><i>Pra levar pra semana</i><span id="hoje-vivencia"></span></div>
+      </div>
+    </section>
+
+    <section class="slide estampa" aria-label="Vamos começar">
+      <div class="conteudo">
+        <img src="../../logo-espaco-jovem.jpg" width="110" height="110" alt="Logo do Espaço Jovem" style="border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.10)">
+        <h2 class="titulo" style="margin-top:18px">Vamos começar?</h2>
+        <p class="lead">Que a gente cresça junto, em amizade e em amor.</p>
+        <p class="link">espacojovem.fraternidadedoamor.org.br</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="controles" aria-label="Navegação dos slides">
+  <a class="marca" href="../"><img src="../../logo-espaco-jovem.jpg" width="30" height="30" alt=""><span>Espaço Jovem</span></a>
+  <button class="seta" id="anterior" aria-label="Slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="pontos" id="pontos"></div>
+  <span class="contador" id="contador" aria-live="polite"></span>
+  <button class="seta" id="proximo" aria-label="Próximo slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="botao-tela" id="tela" type="button">Tela cheia</button>
+</nav>
+
+<script src="../../professores/aulas.js"></script>
+<script>
+  // Trilha do ano + destaque do mês atual (fonte única: professores/aulas.js)
+  const aulas = (window.ESPACO_JOVEM_AULAS || { aulas: [] }).aulas;
+  const trilha = document.getElementById("trilha");
+  aulas.forEach((a, i) => {
+    const li = document.createElement("li");
+    if (i === 0) li.className = "hoje";
+    const t = document.createElement("b"); t.textContent = a.titulo;
+    const at = document.createElement("span"); at.textContent = a.atividade;
+    li.append(t, at); trilha.appendChild(li);
+  });
+  if (aulas[0]) {
+    document.getElementById("hoje-titulo").textContent = aulas[0].titulo;
+    document.getElementById("hoje-atividade").textContent = aulas[0].atividade;
+    document.getElementById("hoje-vivencia").textContent = aulas[0].vivencia || "";
+  }
+
+  // Carrossel (mesmo padrão de ../../apresentacao/)
+  const slides = [...document.querySelectorAll(".slide")];
+  const trilho = document.getElementById("trilho");
+  const pontos = document.getElementById("pontos");
+  const contador = document.getElementById("contador");
+  const ant = document.getElementById("anterior"), prox = document.getElementById("proximo");
+  let atual = 0;
+
+  slides.forEach((s, i) => {
+    s.setAttribute("aria-roledescription", "slide");
+    const n = document.createElement("span"); n.className = "num-slide"; n.textContent = `${i + 1} / ${slides.length}`; s.appendChild(n);
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Ir para o slide ${i + 1}: ${s.getAttribute("aria-label")}`);
+    b.addEventListener("click", () => ir(i)); pontos.appendChild(b);
+  });
+
+  function ir(i, atualizarEndereco = true) {
+    atual = Math.max(0, Math.min(slides.length - 1, i));
+    trilho.style.transform = `translateX(-${atual * 100}%)`;
+    slides.forEach((s, k) => { s.toggleAttribute("inert", k !== atual); s.setAttribute("aria-hidden", k !== atual); });
+    [...pontos.children].forEach((b, k) => b.setAttribute("aria-current", k === atual));
+    contador.textContent = `${atual + 1} / ${slides.length}`;
+    ant.disabled = atual === 0; prox.disabled = atual === slides.length - 1;
+    slides[atual].scrollTop = 0;
+    if (atualizarEndereco) history.replaceState(null, "", `#${atual + 1}`);
+  }
+  ant.addEventListener("click", () => ir(atual - 1));
+  prox.addEventListener("click", () => ir(atual + 1));
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea")) return;
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); ir(atual + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); ir(atual - 1); }
+    else if (e.key === "Home") ir(0);
+    else if (e.key === "End") ir(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") telaCheia();
+  });
+
+  let x0 = null, y0 = null;
+  trilho.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  trilho.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) ir(atual + (dx < 0 ? 1 : -1));
+    x0 = y0 = null;
+  });
+
+  function telaCheia() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.();
+  }
+  document.getElementById("tela").addEventListener("click", telaCheia);
+  document.addEventListener("fullscreenchange", () => { document.getElementById("tela").textContent = document.fullscreenElement ? "Sair da tela cheia" : "Tela cheia"; });
+
+  window.addEventListener("beforeprint", () => slides.forEach((s) => { s.removeAttribute("inert"); s.removeAttribute("aria-hidden"); }));
+  window.addEventListener("afterprint", () => ir(atual, false));
+
+  const inicial = parseInt(location.hash.slice(1), 10);
+  ir(Number.isFinite(inicial) ? inicial - 1 : 0, false);
+</script>
+</body>
+</html>
