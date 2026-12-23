@@ -518,6 +518,12 @@
     }
   });
 
+  function linkLembrete(p) {
+    const assunto = "Espaço Jovem — falta concluir sua matrícula";
+    const corpo = `Olá, ${p.nome || ""}!\n\nVimos que você começou o cadastro no Espaço Jovem mas ainda não concluiu a matrícula.\n\nPara finalizar, acesse: ${location.origin}/cadastro/\n\nQualquer dúvida, é só responder este e-mail.`;
+    return `mailto:${encodeURIComponent(p.email || "")}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+  }
+
   function renderPreCadastro(itens) {
     document.getElementById("pre-carregando").hidden = true;
     document.getElementById("pre-vazio").hidden = itens.length > 0;
@@ -528,7 +534,10 @@
           <h3>${esc(p.nome || "(sem nome)")}</h3>
           <p class="linha-meta">${esc(p.email || "—")}</p>
         </div>
-        <span class="chip ${p.jaCadastrado ? "familia" : "aviso"}">${p.jaCadastrado ? "já concluiu a matrícula" : "não concluiu ainda"}</span>
+        <div style="display:grid;gap:6px;justify-items:end">
+          <span class="chip ${p.jaCadastrado ? "familia" : "aviso"}">${p.jaCadastrado ? "já concluiu a matrícula" : "não concluiu ainda"}</span>
+          ${!p.jaCadastrado && p.email ? `<a class="btn claro" style="padding:5px 12px;font-size:0.82rem" href="${linkLembrete(p)}">Enviar lembrete</a>` : ""}
+        </div>
       </div>`).join("");
   }
 
