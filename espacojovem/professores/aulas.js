@@ -32,7 +32,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Chegada com música tocando. Roda da acolhida: cada um escolhe um cartão para mostrar como chegou (falar é opcional). Roda de nomes com um novelo de lã, dizendo também o que acha que vai acontecer naquele espaço. Jogo cooperativo. Conversa sobre o que é ser amigo, até chegar em amigo é parceria, é andar junto, é ajuda mútua — como Jesus nos ensinou. Árvore das boas ações: cada um desenha ou escreve numa folha uma atitude de gentileza, dando início à árvore coletiva do grupo, que vai ganhar novas folhas a cada encontro, ao longo do ano.",
       maiores: "Chegada com música tocando. Roda de escuta: o que esperam do Espaço Jovem e quais atividades gostariam de fazer (ouvir antes de fechar o programa). Jogo cooperativo com papéis variados. Conversa sobre o que é ser amigo (eles têm amigos? como é ser amigo?), até chegar em amigo é parceria, é andar junto, é ajuda mútua — como Jesus nos ensinou. Combinados construídos pelo grupo.",
       vivencia: "Fazer um gesto de acolhimento e amizade a alguém durante a semana.",
-      referencias: ["ESE cap. XI, itens 1–4 (o mandamento maior: fazer aos outros o que queremos que nos façam)"], fontes: ["desenhos"],
+      referencias: ["ESE cap. XI — Amar o próximo como a si mesmo, itens 1–4 (o mandamento maior: fazer aos outros o que queremos que nos façam)"], fontes: ["desenhos"],
       // Modelo de aprofundamento (2026-12-11): materiais, passo a passo com minutagem
       // dentro dos 30 min de "Atividade em estações", e um plano B por idade. Primeiro
       // mês como piloto do padrão — replicar pros outros 11 depois de validado.
@@ -63,7 +63,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Observação da natureza com os sentidos (folhas, flores, céu). Mural da gratidão. Diário ilustrado: “o que Deus criou que eu mais gosto”.",
       maiores: "Conversa a partir da LE 1 e da LE 4: como podemos perceber Deus? Mural da gratidão com palavras, fotos e poemas.",
       vivencia: "Cuidar de uma planta ou evitar desperdícios em casa.",
-      referencias: ["LE 1: “Deus é a inteligência suprema, causa primária de todas as coisas.”", "LE 4", "ESE cap. XXVIII, itens 28–29 (ação de graças por um favor obtido)", "ESE cap. XXVII (pedi e obtereis)", "A Gênese, cap. II (Deus)"], fontes: ["manual", "passatempo"],
+      referencias: ["LE 1: “Deus é a inteligência suprema, causa primária de todas as coisas.”", "LE 4", "ESE cap. III — Há muitas moradas na casa de meu Pai, itens 3–5 e 16–18 (pluralidade dos mundos habitados; mundos regeneradores — a criação não se resume à Terra)", "ESE cap. XXVII — Pedi e obtereis (gratidão como prece)"], fontes: ["manual", "passatempo"],
     },
     {
       mes: "3º mês", titulo: "Jesus e o Evangelho", atividade: "Teatro de parábolas.",
@@ -71,7 +71,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "História: “Deixai vir a mim as criancinhas”. Dramatização simples de uma parábola. Cartões de atitudes. Criar juntos a prece do grupo (participação facultativa).",
       maiores: "LE 625: Jesus como modelo. Dramatizar parábolas (Bom Samaritano, O Semeador). Histórias com finais alternativos: “o que Jesus faria?”.",
       vivencia: "Praticar uma gentileza ou acolher alguém.",
-      referencias: ["LE 625", "ESE cap. XV, itens 1–3 (parábola do Bom Samaritano)", "ESE cap. XVII, itens 5–6 (parábola do Semeador)", "ESE cap. XXVII (a prece)"], fontes: ["seara", "desenhos", "wiapy"],
+      referencias: ["LE 625", "ESE cap. XV — Fora da caridade não há salvação, itens 1–3 (parábola do Bom Samaritano)", "ESE cap. XVII — Sede perfeitos, itens 5–6 (parábola do Semeador)", "ESE cap. XXIV — Não ponhais a candeia debaixo do alqueire, itens 1–7 (por que Jesus falava por parábolas)", "ESE cap. XXVII (a prece)"], fontes: ["seara", "desenhos", "wiapy"],
     },
     {
       mes: "4º mês", titulo: "Sentimentos e escolhas", atividade: "Oficina de emoções e histórias.",
@@ -87,7 +87,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Desenho ou colagem “quem cuida de mim”, sem expor situações familiares. Cartão para alguém da família.",
       maiores: "Roda de diálogo sobre convivência em casa, escuta e limites. Preparar uma apresentação artística para o encontro com os responsáveis.",
       vivencia: "Agradecer, escutar ou colaborar em casa.",
-      referencias: ["ESE cap. XIV, itens 1–8 (piedade filial; a parentela corporal e a parentela espiritual)"], fontes: ["familia", "wiapy"],
+      referencias: ["ESE cap. XIV — Honrai a vosso pai e a vossa mãe, itens 1–8 (piedade filial; a parentela corporal e a parentela espiritual)"], fontes: ["familia", "wiapy"],
     },
     {
       mes: "6º mês", titulo: "Caridade e solidariedade", atividade: "Projeto comunitário do bem.",
@@ -95,7 +95,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Oficina do bem: cartões e desenhos para acompanhar as cestas básicas da casa. Campanha solidária (alimentos ou agasalho).",
       maiores: "ESE cap. XV e LE 886 (o verdadeiro sentido da caridade). Planejar e realizar uma ação comunitária com a ação social da casa.",
       vivencia: "Participar de uma ação de cuidado, respeitando a dignidade de todos.",
-      referencias: ["ESE cap. XV, itens 4–5 e 10 (o mandamento maior; fora da caridade não há salvação)", "LE 886"], fontes: ["manual", "wiapy"],
+      referencias: ["ESE cap. XV — Fora da caridade não há salvação, itens 4–5 e 10 (o mandamento maior)", "LE 886"], fontes: ["manual", "wiapy"],
     },
     {
       mes: "7º mês", titulo: "Progresso espiritual", atividade: "Histórias, perguntas e reflexão.",
@@ -103,7 +103,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Analogia da roupa: o corpo é a roupa que o espírito usa nesta vida. Jornada do aprendizado: trilha com desafios do bem. Histórias sobre crescimento.",
       maiores: "LE 134 e LE 166; ESE cap. IV. Perguntas e respostas sobre imortalidade e reencarnação como escola de progresso. Nunca atribuir sofrimentos a supostos erros de vidas passadas.",
       vivencia: "Escolher uma atitude para desenvolver, sem culpabilizar o sofrimento.",
-      referencias: ["LE 134", "LE 166", "ESE cap. IV, itens 1–17 e 24–26 (ressurreição e reencarnação; necessidade da encarnação)"], fontes: ["passatempo", "guto", "az", "wiapy"],
+      referencias: ["LE 134", "LE 166", "ESE cap. IV — Ninguém poderá ver o Reino de Deus se não nascer de novo, itens 1–17 e 24–26 (ressurreição e reencarnação; necessidade da encarnação)"], fontes: ["passatempo", "guto", "az", "wiapy"],
     },
     {
       mes: "8º mês", titulo: "Convivência", atividade: "Música, jogos e desafios cooperativos.",
@@ -111,7 +111,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Teia da amizade. Jogos cooperativos. Mural de palavras acolhedoras. Rodas de cantigas.",
       maiores: "Construção de pontes (desafio que só se completa em conjunto). Conversa sobre amizade, redes sociais, exclusão e bullying. ESE cap. XI.",
       vivencia: "Incluir alguém que costuma ficar de fora.",
-      referencias: ["ESE cap. XI", "ESE cap. XII, itens 1–4 (retribuir o mal com o bem)"], fontes: ["luzinho", "guto", "wiapy"],
+      referencias: ["ESE cap. XI — Amar o próximo como a si mesmo", "ESE cap. XII — Amai os vossos inimigos, itens 1–4 (retribuir o mal com o bem)"], fontes: ["luzinho", "guto", "wiapy"],
     },
     {
       mes: "9º mês", titulo: "Perdão e reparação", atividade: "Dramatização e resolução de conflitos.",
@@ -119,7 +119,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "História sobre perdão. Teatro de fantoches: “o que posso fazer para consertar?”.",
       maiores: "ESE cap. X (perdão das ofensas). Teatro da vida cotidiana e improvisação de cenas com diferentes desfechos. Teatro de sombras para quem prefere não se expor.",
       vivencia: "Reconhecer um erro e repará-lo, ou perdoar alguém.",
-      referencias: ["ESE cap. X, itens 1–4 e 14–15 (perdão das ofensas)"], fontes: ["seara", "wiapy"],
+      referencias: ["ESE cap. X — Bem-aventurados os que são misericordiosos, itens 1–4 e 14–15 (perdão das ofensas)"], fontes: ["seara", "wiapy"],
     },
     {
       mes: "10º mês", titulo: "Cuidado com a vida", atividade: "Projeto de sustentabilidade.",
@@ -127,7 +127,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Reciclando e criando: brinquedos e instrumentos com materiais reutilizáveis. Conversa sobre o cuidado com os animais.",
       maiores: "Projeto de sustentabilidade para a casa ou o bairro. Cuidado consigo: saúde emocional e pedir ajuda quando precisar.",
       vivencia: "Cuidar de uma planta, de um animal ou de um espaço comum.",
-      referencias: ["LE 594, 597, 601–602 (os animais têm linguagem, alma própria e progridem)", "LE 735 (destruir além do necessário fere a lei divina)", "A Gênese, cap. III (destruição necessária e abusiva)"], fontes: ["manual", "wiapy"],
+      referencias: ["ESE cap. V — Bem-aventurados os aflitos (dificuldades da existência e o valor da vida)", "ESE cap. XVII — Sede perfeitos (reforço do mês 3)", "ESE cap. XXVII — Pedi e obtereis (reforço do mês 2)"], fontes: ["manual", "wiapy"],
     },
     {
       mes: "11º mês", titulo: "Família e Evangelho", atividade: "Oficina familiar e sarau.",
@@ -135,7 +135,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Preparar com a família um momento breve de Evangelho no Lar: leitura, conversa e um gesto de gentileza.",
       maiores: "Sarau de poesias e músicas com as famílias. Leitura breve do ESE e conversa sobre a prática no dia a dia.",
       vivencia: "Evangelho no Lar em família, de forma flexível e sem obrigação.",
-      referencias: ["ESE cap. XIV (reforço do mês 5 — honrai pai e mãe; Evangelho no Lar)"], fontes: ["evangelhoLar", "familia"],
+      referencias: ["ESE cap. XIV — Honrai a vosso pai e a vossa mãe (reforço do mês 5 — Evangelho no Lar)"], fontes: ["evangelhoLar", "familia"],
     },
     {
       mes: "12º mês", titulo: "Gratidão e avaliação", atividade: "Festival de Arte, Amor e Fraternidade.",
@@ -143,7 +143,7 @@ window.ESPACO_JOVEM_AULAS = {
       criancas: "Exposição “Atitudes que iluminam”: desenhos, pinturas e cantigas para as famílias. Participação voluntária.",
       maiores: "Organizar o festival, com funções variadas (atuação, narração, cenário, música). Avaliação do ano: o que foi bom, o que mudar, o que querem no próximo. Baralho de revisão do ano: 16 cartas (uma por mês + 4 desafios finais), em duplas ou em grupo, relembrando os temas trabalhados.",
       vivencia: "Agradecer a alguém que ajudou durante o ano.",
-      referencias: ["ESE cap. XXVIII, itens 28–29 (reforço do mês 2 — ação de graças por um favor obtido)"], fontes: ["wiapy"],
+      referencias: ["ESE cap. XXVIII — Coletânea de preces espíritas, itens 28–29 (ação de graças por um favor obtido — ecoa a gratidão do mês 2)"], fontes: ["wiapy"],
     },
   ],
 };
